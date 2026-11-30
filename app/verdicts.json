@@ -1,0 +1,380 @@
+{
+  "C1/C1-a/cairo": {
+    "hitYears": 53,
+    "n": 75,
+    "hitRate": 0.7066666666666667,
+    "lower": 0.5955934132076389,
+    "upper": 0.7976000278184184,
+    "chance_baseline": 0.0833333333333333,
+    "verdict_key": "supported",
+    "interval_verdict_key": "supported",
+    "blocks": [
+      {
+        "label": "1667–1691 A.M.",
+        "startYear": 1667,
+        "endYear": 1691,
+        "hitRate": 0.72,
+        "n": 25,
+        "lower": 0.524230281034417,
+        "upper": 0.8571632616261842,
+        "overlap": true
+      },
+      {
+        "label": "1692–1716 A.M.",
+        "startYear": 1692,
+        "endYear": 1716,
+        "hitRate": 0.68,
+        "n": 25,
+        "lower": 0.48409913734576715,
+        "upper": 0.8279501248310887,
+        "overlap": true
+      },
+      {
+        "label": "1717–1741 A.M.",
+        "startYear": 1717,
+        "endYear": 1741,
+        "hitRate": 0.72,
+        "n": 25,
+        "lower": 0.524230281034417,
+        "upper": 0.8571632616261842,
+        "overlap": true
+      }
+    ]
+  },
+  "C1/C1-a/alexandria": {
+    "hitYears": 50,
+    "n": 75,
+    "hitRate": 0.6666666666666666,
+    "lower": 0.5541721417516369,
+    "upper": 0.7629193429467963,
+    "chance_baseline": 0.0833333333333333,
+    "verdict_key": "supported",
+    "interval_verdict_key": "supported",
+    "blocks": [
+      {
+        "label": "1667–1691 A.M.",
+        "startYear": 1667,
+        "endYear": 1691,
+        "hitRate": 0.76,
+        "n": 25,
+        "lower": 0.5656994004476144,
+        "upper": 0.8850384226967327,
+        "overlap": true
+      },
+      {
+        "label": "1692–1716 A.M.",
+        "startYear": 1692,
+        "endYear": 1716,
+        "hitRate": 0.56,
+        "n": 25,
+        "lower": 0.3706701701956443,
+        "upper": 0.7333462505299744,
+        "overlap": true
+      },
+      {
+        "label": "1717–1741 A.M.",
+        "startYear": 1717,
+        "endYear": 1741,
+        "hitRate": 0.68,
+        "n": 25,
+        "lower": 0.48409913734576715,
+        "upper": 0.8279501248310887,
+        "overlap": true
+      }
+    ]
+  },
+  "C1/C1-a/aswan": {
+    "hitYears": 47,
+    "n": 75,
+    "hitRate": 0.6266666666666667,
+    "lower": 0.5135475597239507,
+    "upper": 0.7274419686468587,
+    "chance_baseline": 0.0833333333333333,
+    "verdict_key": "supported",
+    "interval_verdict_key": "supported",
+    "blocks": [
+      {
+        "label": "1667–1691 A.M.",
+        "startYear": 1667,
+        "endYear": 1691,
+        "hitRate": 0.64,
+        "n": 25,
+        "lower": 0.44518154601046633,
+        "upper": 0.7975234356826436,
+        "overlap": true
+      },
+      {
+        "label": "1692–1716 A.M.",
+        "startYear": 1692,
+        "endYear": 1716,
+        "hitRate": 0.6,
+        "n": 25,
+        "lower": 0.40739127785127344,
+        "upper": 0.7659694233580909,
+        "overlap": true
+      },
+      {
+        "label": "1717–1741 A.M.",
+        "startYear": 1717,
+        "endYear": 1741,
+        "hitRate": 0.64,
+        "n": 25,
+        "lower": 0.44518154601046633,
+        "upper": 0.7975234356826436,
+        "overlap": true
+      }
+    ]
+  },
+  "C2/C2-a/cairo": {
+    "hitYears": 13,
+    "n": 75,
+    "hitRate": 0.17333333333333334,
+    "lower": 0.10419048023286545,
+    "upper": 0.2743102097582053,
+    "chance_baseline": 0.0833333333333333,
+    "verdict_key": "not_supported",
+    "interval_verdict_key": "supported",
+    "blocks": [
+      {
+        "label": "1667–1691 A.M.",
+        "startYear": 1667,
+        "endYear": 1691,
+        "hitRate": 0.16,
+        "n": 25,
+        "lower": 0.06403347608577986,
+        "upper": 0.34654013980238163,
+        "overlap": true
+      },
+      {
+        "label": "1692–1716 A.M.",
+        "startYear": 1692,
+        "endYear": 1716,
+        "hitRate": 0.16,
+        "n": 25,
+        "lower": 0.06403347608577986,
+        "upper": 0.34654013980238163,
+        "overlap": true
+      },
+      {
+        "label": "1717–1741 A.M.",
+        "startYear": 1717,
+        "endYear": 1741,
+        "hitRate": 0.2,
+        "n": 25,
+        "lower": 0.08860454100652485,
+        "upper": 0.3913133553653825,
+        "overlap": true
+      }
+    ]
+  },
+  "C2/C2-a/alexandria": {
+    "hitYears": 11,
+    "n": 75,
+    "hitRate": 0.14666666666666667,
+    "lower": 0.08391630937003364,
+    "upper": 0.24384974306928775,
+    "chance_baseline": 0.0833333333333333,
+    "verdict_key": "not_supported",
+    "interval_verdict_key": "supported",
+    "blocks": [
+      {
+        "label": "1667–1691 A.M.",
+        "startYear": 1667,
+        "endYear": 1691,
+        "hitRate": 0.16,
+        "n": 25,
+        "lower": 0.06403347608577986,
+        "upper": 0.34654013980238163,
+        "overlap": true
+      },
+      {
+        "label": "1692–1716 A.M.",
+        "startYear": 1692,
+        "endYear": 1716,
+        "hitRate": 0.12,
+        "n": 25,
+        "lower": 0.04166741357068093,
+        "upper": 0.2995619218337349,
+        "overlap": true
+      },
+      {
+        "label": "1717–1741 A.M.",
+        "startYear": 1717,
+        "endYear": 1741,
+        "hitRate": 0.16,
+        "n": 25,
+        "lower": 0.06403347608577986,
+        "upper": 0.34654013980238163,
+        "overlap": true
+      }
+    ]
+  },
+  "C2/C2-a/aswan": {
+    "hitYears": 2,
+    "n": 75,
+    "hitRate": 0.02666666666666667,
+    "lower": 0.007343535023600543,
+    "upper": 0.09211664843284884,
+    "chance_baseline": 0.0833333333333333,
+    "verdict_key": "not_supported",
+    "interval_verdict_key": "inconclusive",
+    "blocks": [
+      {
+        "label": "1667–1691 A.M.",
+        "startYear": 1667,
+        "endYear": 1691,
+        "hitRate": 0.04,
+        "n": 25,
+        "lower": 0.007096050386699165,
+        "upper": 0.19544472405022525,
+        "overlap": true
+      },
+      {
+        "label": "1692–1716 A.M.",
+        "startYear": 1692,
+        "endYear": 1716,
+        "hitRate": 0,
+        "n": 25,
+        "lower": 0,
+        "upper": 0.13319649395317873,
+        "overlap": true
+      },
+      {
+        "label": "1717–1741 A.M.",
+        "startYear": 1717,
+        "endYear": 1741,
+        "hitRate": 0.04,
+        "n": 25,
+        "lower": 0.007096050386699165,
+        "upper": 0.19544472405022525,
+        "overlap": true
+      }
+    ]
+  },
+  "C2/C2-b/cairo": {
+    "hitYears": 3,
+    "n": 75,
+    "hitRate": 0.04,
+    "lower": 0.013695816001486477,
+    "upper": 0.11113168623083756,
+    "chance_baseline": 0.0833333333333333,
+    "verdict_key": "not_supported",
+    "interval_verdict_key": "inconclusive",
+    "blocks": [
+      {
+        "label": "1667–1691 A.M.",
+        "startYear": 1667,
+        "endYear": 1691,
+        "hitRate": 0,
+        "n": 25,
+        "lower": 0,
+        "upper": 0.13319649395317873,
+        "overlap": true
+      },
+      {
+        "label": "1692–1716 A.M.",
+        "startYear": 1692,
+        "endYear": 1716,
+        "hitRate": 0.04,
+        "n": 25,
+        "lower": 0.007096050386699165,
+        "upper": 0.19544472405022525,
+        "overlap": true
+      },
+      {
+        "label": "1717–1741 A.M.",
+        "startYear": 1717,
+        "endYear": 1741,
+        "hitRate": 0.08,
+        "n": 25,
+        "lower": 0.022219933691091917,
+        "upper": 0.24966512122957818,
+        "overlap": true
+      }
+    ]
+  },
+  "C2/C2-b/alexandria": {
+    "hitYears": 12,
+    "n": 75,
+    "hitRate": 0.16,
+    "lower": 0.09396421323774289,
+    "upper": 0.25916915797745316,
+    "chance_baseline": 0.0833333333333333,
+    "verdict_key": "not_supported",
+    "interval_verdict_key": "supported",
+    "blocks": [
+      {
+        "label": "1667–1691 A.M.",
+        "startYear": 1667,
+        "endYear": 1691,
+        "hitRate": 0.08,
+        "n": 25,
+        "lower": 0.022219933691091917,
+        "upper": 0.24966512122957818,
+        "overlap": true
+      },
+      {
+        "label": "1692–1716 A.M.",
+        "startYear": 1692,
+        "endYear": 1716,
+        "hitRate": 0.24,
+        "n": 25,
+        "lower": 0.11496157730326725,
+        "upper": 0.43430059955238565,
+        "overlap": true
+      },
+      {
+        "label": "1717–1741 A.M.",
+        "startYear": 1717,
+        "endYear": 1741,
+        "hitRate": 0.16,
+        "n": 25,
+        "lower": 0.06403347608577986,
+        "upper": 0.34654013980238163,
+        "overlap": true
+      }
+    ]
+  },
+  "C2/C2-b/aswan": {
+    "hitYears": 2,
+    "n": 75,
+    "hitRate": 0.02666666666666667,
+    "lower": 0.007343535023600543,
+    "upper": 0.09211664843284884,
+    "chance_baseline": 0.0833333333333333,
+    "verdict_key": "not_supported",
+    "interval_verdict_key": "inconclusive",
+    "blocks": [
+      {
+        "label": "1667–1691 A.M.",
+        "startYear": 1667,
+        "endYear": 1691,
+        "hitRate": 0,
+        "n": 25,
+        "lower": 0,
+        "upper": 0.13319649395317873,
+        "overlap": true
+      },
+      {
+        "label": "1692–1716 A.M.",
+        "startYear": 1692,
+        "endYear": 1716,
+        "hitRate": 0.04,
+        "n": 25,
+        "lower": 0.007096050386699165,
+        "upper": 0.19544472405022525,
+        "overlap": true
+      },
+      {
+        "label": "1717–1741 A.M.",
+        "startYear": 1717,
+        "endYear": 1741,
+        "hitRate": 0.04,
+        "n": 25,
+        "lower": 0.007096050386699165,
+        "upper": 0.19544472405022525,
+        "overlap": true
+      }
+    ]
+  }
+}

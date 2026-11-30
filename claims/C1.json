@@ -3,8 +3,12 @@
   "text_ar": "طوبة تخلي الشابة كركوبة",
   "text_en": "Touba makes the young woman hunch over (from cold)",
   "source": {
-    "citation": "Egyptian Coptic-calendar folk proverb (Sanad, wording research pending)",
-    "wording_verified": false
+    "citation": "Usage attested in Egyptian press: Al-Masry Al-Youm, 12 Jan 2024 (article titled with the proverb, 'الأشهر شعبيًا'); Al-Treeq, 12 Jan 2023. Press/usage attestation, not the printed Taymur collection.",
+    "wording_verified": true,
+    "urls": [
+      "https://www.almasryalyoum.com/news/details/3074541",
+      "https://www.altreeq.com/366225"
+    ]
   },
   "testability": "testable",
   "not_testable_reason": null,
@@ -21,16 +25,19 @@
       },
       "comparison": {
         "type": "rank",
+        "rank_direction": "lowest",
         "target_month": 5,
         "top_k": 1
       },
       "chance_baseline": 0.0833333333333333,
       "verdict_rules": {
-        "supported_min": 0.50,
+        "supported_min": 0.5,
         "partial_min": 0.25,
         "min_lift_over_chance": 2.0
       },
-      "adjustable": ["top_k"],
+      "adjustable": [
+        "top_k"
+      ],
       "proxy": false,
       "proxy_note": null
     }

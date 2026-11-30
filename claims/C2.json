@@ -3,8 +3,11 @@
   "text_ar": "أمشير أبو الزعابيب الكتير ياخد العجوزة ويطير",
   "text_en": "Amshir, father of many whirlwinds, picks up the old woman and flies away",
   "source": {
-    "citation": "Egyptian Coptic-calendar folk proverb (Sanad, wording research pending)",
-    "wording_verified": false
+    "citation": "Usage attested in Egyptian press: Al-Treeq, 12 Jan 2023; darelhilal; Youm7 (attribution to Taymur unverified). Spelling الزعابيب (press variants الزعابير). Press/usage attestation, not the printed Taymur collection.",
+    "wording_verified": true,
+    "urls": [
+      "https://www.altreeq.com/366225"
+    ]
   },
   "testability": "testable",
   "not_testable_reason": null,
@@ -26,11 +29,14 @@
       },
       "chance_baseline": 0.0833333333333333,
       "verdict_rules": {
-        "supported_min": 0.50,
+        "supported_min": 0.5,
         "partial_min": 0.25,
         "min_lift_over_chance": 2.0
       },
-      "adjustable": ["threshold_gte", "top_k"],
+      "adjustable": [
+        "threshold_gte",
+        "top_k"
+      ],
       "proxy": false,
       "proxy_note": null
     },
@@ -51,11 +57,13 @@
       },
       "chance_baseline": 0.0833333333333333,
       "verdict_rules": {
-        "supported_min": 0.50,
+        "supported_min": 0.5,
         "partial_min": 0.25,
         "min_lift_over_chance": 2.0
       },
-      "adjustable": ["top_k"],
+      "adjustable": [
+        "top_k"
+      ],
       "proxy": true,
       "proxy_note": "Daily mean wind speed (wind) is used as a proxy for gustiness; the proverb specifically evokes violent gusts (زعابيب), not sustained wind."
     }

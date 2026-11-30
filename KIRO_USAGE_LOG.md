@@ -26,3 +26,7 @@ One line per significant Kiro interaction. Honest record; entries added as they 
 - Session 7 (killed at limit after writing): engine/verdicts.js — fixed bilingual vocabulary, selectVerdict (supported if lower>baseline, not_supported if upper<baseline, else inconclusive; not-testable bypasses stats; completeness failure -> insufficient_data with missingFrac), buildStampPayload (plain-text + CSS class).
 - Session 8: tests/verdicts.test.js — P7 (3 tests), P9 blocks (7), P13 bilingual completeness (12), P8 totality (19).
 - Final vocabulary: supported / partially_supported / not_supported ("not supported under this definition") / not_testable / inconclusive / insufficient_data.
+
+## 2026-11-30 23:37 EET — Session 9: verdict runner + first real numbers
+- Kiro wrote scripts/compute_verdicts.mjs and found a claim-schema bug: C1 needed rank_direction 'lowest' (engine defaulted to 'highest', giving 0/75).
+- Real results: C1 Touba supported in all 3 Egyptian cities (Cairo 70.7% [59.6-79.8]); C2 Amshir not supported under gale-day definition (Cairo 17.3% [10.4-27.4], above chance but under the 50% bar). I updated C1/C2 source citations to the verified press attestations myself (load-bearing wording data, not delegated).
