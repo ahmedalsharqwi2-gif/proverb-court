@@ -10,8 +10,8 @@
       "https://www.elwatannews.com/news/details/6926059",
       "https://www.altreeq.com/366225"
     ],
-    "short": "attested in the Egyptian press",
-    "short_ar": "موثّق في الصحافة المصرية"
+    "short": "El-Watan News + Al-Tareeq (Egyptian press)",
+    "short_ar": "الوطن + الطريق (صحافة مصرية)"
   },
   "testability": "testable",
   "not_testable_reason": null,

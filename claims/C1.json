@@ -1,6 +1,10 @@
 {
   "id": "C1",
-  "places": ["cairo", "alexandria", "aswan"],
+  "places": [
+    "cairo",
+    "alexandria",
+    "aswan"
+  ],
   "text_ar": "طوبة تخلي الشابة كركوبة",
   "text_en": "Touba makes the young woman hunch over (from cold)",
   "source": {
@@ -10,8 +14,8 @@
       "https://www.almasryalyoum.com/news/details/3074541",
       "https://www.altreeq.com/366225"
     ],
-    "short": "attested in the Egyptian press",
-    "short_ar": "موثّق في الصحافة المصرية"
+    "short": "Al-Masry Al-Youm + Al-Tareeq (Egyptian press)",
+    "short_ar": "المصري اليوم + الطريق (صحافة مصرية)"
   },
   "testability": "testable",
   "not_testable_reason": null,
