@@ -3,8 +3,6 @@
 import { t, setLang, getLang, applyDocumentLang, onLangChange, placeIds } from './i18n.js';
 import { renderHome, renderClaim } from './ui.js';
 
-const CLAIM_IDS = ['C1', 'C2'];
-
 const state = {
   lang: getLang(),
   place: 'cairo',        // default place
@@ -34,6 +32,42 @@ async function loadData() {
   verdicts = v;
 }
 
+// ---------- URL hash state (shareable deep links) ----------
+
+function readHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  const lg = h.get('lang');
+  if (lg === 'en' || lg === 'ar') setLang(lg);
+  const cid = h.get('claim');
+  if (cid && CLAIM_IDS.includes(cid)) {
+    state.claimId = cid;
+    const c = claims.find(x => x.id === cid);
+    const iid = h.get('interp');
+    const ci = c.interpretations || [];
+    state.interp = (iid && ci.some(i => i.id === iid)) ? iid : (ci[0] ? ci[0].id : null);
+    const pl = h.get('place');
+    if (pl && placeIds().includes(pl)) state.place = pl;
+    const bet = h.get('bet');
+    if (state.interp && (bet === 'true' || bet === 'false')) {
+      const places = c.places || placeIds();
+      const effPlace = places.includes(state.place) ? state.place : places[0];
+      sessionStorage.setItem('bet:' + `${cid}/${state.interp}/${effPlace}`, bet);
+    }
+  }
+}
+
+function writeHash() {
+  const p = new URLSearchParams();
+  p.set('lang', getLang());
+  if (state.claimId) {
+    p.set('claim', state.claimId);
+    if (state.interp) p.set('interp', state.interp);
+    p.set('place', state.place);
+  }
+  const qs = p.toString();
+  history.replaceState(null, '', location.pathname + (qs ? '#' + qs : ''));
+}
+
 // ---------- rendering ----------
 
 function homeEl()   { return document.getElementById('screen-home'); }
@@ -51,6 +85,7 @@ function rerender() {
     renderClaim(claimEl(), ctx());
   }
   renderFooter();
+  writeHash();
 }
 
 function ctx() {
@@ -66,7 +101,8 @@ function ctx() {
       openClaim(id) {
         state.claimId = id;
         const c = claims.find(x => x.id === id);
-        state.interp = c.interpretations[0].id;
+        const ci = c.interpretations || [];
+        state.interp = ci[0] ? ci[0].id : null;
         rerender();
         window.scrollTo({ top: 0 });
       },
@@ -123,6 +159,7 @@ async function boot() {
   wireBrandHome();
   try {
     await loadData();
+    readHash();
   } catch (err) {
     homeEl().textContent =
       'Could not load data. Serve the app over HTTP, e.g. ' +

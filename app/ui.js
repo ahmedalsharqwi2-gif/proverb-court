@@ -31,7 +31,11 @@ export function renderHome(container, ctx) {
   container.textContent = '';
 
   const hero = el('section', 'hero');
+  const sealImg = el('img', 'hero-seal');
+  sealImg.src = 'seal.svg';
+  sealImg.alt = '';
   hero.append(
+    sealImg,
     el('h1', 'hero-title', getLang() === 'ar' ? 'محكمة الأمثال' : 'Proverb Court'),
     el('p', 'hero-sub', t('app.tagline'))
   );
@@ -56,17 +60,23 @@ export function renderHome(container, ctx) {
 
   const grid = el('div', 'claim-grid');
   for (const claim of claims) {
-    grid.append(claimCard(claim, state, actions));
+    grid.append(claimCard(claim, state, actions, claims));
   }
 
   container.append(hero, placePicker, heading, grid);
 }
 
-function claimCard(claim, state, actions) {
+function docketNo(claims, claim) {
+  if (getLang() !== 'ar') return claim.id;
+  const idx = claims.findIndex(c => c.id === claim.id);
+  return formatNumber(idx + 1);
+}
+
+function claimCard(claim, state, actions, claims) {
   const card = el('article', 'claim-card');
   card.dataset.claimId = claim.id;
 
-  const no = el('span', 'claim-no', t('claim.claimNo') + ' ' + claim.id);
+  const no = el('span', 'claim-no', t('claim.claimNo') + ' ' + docketNo(claims, claim));
   const prov = el('p', provClass(''), provText(claim));
 
   const foot = el('div', 'card-foot');
@@ -96,7 +106,7 @@ export function renderClaim(container, ctx) {
   back.addEventListener('click', actions.back);
 
   const head = el('header', 'claim-head');
-  head.append(el('span', 'claim-no', t('claim.claimNo') + ' ' + claim.id));
+  head.append(el('span', 'claim-no', t('claim.claimNo') + ' ' + docketNo(ctx.claims, claim)));
   head.append(el('p', provClass('proverb-lg'), provText(claim)));
 
   if (claim.source && claim.source.short) {
@@ -128,15 +138,15 @@ export function renderClaim(container, ctx) {
   container.append(back, head, placeRow, src);
 
   // Interpretation selector + definition
-  const interps = claim.interpretations;
-  let interp = interps.find(i => i.id === state.interp) || interps[0];
+  const interps = claim.interpretations || [];
+  let interp = interps.find(i => i.id === state.interp) || interps[0] || null;
 
   if (interps.length > 1) {
     const tabs = el('div', 'interp-tabs');
     for (const i of interps) {
       const b = el('button',
         'interp-tab' + (i.id === interp.id ? ' active' : ''),
-        i.id.replace(claim.id + '-', ''));
+        (getLang() === 'ar' && i.tab_ar ? i.tab_ar : (i.tab_en || i.id.replace(claim.id + '-', ''))));
       b.type = 'button';
       b.addEventListener('click', () => actions.setInterp(i.id));
       tabs.append(b);
@@ -146,9 +156,9 @@ export function renderClaim(container, ctx) {
 
   const defBox = el('section', 'definition-box');
   defBox.append(el('h3', 'box-title', t('claim.definition')));
-  defBox.append(el('p', 'definition-text',
+  if (interp) defBox.append(el('p', 'definition-text',
     getLang() === 'ar' ? interp.label_ar : interp.label_en));
-  if (interp.proxy) {
+  if (interp && interp.proxy) {
     const badge = el('span', 'badge badge-proxy', t('claim.proxy'));
     defBox.append(badge);
     defBox.append(el('p', 'proxy-note',
@@ -168,7 +178,8 @@ export function renderClaim(container, ctx) {
     nt.append(el('p', 'verdict-word', t('verdict.not_testable')));
     const reason = claim.not_testable_reason;
     nt.append(el('p', 'nt-reason', reason ? (getLang() === 'ar' ? reason.ar : reason.en) : ''));
-    container.append(defBox, nt);
+    if (interp) container.append(defBox);
+    container.append(nt);
     return;
   }
 
@@ -295,6 +306,7 @@ function betBanner(v, bet) {
   const banner = el('p', 'bet-banner');
   const dataSaysKey = v.verdict_key === 'supported' ? 'true'
     : v.verdict_key === 'not_supported' ? 'false'
+    : v.verdict_key === 'inconclusive' ? 'inconclusive'
     : 'partial';
 
   const you = el('strong', null, t('banner.' + bet));
@@ -307,7 +319,7 @@ function betBanner(v, bet) {
   const agrees = (bet === 'true' && dataSaysKey === 'true') ||
                  (bet === 'false' && dataSaysKey === 'false');
   const outcome = agrees ? 'agree' :
-    (dataSaysKey === 'partial' ? 'partialNeutral' : 'disagree');
+    (dataSaysKey === 'partial' || dataSaysKey === 'inconclusive' ? 'partialNeutral' : 'disagree');
   banner.classList.add(outcome);
   banner.append(el('span', 'banner-outcome', t('banner.' + outcome)));
   return banner;
