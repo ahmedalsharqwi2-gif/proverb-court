@@ -570,3 +570,9 @@ html[lang="ar"] .stat-label { text-transform: none; letter-spacing: 0; font-size
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* RTL fix: numeric values must not reorder in Arabic view */
+.stat-value, .stamp-text, .period-block .block-stats {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
