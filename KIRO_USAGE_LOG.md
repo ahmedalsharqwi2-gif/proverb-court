@@ -59,3 +59,11 @@ cards, soft neutral shadows; removed vignettes, glows, engraved frames), recolor
 `app/seal.svg`, cache-busted the stylesheet (`style.css?v=light1`), fixed a real
 bug the capture work exposed (`writeHash` dropped `location.search`). No Kiro
 session involved — monthly quota exhausted. Commits e6acd60, 663f3a7, e0302b2.
+
+## 2026-12-01 ~01:10–01:20 Cairo — Muse design-system implementation (hand work)
+After Ahmed rejected the light-amber recolor, the redesign direction came from a
+Muse (muse.ai) design consultation: full "friendly case file" system (palette
+hexes, Fraunces/El Messiri/IBM Plex pairing, stamp spec, bet-gate, home grid).
+Implemented by hand in app/style.css (full rewrite), app/index.html (font swap,
+scales line-icon), app/ui.js (stamp sub-line, verdict-tagged range bar).
+Kiro CLI remained quota-limited; logged here per the honesty rule. 121 tests green.
