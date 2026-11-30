@@ -21,3 +21,8 @@ One line per significant Kiro interaction. Honest record; entries added as they 
 - Session 5 (killed at sandbox limit mid-run): wrote engine/metrics.js (432 lines: loadSeries, copticMonthWindows, checkCompleteness, computeMetric with rank/count_days/delta/conditional, computePeriodBlocks).
 - Session 6: tests/metrics.test.js (17 tests: P6 monotonicity, P10 strict ties, P11 threshold boundary, P12 delta sign incl. month-wrapping). No engine bugs found.
 - Full suite: 56 pass, 0 fail.
+
+## 2026-11-30 23:22 EET — Sessions 7-8: verdicts module + tests
+- Session 7 (killed at limit after writing): engine/verdicts.js — fixed bilingual vocabulary, selectVerdict (supported if lower>baseline, not_supported if upper<baseline, else inconclusive; not-testable bypasses stats; completeness failure -> insufficient_data with missingFrac), buildStampPayload (plain-text + CSS class).
+- Session 8: tests/verdicts.test.js — P7 (3 tests), P9 blocks (7), P13 bilingual completeness (12), P8 totality (19).
+- Final vocabulary: supported / partially_supported / not_supported ("not supported under this definition") / not_testable / inconclusive / insufficient_data.
