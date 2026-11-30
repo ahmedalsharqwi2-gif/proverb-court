@@ -2,6 +2,7 @@
 // No fetches, no routing: main.js owns data + state and passes them in.
 
 import { t, placeName, placeIds, getLang, isRTL, formatNumber, formatPct } from './i18n.js';
+import { buildExplorePanel } from './explore.js';
 
 // Per-language proverb text (strict purity: one language only in main view)
 const provText = (claim) => (getLang() === 'ar' ? claim.text_ar : claim.text_en);
@@ -218,6 +219,14 @@ export function renderClaim(container, ctx) {
     verdictPanel.hidden = true;
   }
   container.append(verdictPanel);
+
+  // Exploratory thresholds playground (R8/R15) — only after the bet is
+  // placed, so it never leaks the verdict direction; never touches the
+  // frozen verdict panel above.
+  if (bet && v) {
+    const exploreBox = buildExplorePanel(claim, interp, effPlace);
+    if (exploreBox) container.append(exploreBox);
+  }
 }
 
 // ---------- Verdict ----------

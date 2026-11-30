@@ -855,3 +855,44 @@ html[lang="ar"] .stamp-word { font-size: 1.35rem; letter-spacing: 0.04em; }
   animation: none !important;
   transition: none !important;
 }
+
+/* ---------- exploratory thresholds playground (R8/R15) ---------- */
+.explore-box {
+  margin-block-start: 1.25rem;
+  border: 1px dashed var(--gold-dim);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+.explore-head { display: flex; align-items: center; gap: 0.7rem; }
+.explore-head .box-title { margin: 0; }
+.explore-badge {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  color: var(--warn);
+  border: 1px solid var(--warn);
+  border-radius: 4px;
+  padding: 0.1rem 0.45rem;
+}
+.explore-note { color: var(--ink-dim); font-size: 0.85rem; margin: 0.5rem 0 0.9rem; }
+.explore-row {
+  display: grid;
+  grid-template-columns: minmax(7rem, 10rem) 1fr auto auto;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.35rem 0;
+  font-size: 0.88rem;
+}
+.explore-row input[type="range"] { accent-color: var(--gold-bright); width: 100%; }
+.explore-value { font-weight: 700; min-width: 3rem; text-align: end; }
+.explore-unit { color: var(--ink-faint); font-size: 0.78rem; }
+.explore-results { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-block-start: 0.8rem; }
+.explore-stat { flex: 1; min-width: 8rem; text-align: center; padding: 0.6rem; }
+.explore-stat .stat-value { font-size: 1.25rem; }
+.explore-status { color: var(--ink-faint); font-size: 0.82rem; min-height: 1.2em; margin: 0.4rem 0 0; }
+.explore-reset { margin-block-start: 0.6rem; font-size: 0.85rem; }
+@media (max-width: 560px) {
+  .explore-row { grid-template-columns: 1fr; gap: 0.25rem; }
+  .explore-value { text-align: start; }
+}
