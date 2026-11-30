@@ -1,0 +1,22 @@
+{
+  "calendar_self_check": "pass",
+  "entries": {
+    "C1/C1-a/cairo": "ok (supported)",
+    "C1/C1-a/alexandria": "ok (supported)",
+    "C1/C1-a/aswan": "ok (supported)",
+    "C2/C2-a/cairo": "ok (not_supported)",
+    "C2/C2-a/alexandria": "ok (not_supported)",
+    "C2/C2-a/aswan": "ok (not_supported)",
+    "C2/C2-b/cairo": "ok (not_supported)",
+    "C2/C2-b/alexandria": "ok (not_supported)",
+    "C2/C2-b/aswan": "ok (not_supported)",
+    "C3/C3-a/cairo": "ok (supported)",
+    "C3/C3-a/alexandria": "ok (supported)",
+    "C3/C3-a/aswan": "ok (supported)",
+    "C6": "not_testable ok",
+    "G1/G1-a/winchester": "ok (inconclusive)",
+    "UK1/UK1-a/london": "ok (inconclusive)",
+    "UK2/UK2-a/london": "ok (inconclusive)"
+  },
+  "mismatches": {}
+}
