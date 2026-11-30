@@ -579,6 +579,7 @@ html[lang="ar"] .verdict-word { font-family: var(--font-display-ar); }
 .bet-banner.disagree { background: var(--no-tint); color: var(--no-ink); }
 .bet-banner.partialNeutral { background: var(--warn-tint); color: var(--warn-ink); }
 .bet-banner strong { color: inherit; }
+.banner-outcome { margin-inline-start: 6px; font-weight: 700; }
 
 /* Stats */
 .stat-row {
