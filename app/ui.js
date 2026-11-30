@@ -88,8 +88,12 @@ export function renderClaim(container, ctx) {
   const head = el('header', 'claim-head');
   head.append(el('span', 'claim-no', t('claim.claimNo') + ' ' + claim.id));
   head.append(el('p', 'proverb-ar proverb-ar-lg', claim.text_ar));
+  if (claim.translit) head.append(el('p', 'proverb-translit', claim.translit));
   head.append(el('p', 'proverb-en', claim.text_en));
 
+  if (claim.source && claim.source.short) {
+    head.append(el('p', 'source-short', t('claim.source') + ': ' + (getLang() === 'ar' && claim.source.short_ar ? claim.source.short_ar : claim.source.short)));
+  }
   const src = el('details', 'source-box');
   const srcSummary = el('summary', null, t('claim.source'));
   src.append(srcSummary, el('p', null, claim.source ? claim.source.citation : ''));

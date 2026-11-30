@@ -8,7 +8,9 @@
     "urls": [
       "https://www.almasryalyoum.com/news/details/3074541",
       "https://www.altreeq.com/366225"
-    ]
+    ],
+    "short": "attested in the Egyptian press",
+    "short_ar": "موثّق في الصحافة المصرية"
   },
   "testability": "testable",
   "not_testable_reason": null,
@@ -41,5 +43,6 @@
       "proxy": false,
       "proxy_note": null
     }
-  ]
+  ],
+  "translit": "Tooba tikhalli el-shabba korkooba"
 }

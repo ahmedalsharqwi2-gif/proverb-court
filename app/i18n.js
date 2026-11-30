@@ -21,8 +21,8 @@ const translations = {
     'claim.source': 'المصدر',
     'claim.predict.title': 'راهن أولًا — قبل أن ترى الحكم',
     'claim.predict.text': 'هل يثبت المثل عند هذا التعريف وهذا المكان؟',
-    'claim.predict.true': 'صح',
-    'claim.predict.false': 'مش صح',
+    'claim.predict.true': 'هتثبت بالتعريف ده',
+    'claim.predict.false': 'مش هتثبت بالتعريف ده',
     'claim.predict.note': 'لا يظهر الحكم إلا بعد الرهان. اختيارك يُحفظ لهذه الجلسة فقط.',
     'verdict.title': 'حُكم المحكمة',
     'verdict.hitRate': 'نسبة السنوات المُصيبة',
@@ -73,8 +73,8 @@ const translations = {
     'claim.source': 'Source',
     'claim.predict.title': 'Place your bet — before you see the verdict',
     'claim.predict.text': 'Under this definition, at this place, does the saying hold?',
-    'claim.predict.true': 'True',
-    'claim.predict.false': 'False',
+    'claim.predict.true': 'Supported under this definition',
+    'claim.predict.false': 'Not supported under this definition',
     'claim.predict.note': 'The verdict stays hidden until you bet. Your choice is kept for this session only.',
     'verdict.title': 'The court rules',
     'verdict.hitRate': 'Hit rate',
@@ -114,7 +114,7 @@ const PLACES = {
   aswan:       { ar: 'أسوان',       en: 'Aswan' }
 };
 
-let currentLang = localStorage.getItem('pc-lang') || 'ar';
+let currentLang = localStorage.getItem('pc-lang') || 'en';
 const listeners = new Set();
 
 export function t(key) {
