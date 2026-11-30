@@ -174,7 +174,7 @@ export function renderClaim(container, ctx) {
     const stamp = el('div', 'stamp v-not_testable');
     stamp.setAttribute('aria-hidden', 'true');
     const ring = el('div', 'stamp-ring');
-    ring.append(el('span', 'stamp-word', t('stamp.not_testable')));
+    ring.append(el('span', 'stamp-word', t('stamp.not_testable')), el('span', 'stamp-sub', t('stamp.app')));
     stamp.append(ring);
     nt.append(stamp);
     nt.append(el('p', 'verdict-word', t('verdict.not_testable')));
@@ -238,7 +238,7 @@ function renderVerdict(panel, { interp, v, bet }) {
   const stamp = el('div', `stamp v-${v.verdict_key}`);
   stamp.setAttribute('aria-hidden', 'true');
   const ring = el('div', 'stamp-ring');
-  ring.append(el('span', 'stamp-word', t('stamp.' + v.verdict_key)));
+  ring.append(el('span', 'stamp-word', t('stamp.' + v.verdict_key)), el('span', 'stamp-sub', t('stamp.app')));
   stamp.append(ring);
   panel.append(stamp);
 
@@ -378,7 +378,7 @@ function rangeBarFor(v) {
   }
   const span = max - min;
   const x = (val) => Math.max(0, Math.min(100, ((val - min) / span) * 100));
-  const bar = el('div', 'range-bar');
+  const bar = el('div', 'range-bar v-' + v.verdict_key);
   bar.dir = 'ltr';
   bar.setAttribute('role', 'img');
   const band = el('span', 'rb-band');
