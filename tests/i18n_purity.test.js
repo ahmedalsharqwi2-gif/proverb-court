@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { translations, PLACES } from '../app/i18n.js';
 
-const LATIN_WHITELIST = /ERA5|Open-Meteo/g;
+const LATIN_WHITELIST = /ERA5|Open-Meteo|CC BY 4\.0/g;
 const ARABIC_RE = /[؀-ۿ]/;
 const LATIN_RE = /[A-Za-z]/;
 const ASCII_DIGIT_RE = /[0-9]/;
@@ -48,6 +48,6 @@ test('AR strings contain no Latin letters (except product names) and no ASCII di
     if (lang !== 'ar') continue;
     const scrubbed = s.replace(LATIN_WHITELIST, '').replace(/{[a-zA-Z]+}/g, '');
     assert.ok(!LATIN_RE.test(scrubbed), `${where} contains Latin: "${s}"`);
-    assert.ok(!ASCII_DIGIT_RE.test(s), `${where} contains ASCII digits: "${s}"`);
+    assert.ok(!ASCII_DIGIT_RE.test(scrubbed), `${where} contains ASCII digits: "${s}"`);
   }
 });

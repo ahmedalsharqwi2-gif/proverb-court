@@ -1,0 +1,247 @@
+{
+  "seed": 20261201,
+  "boot_reps": 20000,
+  "block_years": 5,
+  "S1_g1_disjoint": {
+    "wet_jul15": {
+      "n": 24,
+      "hits": 0,
+      "rate": 0.0
+    },
+    "dry_jul15": {
+      "n": 52,
+      "hits": 6,
+      "rate": 0.11538461538461539
+    },
+    "diff_newcombe95": {
+      "lower": -0.22971918891062054,
+      "upper": 0.03564691222476901,
+      "estimate": -0.11538461538461539
+    },
+    "reading": "inconclusive"
+  },
+  "S4_g1_literal": {
+    "literal_test": "Jul 15 wet -> ALL of the next 40 days wet",
+    "relaxed_test": "Jul 15 wet -> >= 20 of the next 40 days wet (frozen)",
+    "conditional": {
+      "n_wet_jul15": 24,
+      "literal_hits": 0,
+      "relaxed_hits": 0
+    },
+    "unconditional": {
+      "n": 76,
+      "literal_hits": 0,
+      "relaxed_hits": 6
+    }
+  },
+  "S2_block_bootstrap": {
+    "C1/C1-a/cairo": {
+      "hit_rate": 0.7066666666666667,
+      "wilson95": [
+        0.5955934132076389,
+        0.7976000278184184
+      ],
+      "block_boot95": [
+        0.64,
+        0.7733333333333333
+      ],
+      "width_wilson": 0.2020066146107795,
+      "width_boot": 0.1333333333333333
+    },
+    "C1/C1-a/alexandria": {
+      "hit_rate": 0.6666666666666666,
+      "wilson95": [
+        0.5541721417516369,
+        0.7629193429467963
+      ],
+      "block_boot95": [
+        0.5733333333333334,
+        0.76
+      ],
+      "width_wilson": 0.20874720119515944,
+      "width_boot": 0.18666666666666665
+    },
+    "C1/C1-a/aswan": {
+      "hit_rate": 0.6266666666666667,
+      "wilson95": [
+        0.5135475597239507,
+        0.7274419686468587
+      ],
+      "block_boot95": [
+        0.5466666666666666,
+        0.7066666666666667
+      ],
+      "width_wilson": 0.213894408922908,
+      "width_boot": 0.16000000000000003
+    },
+    "C2/C2-a/cairo": {
+      "hit_rate": 0.17333333333333334,
+      "wilson95": [
+        0.10419048023286545,
+        0.2743102097582053
+      ],
+      "block_boot95": [
+        0.10666666666666667,
+        0.25333333333333335
+      ],
+      "width_wilson": 0.17011972952533985,
+      "width_boot": 0.14666666666666667
+    },
+    "C2/C2-a/alexandria": {
+      "hit_rate": 0.14666666666666667,
+      "wilson95": [
+        0.08391630937003364,
+        0.24384974306928775
+      ],
+      "block_boot95": [
+        0.08,
+        0.21333333333333335
+      ],
+      "width_wilson": 0.1599334336992541,
+      "width_boot": 0.13333333333333336
+    },
+    "C2/C2-a/aswan": {
+      "hit_rate": 0.02666666666666667,
+      "wilson95": [
+        0.007343535023600543,
+        0.09211664843284884
+      ],
+      "block_boot95": [
+        0.0,
+        0.06666666666666667
+      ],
+      "width_wilson": 0.08477311340924829,
+      "width_boot": 0.06666666666666667
+    },
+    "C2/C2-b/cairo": {
+      "hit_rate": 0.04,
+      "wilson95": [
+        0.013695816001486477,
+        0.11113168623083756
+      ],
+      "block_boot95": [
+        0.0,
+        0.08
+      ],
+      "width_wilson": 0.09743587022935109,
+      "width_boot": 0.08
+    },
+    "C2/C2-b/alexandria": {
+      "hit_rate": 0.16,
+      "wilson95": [
+        0.09396421323774289,
+        0.25916915797745316
+      ],
+      "block_boot95": [
+        0.08,
+        0.25333333333333335
+      ],
+      "width_wilson": 0.16520494473971026,
+      "width_boot": 0.17333333333333334
+    },
+    "C2/C2-b/aswan": {
+      "hit_rate": 0.02666666666666667,
+      "wilson95": [
+        0.007343535023600543,
+        0.09211664843284884
+      ],
+      "block_boot95": [
+        0.0,
+        0.06666666666666667
+      ],
+      "width_wilson": 0.08477311340924829,
+      "width_boot": 0.06666666666666667
+    },
+    "C3/C3-a/cairo": {
+      "hit_rate": 1.0,
+      "wilson95": [
+        0.9512744540953,
+        1.0
+      ],
+      "block_boot95": [
+        1.0,
+        1.0
+      ],
+      "width_wilson": 0.04872554590470002,
+      "width_boot": 0.0
+    },
+    "C3/C3-a/alexandria": {
+      "hit_rate": 1.0,
+      "wilson95": [
+        0.9512744540953,
+        1.0
+      ],
+      "block_boot95": [
+        1.0,
+        1.0
+      ],
+      "width_wilson": 0.04872554590470002,
+      "width_boot": 0.0
+    },
+    "C3/C3-a/aswan": {
+      "hit_rate": 1.0,
+      "wilson95": [
+        0.9512744540953,
+        1.0
+      ],
+      "block_boot95": [
+        1.0,
+        1.0
+      ],
+      "width_wilson": 0.04872554590470002,
+      "width_boot": 0.0
+    }
+  },
+  "S3_uk2_window_shift": {
+    "shift_-2": {
+      "cond_n": 25,
+      "cond_hits": 8,
+      "p_lamb_given_lion": 0.32,
+      "wilson95": [
+        0.1720498751689114,
+        0.515900862654233
+      ],
+      "verdict_class": "inconclusive"
+    },
+    "shift_-1": {
+      "cond_n": 25,
+      "cond_hits": 8,
+      "p_lamb_given_lion": 0.32,
+      "wilson95": [
+        0.1720498751689114,
+        0.515900862654233
+      ],
+      "verdict_class": "inconclusive"
+    },
+    "shift_+0": {
+      "cond_n": 25,
+      "cond_hits": 7,
+      "p_lamb_given_lion": 0.28,
+      "wilson95": [
+        0.14283673837381572,
+        0.47576971896558296
+      ],
+      "verdict_class": "inconclusive"
+    },
+    "shift_+1": {
+      "cond_n": 25,
+      "cond_hits": 7,
+      "p_lamb_given_lion": 0.28,
+      "wilson95": [
+        0.14283673837381572,
+        0.47576971896558296
+      ],
+      "verdict_class": "inconclusive"
+    },
+    "shift_+2": {
+      "cond_n": 25,
+      "cond_hits": 7,
+      "p_lamb_given_lion": 0.28,
+      "wilson95": [
+        0.14283673837381572,
+        0.47576971896558296
+      ],
+      "verdict_class": "inconclusive"
+    }
+  }
+}

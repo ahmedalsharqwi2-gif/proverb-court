@@ -1,0 +1,67 @@
+# Data Provenance & Licensing
+
+**Date:** 2026-12-01
+
+## Source
+
+All weather data is **ERA5 reanalysis** served by the **Open-Meteo
+Historical Weather API** (`archive-api.open-meteo.com/v1/archive`).
+
+- Model: ERA5 (Copernicus Climate Change Service, C3S), 0.25° grid
+  (~25 km) — **reanalysis, not direct weather-station measurements**.
+- Coverage per file: 1950-01-01 → 2025-12-31, daily, 27,759 values per
+  variable.
+- The 75 complete Coptic years 1667–1741 A.M. map onto Gregorian
+  1950–2025; the app always distinguishes "76 dataset years" from
+  "75 complete Coptic years".
+
+| File | Place | Lat | Lon | Timezone | Variables |
+|---|---|---|---|---|---|
+| data/cairo.json | Cairo | 30.00 | 31.25 | Africa/Cairo | tmin, tmax, gust, wind, precip, sun |
+| data/alexandria.json | Alexandria | 31.00 | 30.00 | Africa/Cairo | same |
+| data/aswan.json | Aswan | 24.00 | 33.00 | Africa/Cairo | same |
+| data/winchester.json | Winchester | 51.00 | −1.25 | Europe/London | same |
+| data/london.json | London | 51.50 | −0.25 | UTC | same + wdir |
+
+Units: temperatures °C; wind/gust km/h (daily max gust, daily mean wind);
+precipitation mm/day; wind direction degrees; sunshine hours (London's
+`sun` is seconds — that variable is unused in every verdict).
+
+## Reproducing the pulls
+
+`scripts/fetch_data.py` re-downloads any place with the documented API
+parameters (daily `temperature_2m_min`, `temperature_2m_max`,
+`wind_speed_10m_mean`, `wind_gusts_10m_max`, `precipitation_sum`,
+`wind_direction_10m_dominant` where present, `sunshine_duration`;
+`wind_speed_unit=kmh`, model `era5`, cell selection `nearest`).
+
+**Known provenance gap (documented, disclosed 2026-12-01):** a refetch of
+Aswan reproduced `gust` and `precip` exactly (27,759/27,759 identical
+values) but `tmin`/`tmax` came back ~0.77 °C lower on every day and the
+mean wind differed systematically. The original pull therefore used a
+slightly different configuration (likely a different wind aggregation
+and/or model/elevation variant) that could not be reconstructed from the
+files alone, and the API rate limit stopped further probing on the same
+day. Consequences, honestly stated: the committed files are the frozen
+source of truth for every verdict; the exact original pull parameters are
+not fully recoverable; the independent validator and the test suite pin
+the frozen files, so any future regenerated dataset would be a new,
+separately versioned dataset — never a silent swap.
+
+## Licensing (verified 2026-12-01 against open-meteo.com/en/license)
+
+- Open-Meteo API data: **CC BY 4.0**. Obligations: appropriate credit,
+  link to the license, changes indicated; a link next to where the data is
+  displayed.
+- Upstream ERA5: Copernicus C3S license (free to use with attribution).
+- App compliance: the site footer on every page links "Open-Meteo" to
+  open-meteo.com and "CC BY 4.0" to the license deed, in both English and
+  Arabic; the README carries the same attribution.
+- Recommended citation (from Open-Meteo): Zippenfenig, P. (2023).
+  Open-Meteo.com Weather API. Zenodo. https://doi.org/10.5281/ZENODO.7970649
+
+## Geographic limitations (stated in-app)
+
+ERA5 grid cells are ~25 km: values represent grid-cell averages, not a
+point station. Alexandria's cell includes marine influence; Aswan's
+precipitation is near zero year-round, which the C2 verdicts reflect.
