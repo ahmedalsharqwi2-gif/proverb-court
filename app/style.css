@@ -823,7 +823,7 @@ html[lang="ar"] .stamp-word { font-size: 1.35rem; letter-spacing: 0.04em; }
   position: absolute;
   top: 2px;
   bottom: 2px;
-  background: linear-gradient(90deg, rgba(230, 198, 92, 0.28), rgba(230, 198, 92, 0.5));
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.22), rgba(245, 158, 11, 0.42));
   border-radius: 999px;
 }
 .rb-mark {
