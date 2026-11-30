@@ -115,7 +115,9 @@ export function renderClaim(container, ctx) {
     head.append(el('p', 'source-short', t('claim.source') + ': ' + (getLang() === 'ar' && claim.source.short_ar ? claim.source.short_ar : claim.source.short)));
   }
   const src = el('details', 'source-box');
-  const srcSummary = el('summary', null, t('claim.source'));
+  const srcSummary = el('summary');
+  srcSummary.append(el('span', 'source-label', t('claim.source')),
+    el('span', 'source-hint', t('claim.sourceHint')));
   src.append(srcSummary, el('p', null, claim.source ? claim.source.citation : ''));
   // Original wording + transliteration live here only (purity: not in main view)
   const origText = getLang() === 'ar' ? claim.text_en : claim.text_ar;

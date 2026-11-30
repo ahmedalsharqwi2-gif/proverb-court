@@ -341,10 +341,7 @@ html[lang="en"] .claim-no { text-transform: uppercase; letter-spacing: 0.08em; }
   padding: 20px;
   margin-top: 28px;
 }
-.definition-box .box-title, .source-box summary {
-  position: absolute;
-  top: -0.85em;
-  inset-inline-start: 16px;
+.definition-box .box-title, .source-label {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -354,17 +351,40 @@ html[lang="en"] .claim-no { text-transform: uppercase; letter-spacing: 0.08em; }
   font-weight: 700;
   color: var(--ink-2);
 }
-html[lang="ar"] .definition-box .box-title, html[lang="ar"] .source-box summary { font-family: var(--font-ui-ar); }
-html[lang="en"] .definition-box .box-title, html[lang="en"] .source-box summary {
+.definition-box .box-title {
+  position: absolute;
+  top: -0.85em;
+  inset-inline-start: 16px;
+}
+html[lang="ar"] .definition-box .box-title, html[lang="ar"] .source-label { font-family: var(--font-ui-ar); }
+html[lang="en"] .definition-box .box-title, html[lang="en"] .source-label {
   text-transform: uppercase; letter-spacing: 0.12em;
 }
 /* fieldset label chips carry their own chip border — no ruling line on them */
 .definition-box .box-title::after { display: none; }
 .definition-box .box-title { padding-bottom: 2px; }
 .definition-box { padding-top: 26px; }
-.source-box { padding-top: 30px; margin-top: 24px; }
-.source-box summary { cursor: pointer; list-style: none; }
+.source-box { padding: 12px 20px; margin-top: 24px; }
+.source-box summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
 .source-box summary::-webkit-details-marker { display: none; }
+.source-box summary::after {
+  content: "▾";
+  margin-inline-start: auto;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  transition: transform 120ms ease;
+}
+.source-box[open] summary::after { transform: rotate(180deg); }
+.source-box[open] summary { margin-bottom: 10px; }
+.source-hint { font-size: 0.8125rem; font-weight: 400; color: var(--ink-2); }
+.source-box summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 8px; }
 .definition-text, .source-box p {
   color: var(--ink);
   font-size: 0.9375rem;
