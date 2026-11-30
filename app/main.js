@@ -71,7 +71,7 @@ function writeHash() {
     p.set('place', state.place);
   }
   const qs = p.toString();
-  history.replaceState(null, '', location.pathname + (qs ? '#' + qs : ''));
+  history.replaceState(null, '', location.pathname + location.search + (qs ? '#' + qs : ''));
 }
 
 // ---------- rendering ----------
