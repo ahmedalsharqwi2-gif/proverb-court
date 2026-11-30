@@ -10,3 +10,9 @@ One line per significant Kiro interaction. Honest record; entries added as they 
   - .kiro/specs/proverb-court/design.md (202 lines): module layout (4 pure-ESM engine modules), data contract, Coptic calendar algorithm (JDN epoch 284-08-29, leap = year mod 4 == 3), predict-before-reveal flow (sessionStorage belief gate), RTL/LTR via logical CSS, CSS-only stamp, URL scheme, methodology page, full file tree.
   - .kiro/specs/proverb-court/tasks.md (186 lines): 34 tasks in 6 phases, each with verification step and "Maps:" line to R0-R17 / P1-P13.
 - Kiro noted R9 blocks (1667-1741 A.M.) map to ~1950-2025 Gregorian, matching data range.
+
+## 2026-11-30 23:12 EET — Session 3: calendar engine + intervals (kiro-cli headless)
+- Kiro found and flagged a spec bug: tasks.md spot-check "1950-01-01 → 1666/5/17" is wrong; correct is 1666/4/23 (matches RD 103605 epoch and 2025-09-11=1742/1/1 anchor). I independently verified with Python: JDN(epoch)=1825030, 1950-01-01 → 1666/4/23. Correct.
+- Built: engine/calendar.js (JDN-based), scripts/gen_fixture.py, tests/fixtures/coptic_fixture.json (27,759 rows), engine/intervals.js (Wilson).
+- Next session: removed dead buggy line from calendar.js, wrote tests/calendar.test.js (21 tests, P1-P5 + full-fixture P4) and tests/intervals.test.js (18 tests, textbook values + bounds + monotonicity).
+- Result: 39 tests, 9 suites, 0 failures.
