@@ -16,3 +16,8 @@ One line per significant Kiro interaction. Honest record; entries added as they 
 - Built: engine/calendar.js (JDN-based), scripts/gen_fixture.py, tests/fixtures/coptic_fixture.json (27,759 rows), engine/intervals.js (Wilson).
 - Next session: removed dead buggy line from calendar.js, wrote tests/calendar.test.js (21 tests, P1-P5 + full-fixture P4) and tests/intervals.test.js (18 tests, textbook values + bounds + monotonicity).
 - Result: 39 tests, 9 suites, 0 failures.
+
+## 2026-11-30 23:16 EET — Sessions 5-6: metrics engine + property tests
+- Session 5 (killed at sandbox limit mid-run): wrote engine/metrics.js (432 lines: loadSeries, copticMonthWindows, checkCompleteness, computeMetric with rank/count_days/delta/conditional, computePeriodBlocks).
+- Session 6: tests/metrics.test.js (17 tests: P6 monotonicity, P10 strict ties, P11 threshold boundary, P12 delta sign incl. month-wrapping). No engine bugs found.
+- Full suite: 56 pass, 0 fail.
