@@ -261,12 +261,12 @@ function renderVerdict(panel, { interp, v, bet }) {
   } else if (v.kind === 'tercile_conditional') {
     // UK2-style: P(outcome | condition) with Wilson CI vs 1/3
     stat(formatPct(v.p_lamb_given_lion, 0), t('verdict.stat.pLamb'), 'stat-big');
-    stat(formatNumber(v.lion_lamb_hits) + ' / ' + formatNumber(v.lion_n), t('verdict.stat.condCount'));
+    stat(formatNumber(v.lion_lamb_hits) + ' ' + t('units.of') + ' ' + formatNumber(v.lion_n), t('verdict.stat.condCount'));
     stat(formatPct(v.chance_baseline), t('verdict.chance'));
   } else {
     stat(formatPct(v.hitRate, 0), t('verdict.hitRate'), 'stat-big');
     stat(formatNumber(v.n), t('verdict.n'));
-    stat(formatNumber(v.hitYears) + ' / ' + formatNumber(v.n), t('verdict.hitYears'));
+    stat(formatNumber(v.hitYears) + ' ' + t('units.of') + ' ' + formatNumber(v.n), t('verdict.hitYears'));
     stat(formatPct(v.chance_baseline), t('verdict.chance'));
   }
 

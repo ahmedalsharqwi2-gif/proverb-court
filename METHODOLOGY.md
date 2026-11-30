@@ -9,6 +9,12 @@ Verdict rules are frozen per interpretation in `claims/*.json` (`verdict_rules`)
 Recompute check: `tests/claims_consistency.test.js` re-derives every stored verdict
 from the frozen rules and the shipped statistics.
 
+The 50% bar used for rank claims is a **declared decision threshold we froze** for
+testing a most-years/dominance wording — it is our judging criterion, not a number
+the proverb itself mathematically entails. A dominance saying could in principle be
+tested against any plurality bar; we declared 50% plus a 2x lift over chance up front
+and report results against that declared bar.
+
 ## Egyptian claims (Coptic calendar, Cairo / Alexandria / Aswan)
 
 ### C1 — Touba «طوبة تخلي الشابة كركوبة»
@@ -26,9 +32,10 @@ from the frozen rules and the shipped statistics.
 - Chance baseline 1/12 = 8.3%; same verdict rule as C1.
 - Result: NOT SUPPORTED (both interpretations, all three cities). C2-a Cairo:
   Amshir ranked first in only 13/75 = 17.3% of years [10.4-27.4]. That is 2.1x
-  the chance rate but far under the 50% majority bar the saying claims — another
-  month tops the ranking in about 5 of 6 years. The proverb overstates Amshir's
-  dominance even though Amshir is windier than a random month.
+  the chance rate but far under the frozen 50% decision bar (declared for a
+  most-years claim, see above) — another month tops the ranking in about 5 of 6
+  years. The proverb overstates Amshir's dominance even though Amshir is windier
+  than a random month.
 
 ### C3 — Baba «بابة خش واقفل الدرابة»
 - Frozen definition: Baba (Paopi, Coptic month 2) mean daily tmin is lower than

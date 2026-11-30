@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run unit and consistency tests
+        run: node --test tests/*.test.js
+      - name: Recompute verdicts and verify shipped statistics are reproducible
+        run: |
+          node scripts/compute_verdicts.mjs
+          git diff --exit-code app/verdicts.json

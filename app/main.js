@@ -13,6 +13,12 @@ const state = {
 let claims = [];         // parsed claims/*.json
 let verdicts = {};       // parsed app/verdicts.json
 
+// Deterministic capture mode: ?noanim disables all animation/transition so
+// screenshots land on the settled frame.
+if (new URLSearchParams(location.search).has('noanim')) {
+  document.documentElement.classList.add('noanim');
+}
+
 // ---------- data loading (one-time, cached) ----------
 
 async function fetchJSON(url) {

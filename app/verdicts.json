@@ -570,23 +570,5 @@
     "verdict_key": "inconclusive",
     "interval_verdict_key": "inconclusive",
     "blocks": null
-  },
-  "UK2/UK2-a/winchester": {
-    "kind": "tercile_conditional",
-    "hitYears": 7,
-    "n": 76,
-    "cond_n": 25,
-    "lion_n": 25,
-    "lion_lamb_hits": 7,
-    "p_lamb_given_lion": 0.28,
-    "lamb_lion_lower": 0.14283673837381572,
-    "lamb_lion_upper": 0.47576971896558296,
-    "lower": 0.14283673837381572,
-    "upper": 0.47576971896558296,
-    "base_outcome_rate": 0.32894736842105265,
-    "chance_baseline": 0.3333333333333333,
-    "verdict_key": "inconclusive",
-    "interval_verdict_key": "inconclusive",
-    "blocks": null
   }
 }

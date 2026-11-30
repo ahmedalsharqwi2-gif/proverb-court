@@ -880,3 +880,9 @@ html[lang="ar"] .stamp-word { font-size: 1.35rem; letter-spacing: 0.04em; }
   font-size: 0.8rem;
   margin: 0 0 0.5rem;
 }
+
+/* deterministic capture mode (?noanim) */
+.noanim *, .noanim *::before, .noanim *::after {
+  animation: none !important;
+  transition: none !important;
+}
