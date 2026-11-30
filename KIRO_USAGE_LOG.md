@@ -49,3 +49,13 @@ The following was completed by hand after Kiro CLI returned UsageLimitReachedErr
 - UK1 wording reconciled to the frozen east-wind test (Inwards 1893 via Gutenberg #46338); fair/bright wording removed.
 - tests/claims_consistency.test.js + tests/i18n_purity.test.js written by hand (106 tests green across 6 files).
 - METHODOLOGY.md (freeze log) restored — the 00:13 session referenced it but it was never committed.
+
+## 2026-12-01 ~00:52-00:55 Cairo — light-theme redesign (hand work, post-quota)
+
+Ahmed's design direction changed: minimalist, light, cheerful colors replacing the
+dark/gold ornamental theme. Rewrote the palette and surfaces by hand in
+`app/style.css` (variable-driven swap: warm paper background, amber accent, flat
+cards, soft neutral shadows; removed vignettes, glows, engraved frames), recolored
+`app/seal.svg`, cache-busted the stylesheet (`style.css?v=light1`), fixed a real
+bug the capture work exposed (`writeHash` dropped `location.search`). No Kiro
+session involved — monthly quota exhausted. Commits e6acd60, 663f3a7, e0302b2.
