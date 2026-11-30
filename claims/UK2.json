@@ -15,7 +15,9 @@
   },
   "testability": "testable",
   "not_testable_reason": null,
-  "places": ["london", "winchester"],
+  "places": [
+    "london"
+  ],
   "interpretations": [
     {
       "id": "UK2-a",
@@ -26,8 +28,14 @@
         "composite": "storminess",
         "aggregation": "tercile_conditional",
         "month": 3,
-        "early": { "start_day": 1, "days": 7 },
-        "late": { "start_day": 25, "days": 7 },
+        "early": {
+          "start_day": 1,
+          "days": 7
+        },
+        "late": {
+          "start_day": 25,
+          "days": 7
+        },
         "condition_tercile": "upper",
         "outcome_tercile": "lower"
       },
@@ -39,7 +47,10 @@
         "method": "wilson_ci",
         "supported_if": "wilson_ci_lower_gt_1_3"
       },
-      "adjustable": ["early", "late"],
+      "adjustable": [
+        "early",
+        "late"
+      ],
       "proxy": false,
       "proxy_note": null
     }

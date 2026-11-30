@@ -61,6 +61,18 @@ const translations = {
     'stamp.supported': 'مدعوم',
     'stamp.partially_supported': 'جزئي',
     'stamp.not_supported': 'مرفوض',
+    'stamp.inconclusive': 'غير حاسم',
+    'stamp.not_testable': 'لا يُختبر',
+    'stamp.insufficient_data': 'بيانات ناقصة',
+    'verdict.insufficient_data': 'بيانات غير كافية',
+    'verdict.stat.condRate': 'المعدل عند تحقق الشرط',
+    'verdict.stat.baseRate': 'المعدل الأساسي (كل السنوات)',
+    'verdict.stat.diffCI': 'فترة ٩٥٪ لفرق المعدلين',
+    'verdict.stat.condN': 'سنوات تحقق الشرط',
+    'verdict.stat.triggerShare': 'نسبة الأيام الشرقية (سنوات الشرط)',
+    'verdict.stat.nonTriggerShare': 'نسبة الأيام الشرقية (باقي السنوات)',
+    'verdict.stat.pLamb': 'احتمال نهاية «حمل» بعد بداية «أسد»',
+    'verdict.stat.condCount': 'سنوات الشرط المتحققة',
     'units.years': 'سنة',
     'units.of': 'من',
   },
@@ -116,6 +128,18 @@ const translations = {
     'stamp.supported': 'UPHELD',
     'stamp.partially_supported': 'PARTIAL',
     'stamp.not_supported': 'STRUCK',
+    'stamp.inconclusive': 'UNDECIDED',
+    'stamp.not_testable': 'NO TRIAL',
+    'stamp.insufficient_data': 'NO DATA',
+    'verdict.insufficient_data': 'Insufficient data',
+    'verdict.stat.condRate': 'Rate in condition years',
+    'verdict.stat.baseRate': 'Base rate (all years)',
+    'verdict.stat.diffCI': '95% CI of the difference',
+    'verdict.stat.condN': 'Condition years',
+    'verdict.stat.triggerShare': 'Easterly share (easterly-Candlemas years)',
+    'verdict.stat.nonTriggerShare': 'Easterly share (other years)',
+    'verdict.stat.pLamb': 'P(lamb ending | lion start)',
+    'verdict.stat.condCount': 'Years meeting the condition',
     'units.years': 'years',
     'units.of': 'of',
   }
@@ -124,7 +148,9 @@ const translations = {
 const PLACES = {
   cairo:       { ar: 'القاهرة',     en: 'Cairo' },
   alexandria:  { ar: 'الإسكندرية',  en: 'Alexandria' },
-  aswan:       { ar: 'أسوان',       en: 'Aswan' }
+  aswan:       { ar: 'أسوان',       en: 'Aswan' },
+  winchester:  { ar: 'وينشستر',     en: 'Winchester' },
+  london:      { ar: 'لندن',        en: 'London' }
 };
 
 let currentLang = localStorage.getItem('pc-lang') || 'en';
@@ -163,4 +189,39 @@ export function setLang(lang) {
 export function applyDocumentLang() {
   document.documentElement.lang = currentLang;
   document.documentElement.dir = (currentLang === 'ar') ? 'rtl' : 'ltr';
+}
+
+// ── Number formatting (language-purity requirement) ───────────────────────────
+// AR mode: Eastern Arabic-Indic digits (٠١٢٣٤٥٦٧٨٩).
+// EN mode: standard ASCII digits.
+
+const EASTERN = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
+function toEastern(str) {
+  return String(str).replace(/[0-9]/g, d => EASTERN[d]);
+}
+
+/**
+ * Format an integer or float for display.
+ *   formatNumber(53)      → "53"  (EN) / "٥٣"  (AR)
+ *   formatNumber(0.707)   → "0.707" (EN) / "٠.٧٠٧" (AR)
+ */
+export function formatNumber(n) {
+  const s = String(n);
+  return currentLang === 'ar' ? toEastern(s) : s;
+}
+
+/**
+ * Format a 0–1 rate as a percentage string.
+ *   formatPct(0.707, 0)   → "71%" (EN) / "٧١٪" (AR)
+ *   formatPct(0.0833, 1)  → "8.3%" (EN) / "٨.٣٪" (AR)
+ * @param {number} x       0–1 value
+ * @param {number} digits  decimal places (default 1)
+ */
+export function formatPct(x, digits = 1) {
+  const raw = (x * 100).toFixed(digits).replace(/\.0$/, '');
+  if (currentLang === 'ar') {
+    return toEastern(raw) + '٪';
+  }
+  return raw + '%';
 }

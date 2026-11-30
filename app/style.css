@@ -579,3 +579,6 @@ html[lang="ar"] .stat-label { text-transform: none; letter-spacing: 0; font-size
 
 .proverb-translit { color: #b9a86a; font-style: italic; margin: 0.2rem 0; }
 .source-short { color: #8f8672; font-size: 0.85rem; margin: 0.3rem 0; }
+
+.nt-reason { color: #cfc4a8; font-size: 1.05rem; line-height: 1.7; max-width: 46ch; margin: 0.6rem auto; text-align: center; }
+.source-orig { color: #b9a86a; font-size: 0.95rem; margin-top: 0.4rem; }

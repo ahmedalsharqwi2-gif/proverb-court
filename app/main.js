@@ -23,13 +23,14 @@ async function fetchJSON(url) {
   return res.json();
 }
 
+const CLAIM_IDS = ['C1', 'C2', 'C3', 'C6', 'G1', 'UK1', 'UK2'];
+
 async function loadData() {
-  const [c1, c2, v] = await Promise.all([
-    fetchJSON('../claims/C1.json'),
-    fetchJSON('../claims/C2.json'),
+  const [loaded, v] = await Promise.all([
+    Promise.all(CLAIM_IDS.map((id) => fetchJSON(`../claims/${id}.json`))),
     fetchJSON('verdicts.json'),
   ]);
-  claims = [c1, c2];
+  claims = loaded;
   verdicts = v;
 }
 
