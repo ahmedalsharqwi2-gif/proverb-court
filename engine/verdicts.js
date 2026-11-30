@@ -152,6 +152,36 @@ export function chanceBaseline(interpretation, metricResult) {
 // ─── Core decision rule ───────────────────────────────────────────────────────
 
 /**
+ * Apply the claim's own verdict rules (requirements §2 schema) to a result.
+ *
+ * Rules (all fields required in the claim JSON):
+ *   supported_min        — minimum hit rate for "supported"
+ *   partial_min          — minimum hit rate for "partially supported"
+ *   min_lift_over_chance — minimum hitRate / chanceBaseline ratio for
+ *                          "supported" (guards against a high hit rate that
+ *                          is still indistinguishable from chance)
+ *
+ * @param {{ supported_min: number, partial_min: number, min_lift_over_chance: number }} rules
+ * @param {number} hitRate        Observed hit rate in [0, 1].
+ * @param {number} n              Sample size (years).
+ * @param {number} chanceBaseline Pure-chance hit probability.
+ * @returns {'supported'|'partially_supported'|'not_supported'|'insufficient_data'}
+ */
+export function applyVerdictRules(rules, hitRate, n, chanceBaseline) {
+  if (!rules || !Number.isFinite(hitRate) || n === 0 || !chanceBaseline) {
+    return 'insufficient_data';
+  }
+  const lift = hitRate / chanceBaseline;
+  if (hitRate >= rules.supported_min && lift >= rules.min_lift_over_chance) {
+    return 'supported';
+  }
+  if (hitRate >= rules.partial_min) {
+    return 'partially_supported';
+  }
+  return 'not_supported';
+}
+
+/**
  * Select a verdict key from Wilson-interval statistics and claim baseline.
  *
  * Decision rule (from design.md §2 / requirements R4):

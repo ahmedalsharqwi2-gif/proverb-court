@@ -1,0 +1,38 @@
+{
+  "id": "C1",
+  "text_ar": "طوبة تخلي الشابة كركوبة",
+  "text_en": "Touba makes the young woman hunch over (from cold)",
+  "source": {
+    "citation": "Egyptian Coptic-calendar folk proverb (Sanad, wording research pending)",
+    "wording_verified": false
+  },
+  "testability": "testable",
+  "not_testable_reason": null,
+  "interpretations": [
+    {
+      "id": "C1-a",
+      "label_ar": "طوبة هي الشهر الأبرد (بمتوسط درجة الحرارة الصغرى اليومية)",
+      "label_en": "Touba (Coptic month 5) has the lowest monthly mean of daily minimum temperature among all 12 regular Coptic months",
+      "calendar": "coptic",
+      "metric": {
+        "variable": "tmin",
+        "aggregation": "rank",
+        "threshold_gte": null
+      },
+      "comparison": {
+        "type": "rank",
+        "target_month": 5,
+        "top_k": 1
+      },
+      "chance_baseline": 0.0833333333333333,
+      "verdict_rules": {
+        "supported_min": 0.50,
+        "partial_min": 0.25,
+        "min_lift_over_chance": 2.0
+      },
+      "adjustable": ["top_k"],
+      "proxy": false,
+      "proxy_note": null
+    }
+  ]
+}

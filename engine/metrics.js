@@ -236,11 +236,19 @@ export function computeMetric(interpretation, series, copticYears) {
 
     let isHit = false;
 
+    // Direction of the comparison (defaults preserve the original behaviour).
+    const direction = comparison?.direction; // 'higher' | 'lower' (delta: sign of change)
+
     if (aggregation === 'rank') {
-      // Build aggregate (mean) for every month
+      // Build aggregate (mean) for every month.
+      // comparison.rank_direction: 'highest' (default) | 'lowest' — for claims
+      // like "month X is the coldest" the extreme is the LOWEST value, so the
+      // values are negated before strict top-k ranking.
+      const rankDir = comparison?.rank_direction ?? 'highest';
       const monthValues = new Map();
       for (const [m, dates] of windows) {
-        monthValues.set(m, _mean(dates, series, variable));
+        const mu = _mean(dates, series, variable);
+        monthValues.set(m, mu === null ? null : (rankDir === 'lowest' ? -mu : mu));
       }
       isHit = _strictTopKHit(monthValues, targetMonth, topK);
 
@@ -264,7 +272,13 @@ export function computeMetric(interpretation, series, copticYears) {
         : null;
 
       if (targetAgg !== null && precedingAgg !== null) {
-        isHit = targetAgg - precedingAgg > 0;
+        const delta = targetAgg - precedingAgg;
+        // comparison.direction: 'drop' (default 'rise') — a hit is a negative
+        // delta when the claim says the weather variable DROPS in the target
+        // month (e.g. "cold arrives": tmin falls from Thout to Paopi).
+        isHit = direction === 'drop'
+          ? delta < 0
+          : delta > 0;
       }
     }
 
@@ -355,22 +369,28 @@ function _computeConditional(interpretation, series, copticYears) {
 }
 
 /**
- * Map a list of Coptic years to Gregorian years covered by the data series.
- * We take the Gregorian year of each Coptic year start (1 Thout).
+ * Map a list of Coptic years to Gregorian years whose Jul 15 the data covers.
+ *
+ * Verified anchor: Coptic year 1666/1/1 = Gregorian 1949-09-11, i.e. Coptic
+ * year CY starts ~11 Sep of Gregorian year CY + 283 and ends ~10 Sep of
+ * CY + 284.  For the 75 testable Coptic years 1667–1741 the Gregorian years
+ * touched are 1950–2025, which is exactly the data range.
  */
 function _gregYearsFromCopticYears(copticYears, series) {
   if (copticYears.length === 0) return [];
   const minCY = Math.min(...copticYears);
   const maxCY = Math.max(...copticYears);
 
-  // The Gregorian years overlapping these Coptic years span roughly
-  // (minCY - 284) to (maxCY - 284 + 1).
-  const startGreg = minCY - 284;
-  const endGreg   = maxCY - 284 + 1;
+  const startGreg = minCY + 283;
+  const endGreg   = maxCY + 284;
 
   const years = [];
   for (let gy = startGreg; gy <= endGreg; gy++) {
-    years.push(gy);
+    // Only include years where Jul 15 is in the series
+    const jul15 = `${gy}-07-15`;
+    if (jul15 >= series.start && series.get(jul15, 'precip') !== null) {
+      years.push(gy);
+    }
   }
   return years;
 }

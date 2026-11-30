@@ -1,0 +1,63 @@
+{
+  "id": "C2",
+  "text_ar": "أمشير أبو الزعابيب الكتير ياخد العجوزة ويطير",
+  "text_en": "Amshir, father of many whirlwinds, picks up the old woman and flies away",
+  "source": {
+    "citation": "Egyptian Coptic-calendar folk proverb (Sanad, wording research pending)",
+    "wording_verified": false
+  },
+  "testability": "testable",
+  "not_testable_reason": null,
+  "interpretations": [
+    {
+      "id": "C2-a",
+      "label_ar": "أمشير (الشهر الكبطي 6) يمتلك أكبر عدد من أيام الرياح الشديدة (هبّات ريح ≥ 50 كم/س) مقارنةً بأي شهر كبطي آخر",
+      "label_en": "Amshir (Coptic month 6) has the most gale days (wind gusts ≥ 50 km/h) of any Coptic month",
+      "calendar": "coptic",
+      "metric": {
+        "variable": "gust",
+        "aggregation": "count_days",
+        "threshold_gte": 50
+      },
+      "comparison": {
+        "type": "rank",
+        "target_month": 6,
+        "top_k": 1
+      },
+      "chance_baseline": 0.0833333333333333,
+      "verdict_rules": {
+        "supported_min": 0.50,
+        "partial_min": 0.25,
+        "min_lift_over_chance": 2.0
+      },
+      "adjustable": ["threshold_gte", "top_k"],
+      "proxy": false,
+      "proxy_note": null
+    },
+    {
+      "id": "C2-b",
+      "label_ar": "أمشير (الشهر الكبطي 6) يمتلك أعلى متوسط لسرعة الرياح اليومية مقارنةً بأي شهر كبطي آخر (تعريف مختلف)",
+      "label_en": "Amshir (Coptic month 6) has the highest monthly mean of daily mean wind speed of any Coptic month (different definition)",
+      "calendar": "coptic",
+      "metric": {
+        "variable": "wind",
+        "aggregation": "rank",
+        "threshold_gte": null
+      },
+      "comparison": {
+        "type": "rank",
+        "target_month": 6,
+        "top_k": 1
+      },
+      "chance_baseline": 0.0833333333333333,
+      "verdict_rules": {
+        "supported_min": 0.50,
+        "partial_min": 0.25,
+        "min_lift_over_chance": 2.0
+      },
+      "adjustable": ["top_k"],
+      "proxy": true,
+      "proxy_note": "Daily mean wind speed (wind) is used as a proxy for gustiness; the proverb specifically evokes violent gusts (زعابيب), not sustained wind."
+    }
+  ]
+}
