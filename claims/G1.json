@@ -15,12 +15,14 @@
   },
   "testability": "testable",
   "not_testable_reason": null,
-  "places": ["winchester"],
+  "places": [
+    "winchester"
+  ],
   "interpretations": [
     {
       "id": "G1-a",
-      "label_ar": "إذا كان يوم 15 يوليو ممطرًا (هطول ≥ 1 ملم)، فإن احتمال سقوط ≥ 20 يومًا ممطرًا في الأربعين يومًا التالية يتجاوز المعدل الأساسي غير المشروط",
-      "label_en": "If 15 July is wet (precip ≥ 1 mm), the probability of ≥ 20 wet days in the following 40 days exceeds the unconditional base rate; the difference Wilson CI must exclude 0",
+      "label_ar": "في يوم سان سويثن (١٥ يوليو): إذا كان ممطرًا (هطول ≥ ١ ملم)، يزيد احتمال سقوط ≥ ٢٠ يومًا ممطرًا في الأربعين يومًا التالية عن المعدل العام؛ ومجال ثقة نيوكوم للفرق يستبعد الصفر",
+      "label_en": "On St Swithin's Day (15 July): if wet (precip ≥ 1 mm), the probability of ≥ 20 wet days in the following 40 days exceeds the unconditional base rate; Newcombe CI of the difference must exclude 0",
       "calendar": "gregorian",
       "metric": {
         "variable": "precip",
@@ -39,9 +41,32 @@
         "min_lift_over_chance": null,
         "method": "conditional_wilson_ci"
       },
-      "adjustable": ["threshold_gte", "min_wet_days"],
+      "adjustable": [
+        "threshold_gte",
+        "min_wet_days"
+      ],
       "proxy": false,
       "proxy_note": null
     }
-  ]
+  ],
+  "anchors": {
+    "en": [
+      [
+        "Swithin"
+      ],
+      [
+        "rain",
+        "wet"
+      ]
+    ],
+    "ar": [
+      [
+        "سويثن"
+      ],
+      [
+        "مطر",
+        "ممطر"
+      ]
+    ]
+  }
 }

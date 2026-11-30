@@ -18,8 +18,8 @@
   "interpretations": [
     {
       "id": "C3-a",
-      "label_ar": "يبدأ شهر بابة (الشهر الكبطي 2) بانخفاض في متوسط درجة الحرارة الصغرى اليومية مقارنةً بشهر توت السابق (الشهر 1)، أي أن الفرق (بابة − توت) سالب",
-      "label_en": "Paopi (Coptic month 2) mean daily tmin is lower than the preceding month Thout (month 1), i.e. the delta (Paopi − Thout) is negative — temperature drops when Baba begins",
+      "label_ar": "يبدأ شهر بابة (الشهر الكبطي ٢) بانخفاض في متوسط درجة الحرارة الصغرى اليومية مقارنةً بشهر توت السابق (الشهر ١)، أي أن الفرق (بابة − توت) سالب",
+      "label_en": "Baba (Paopi, Coptic month 2) mean daily minimum temperature is lower than the preceding month Thout (month 1), i.e. the delta (Paopi minus Thout) is negative",
       "calendar": "coptic",
       "metric": {
         "variable": "tmin",
@@ -41,5 +41,17 @@
       "proxy": false,
       "proxy_note": null
     }
-  ]
+  ],
+  "anchors": {
+    "en": [
+      [
+        "Baba"
+      ]
+    ],
+    "ar": [
+      [
+        "بابة"
+      ]
+    ]
+  }
 }

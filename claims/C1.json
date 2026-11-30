@@ -49,5 +49,17 @@
       "proxy_note": null
     }
   ],
-  "translit": "Tooba tikhalli el-shabba korkooba"
+  "translit": "Tooba tikhalli el-shabba korkooba",
+  "anchors": {
+    "en": [
+      [
+        "Touba"
+      ]
+    ],
+    "ar": [
+      [
+        "طوبة"
+      ]
+    ]
+  }
 }

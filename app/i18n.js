@@ -12,7 +12,7 @@ const translations = {
   ar: {
     'app.tagline': 'هل تصدّق المثل؟ البيانات تحكم',
     'nav.home': 'الرئيسية',
-    'nav.lang': 'English',
+    'nav.lang': 'الإنجليزية',
     'home.heading': 'دعاوى الأمثال',
     'home.subheading': 'اختر مثلًا، اختر مكانًا، ثم راهن قبل أن ترى الحكم',
     'home.place': 'المكان',
@@ -45,11 +45,10 @@ const translations = {
     'verdict.blocks': 'ثلاث فترات، ٢٥ سنة قبطية لكل فترة',
     'verdict.blocksNote': 'فترات الثقة للفترات الثلاث متداخلة، فلا يُستنتج اتجاه عبر الزمن.',
     'verdict.caveat': 'تنبيه: هذه نتيجة نموذج إعادة تحليل (بيانات المناخ)، وليست سجلات محطات؛ شبكة تقريبية ٢٥ كم وقد تختلف عن التجربة المحلية.',
-    'verdict.supported': 'مدعوم',
-    'verdict.partially_supported': 'مدعوم جزئيًا',
-    'verdict.not_supported': 'غير مدعوم وفق هذا التعريف',
-    'verdict.not_testable': 'غير قابل للاختبار بهذه البيانات',
-    'verdict.inconclusive': 'غير حاسم مقارنة بالصدفة',
+    'verdict.supported': 'مدعوم',    'verdict.partially_supported': 'مدعوم جزئيًا',
+    'verdict.not_supported': 'غير مدعوم',
+    'verdict.not_testable': 'لا يُختبر',
+    'verdict.inconclusive': 'غير حاسم',
     'banner.youPredicted': 'راهنتَ',
     'banner.dataSays': 'والبيانات تقول',
     'banner.true': 'أنه يثبت',
@@ -60,11 +59,30 @@ const translations = {
     'banner.disagree': 'المحكمة خالفت توقعك',
     'banner.partialNeutral': 'لا حكم حاسم — لا رابح في هذا الرهان',
     'stamp.supported': 'مدعوم',
-    'stamp.partially_supported': 'جزئي',
-    'stamp.not_supported': 'مرفوض',
+    'stamp.partially_supported': 'مدعوم جزئيًا',
+    'stamp.not_supported': 'غير مدعوم',
     'stamp.inconclusive': 'غير حاسم',
     'stamp.not_testable': 'لا يُختبر',
     'stamp.insufficient_data': 'بيانات ناقصة',
+    'verdict.ex.rankPass': 'احتل المركز الأول في {rate} من {n} سنة [{lo}–{hi}] — يتجاوز حاجز الأغلبية ٥٠٪ بمقدار {lift}× فوق معدل الصدفة {chance}.',
+    'verdict.ex.rankFailAbove': 'احتل المركز الأول في {rate} فقط من {n} سنة [{lo}–{hi}] — فوق معدل الصدفة {chance}، لكن دون حاجز ٥٠٪ الذي يشترطه المثل؛ إذ يتفوق عليه شهر آخر في معظم السنوات.',
+    'verdict.ex.rankFailBelow': 'احتل المركز الأول في {rate} فقط من {n} سنة [{lo}–{hi}] — حتى دون معدل الصدفة {chance}؛ فيسقط المثل تمامًا.',
+    'verdict.ex.propPass': 'يتحقق في {rate} من {n} سنة [{lo}–{hi}] — أعلى بكثير من معدل الصدفة {chance}.',
+    'verdict.ex.propFail': 'يتحقق في {rate} فقط من {n} سنة [{lo}–{hi}] — المجال لا يتجاوز معدل الصدفة {chance}.',
+    'verdict.ex.condPass': 'عند تحقق الشرط ({condN} سنة) يرتفع المعدل إلى {condRate} مقابل معدل أساس {base}؛ ومجال الفرق [{lo}–{hi}] يستبعد الصفر.',
+    'verdict.ex.condFail': 'عند تحقق الشرط ({condN} سنة) المعدل {condRate} مقابل معدل أساس {base}؛ ومجال الفرق [{lo}–{hi}] يستبعد الصفر — تحته.',
+    'verdict.ex.condInc': 'عند تحقق الشرط ({condN} سنة) المعدل {condRate} مقابل معدل أساس {base}؛ ومجال الفرق [{lo}–{hi}] يشمل الصفر، فلا تستطيع البيانات حسم هذا المثل.',
+    'verdict.ex.sharePass': 'في {condN} سنة محققة للشرط بلغ المتوسط {tShare} مقابل {nShare} في باقي السنوات؛ ومجال الفرق [{lo}–{hi}] يستبعد الصفر.',
+    'verdict.ex.shareFail': 'في {condN} سنة محققة للشرط بلغ المتوسط {tShare} مقابل {nShare} في باقي السنوات؛ ومجال الفرق [{lo}–{hi}] يستبعد الصفر — تحته.',
+    'verdict.ex.shareInc': 'في {condN} سنة محققة للشرط بلغ المتوسط {tShare} مقابل {nShare} في باقي السنوات؛ ومجال الفرق [{lo}–{hi}] يشمل الصفر، فلا تستطيع البيانات حسم هذا المثل.',
+    'verdict.ex.tercPass': 'بعد بداية كالأسد ({lionN} سنة)، كانت النهاية كالحمل في {hits} منها ({rate} [{lo}–{hi}]) — المجال يتجاوز معدل الثلث.',
+    'verdict.ex.tercFail': 'بعد بداية كالأسد ({lionN} سنة)، كانت النهاية كالحمل في {hits} فقط منها ({rate} [{lo}–{hi}]) — المجال دون الثلث.',
+    'verdict.ex.tercInc': 'بعد بداية كالأسد ({lionN} سنة)، كانت النهاية كالحمل في {hits} منها ({rate} [{lo}–{hi}]) — المجال يتقاطع مع الثلث، فالصدفة غير مستبعدة.',
+    'verdict.ex.ivl': 'مجال الثقة ٩٥٪',
+    'verdict.ex.observed': 'المرصود',
+    'verdict.ex.chanceMark': 'الصدفة',
+    'verdict.ex.zeroMark': 'لا أثر',
+    'home.evidence': '٧٦ عامًا من الطقس اليومي · ٥ مدن · كل حكم يعرض حظوظه',
     'verdict.insufficient_data': 'بيانات غير كافية',
     'verdict.stat.condRate': 'المعدل عند تحقق الشرط',
     'verdict.stat.baseRate': 'المعدل الأساسي (كل السنوات)',
@@ -115,9 +133,9 @@ const translations = {
     'verdict.caveat': 'Caveat: this is an ERA5 reanalysis result (via Open-Meteo), not station records; ~25 km grid, and it may differ from lived local experience.',
     'verdict.supported': 'Supported',
     'verdict.partially_supported': 'Partially supported',
-    'verdict.not_supported': 'Not supported under this definition',
-    'verdict.not_testable': 'Not testable with this data',
-    'verdict.inconclusive': 'Inconclusive versus chance',
+    'verdict.not_supported': 'Not supported',
+    'verdict.not_testable': 'Not testable',
+    'verdict.inconclusive': 'Inconclusive',
     'banner.youPredicted': 'You predicted',
     'banner.dataSays': 'the data says',
     'banner.true': 'it holds',
@@ -127,13 +145,32 @@ const translations = {
     'banner.agree': 'The court sides with you ✓',
     'banner.disagree': 'The court ruled against your call',
     'banner.partialNeutral': 'No decisive verdict — no winner in this bet',
-    'stamp.supported': 'UPHELD',
-    'stamp.partially_supported': 'PARTIAL',
-    'stamp.not_supported': 'STRUCK',
-    'stamp.inconclusive': 'UNDECIDED',
-    'stamp.not_testable': 'NO TRIAL',
-    'stamp.insufficient_data': 'NO DATA',
+    'stamp.supported': 'SUPPORTED',
+    'stamp.partially_supported': 'PARTIALLY SUPPORTED',
+    'stamp.not_supported': 'NOT SUPPORTED',
+    'stamp.inconclusive': 'INCONCLUSIVE',
+    'stamp.not_testable': 'NOT TESTABLE',
+    'stamp.insufficient_data': 'INSUFFICIENT DATA',
     'verdict.insufficient_data': 'Insufficient data',
+    'verdict.ex.rankPass': 'Ranked first in {rate} of {n} years [{lo}–{hi}] — clears the 50% majority bar, {lift}× the {chance} chance rate.',
+    'verdict.ex.rankFailAbove': 'Ranked first in only {rate} of {n} years [{lo}–{hi}] — above the {chance} chance rate but under the 50% bar the saying needs; another month wins most years.',
+    'verdict.ex.rankFailBelow': 'Ranked first in only {rate} of {n} years [{lo}–{hi}] — even under the {chance} chance rate; the saying fails outright.',
+    'verdict.ex.propPass': 'Holds in {rate} of {n} years [{lo}–{hi}] — far above the {chance} chance rate.',
+    'verdict.ex.propFail': 'Holds in only {rate} of {n} years [{lo}–{hi}] — the interval does not clear the {chance} chance rate.',
+    'verdict.ex.condPass': 'When the trigger hits ({condN} years), the rate rises to {condRate} versus a {base} base rate; the difference interval [{lo}–{hi}] excludes zero.',
+    'verdict.ex.condFail': 'When the trigger hits ({condN} years), the rate is {condRate} versus a {base} base rate; the difference interval [{lo}–{hi}] excludes zero — below it.',
+    'verdict.ex.condInc': 'When the trigger hits ({condN} years), the rate is {condRate} versus a {base} base rate; the difference interval [{lo}–{hi}] includes zero, so the data cannot settle this saying.',
+    'verdict.ex.sharePass': 'In {condN} trigger years the share averaged {tShare} versus {nShare} in other years; the difference interval [{lo}–{hi}] excludes zero.',
+    'verdict.ex.shareFail': 'In {condN} trigger years the share averaged {tShare} versus {nShare} in other years; the difference interval [{lo}–{hi}] excludes zero — below it.',
+    'verdict.ex.shareInc': 'In {condN} trigger years the share averaged {tShare} versus {nShare} in other years; the difference interval [{lo}–{hi}] includes zero, so the data cannot settle this saying.',
+    'verdict.ex.tercPass': 'After a lion start ({lionN} years), the exit was lamb-like in {hits} of them ({rate} [{lo}–{hi}]) — the interval clears the one-in-three chance rate.',
+    'verdict.ex.tercFail': 'After a lion start ({lionN} years), the exit was lamb-like in only {hits} of them ({rate} [{lo}–{hi}]) — the interval sits under one-in-three.',
+    'verdict.ex.tercInc': 'After a lion start ({lionN} years), the exit was lamb-like in {hits} of them ({rate} [{lo}–{hi}]) — the interval straddles one-in-three, so chance is not ruled out.',
+    'verdict.ex.ivl': '95% interval',
+    'verdict.ex.observed': 'observed',
+    'verdict.ex.chanceMark': 'chance',
+    'verdict.ex.zeroMark': 'no effect',
+    'home.evidence': '76 years of daily weather · 5 cities · every verdict shows its odds',
     'verdict.stat.condRate': 'Rate in condition years',
     'verdict.stat.baseRate': 'Base rate (all years)',
     'verdict.stat.diffCI': '95% CI of the difference',
@@ -155,7 +192,8 @@ const PLACES = {
   london:      { ar: 'لندن',        en: 'London' }
 };
 
-let currentLang = localStorage.getItem('pc-lang') || 'en';
+const storage = (typeof localStorage !== 'undefined') ? localStorage : { getItem: () => null, setItem: () => {} };
+let currentLang = storage.getItem('pc-lang') || 'en';
 const listeners = new Set();
 
 export function t(key) {
@@ -182,15 +220,19 @@ export function onLangChange(fn) {
 export function setLang(lang) {
   if (!translations[lang] || lang === currentLang) return;
   currentLang = lang;
-  localStorage.setItem('pc-lang', lang);
-  document.documentElement.lang = lang;
-  document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+  storage.setItem('pc-lang', lang);
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+  }
   for (const fn of listeners) fn(lang);
 }
 
 export function applyDocumentLang() {
-  document.documentElement.lang = currentLang;
-  document.documentElement.dir = (currentLang === 'ar') ? 'rtl' : 'ltr';
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = (currentLang === 'ar') ? 'rtl' : 'ltr';
+  }
 }
 
 // ── Number formatting (language-purity requirement) ───────────────────────────
@@ -227,3 +269,5 @@ export function formatPct(x, digits = 1) {
   }
   return raw + '%';
 }
+
+export { translations, PLACES };

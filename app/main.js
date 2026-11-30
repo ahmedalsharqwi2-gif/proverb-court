@@ -75,6 +75,7 @@ function claimEl()  { return document.getElementById('screen-claim'); }
 
 function rerender() {
   const claim = claims.find(c => c.id === state.claimId);
+  document.body.dataset.screen = claim ? 'claim' : 'home';
   if (!claim) {
     homeEl().hidden = false;
     claimEl().hidden = true;

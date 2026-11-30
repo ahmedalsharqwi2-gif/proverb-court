@@ -1,32 +1,40 @@
 {
   "id": "UK1",
-  "text_en": "If Candlemas Day be fair and bright, winter will have another fight; if Candlemas Day brings cloud and rain, winter won't come again",
-  "text_ar": "إذا كان يوم الشمعة مشمساً فالشتاء سيواصل قتاله، وإن أتى بالغيوم والمطر فلن يعود الشتاء مرة أخرى",
-  "translit": null,
+  "text_en": "When the wind's in the east on Candlemas Day, there it will stick till the second of May",
+  "text_ar": "لو الريح شرقية يوم عيد الشموع، هتفضل شرقية لحد ٢ مايو",
+  "translit": "Law ir-reeh sharqiyya yom eid ish-shomoo', hatifdal sharqiyya li-hadd 2 mayo",
   "source": {
-    "citation": "English traditional proverb, Candlemas (Feb 2) weather lore. Attested in: Wikipedia, 'Weather lore' article (citing printed collections); Met Office weather-lore page (general attestation); Inwards (1869) Weather Lore, p. 48.",
+    "citation": "English Candlemas wind lore. Printed attestation: Richard Inwards, 'Weather Lore' (1893 ed.), February section, via Project Gutenberg #46338; usage entry at bookofhoroscopes.com. The better-known fair/bright Candlemas rhyme is a different proverb and is not the one tested here.",
     "wording_verified": true,
     "urls": [
-      "https://en.wikipedia.org/wiki/Weather_lore",
-      "https://www.metoffice.gov.uk/weather/learn-about/weather/weather-and-art/weather-lore"
+      "https://www.gutenberg.org/files/46338/46338-h/46338-h.htm",
+      "https://bookofhoroscopes.com/en/proverbs/when-the-winds-in-the-east-on-candlemas-day-there-it-will-stick-till"
     ],
-    "short": "Wikipedia Weather lore + Met Office (traditional English proverb)",
-    "short_ar": "ويكيبيديا لفولكلور الطقس + مكتب الأرصاد البريطاني (مثل إنجليزي تقليدي)"
+    "short": "Inwards, Weather Lore (1893), via Project Gutenberg",
+    "short_ar": "إنواردز، فلكلور الطقس (١٨٩٣) عبر مشروع جوتنبرج"
   },
   "testability": "testable",
   "not_testable_reason": null,
-  "places": ["london"],
+  "places": [
+    "london"
+  ],
   "interpretations": [
     {
       "id": "UK1-a",
       "label_en": "On Candlemas (Feb 2), if the wind direction is easterly (sector 45–135°), the mean share of easterly-wind days over the following 89 days (Feb 3 – May 2) is higher than the all-years baseline mean share; Welch CI of the mean-share difference (trigger minus non-trigger years) must exclude 0",
-      "label_ar": "في يوم الشمعة (2 فبراير)، إذا كانت الرياح شرقية (القطاع 45–135 درجة)، يكون متوسط نسبة الأيام الشرقية في الـ 89 يومًا التالية (3 فبراير – 2 مايو) أعلى مما في سنوات عدم الإطلاق؛ ومجال ثقة ويلش للفرق يستبعد الصفر",
+      "label_ar": "في يوم عيد الشموع (٢ فبراير)، إذا كانت الرياح شرقية (القطاع ٤٥–١٣٥ درجة)، يكون متوسط نسبة الأيام الشرقية في الـ ٨٩ يومًا التالية (٣ فبراير – ٢ مايو) أعلى مما في سنوات عدم الإطلاق؛ ومجال ثقة ويلش للفرق يستبعد الصفر",
       "calendar": "gregorian",
       "metric": {
         "variable": "wdir",
         "aggregation": "conditional_share",
-        "sector": { "from": 45, "to": 135 },
-        "trigger": { "month": 2, "day": 2 },
+        "sector": {
+          "from": 45,
+          "to": 135
+        },
+        "trigger": {
+          "month": 2,
+          "day": 2
+        },
         "window_length": 89,
         "min_share": 0.5
       },
@@ -38,9 +46,37 @@
         "method": "welch_ci_mean_share_difference",
         "supported_if": "welch_ci_lower_gt_0"
       },
-      "adjustable": ["sector", "window_length"],
+      "adjustable": [
+        "sector",
+        "window_length"
+      ],
       "proxy": false,
       "proxy_note": null
     }
-  ]
+  ],
+  "anchors": {
+    "en": [
+      [
+        "Candlemas"
+      ],
+      [
+        "wind"
+      ],
+      [
+        "east"
+      ]
+    ],
+    "ar": [
+      [
+        "الشموع"
+      ],
+      [
+        "ريح",
+        "الرياح"
+      ],
+      [
+        "شرقية"
+      ]
+    ]
+  }
 }

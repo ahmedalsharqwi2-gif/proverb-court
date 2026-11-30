@@ -41,3 +41,11 @@ One line per significant Kiro interaction. Honest record; entries added as they 
 - Claims UK1/UK2 written with thresholds FROZEN before first run; METHODOLOGY.md created with freeze entries.
 - Real London results: UK1 inconclusive (only 4/76 years had an easterly dominant direction on Feb 2; trigger-year mean easterly share 21.9% vs 19.7% non-trigger; Welch diff +2.2pp CI [-9.8, +14.3]). UK2 inconclusive (P(lamb|lion) = 7/25 = 28.0%, Wilson CI [14.3%, 47.6%] vs 1/3).
 - KNOWN GAP (fix next): uk_metrics.test.js not yet written; new aggregations currently lack dedicated tests (99 older tests green).
+
+## 2026-12-01 00:40 EET — Post-limit hand work (NO Kiro; monthly quota exhausted 00:21)
+The following was completed by hand after Kiro CLI returned UsageLimitReachedError:
+- Visual identity v2 (seal SVG, display typography, engraved cards, stamp slam animation), hash deep-links, mobile pass.
+- Muse design critique round 1+2 folded in (verdict vocabulary unified stamp==headline, court-register bet/banner wording, named sources, contrast, range-bar interval visualization).
+- UK1 wording reconciled to the frozen east-wind test (Inwards 1893 via Gutenberg #46338); fair/bright wording removed.
+- tests/claims_consistency.test.js + tests/i18n_purity.test.js written by hand (106 tests green across 6 files).
+- METHODOLOGY.md (freeze log) restored — the 00:13 session referenced it but it was never committed.

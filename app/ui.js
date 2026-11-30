@@ -37,7 +37,8 @@ export function renderHome(container, ctx) {
   hero.append(
     sealImg,
     el('h1', 'hero-title', getLang() === 'ar' ? 'محكمة الأمثال' : 'Proverb Court'),
-    el('p', 'hero-sub', t('app.tagline'))
+    el('p', 'hero-sub', t('app.tagline')),
+    el('p', 'hero-evidence', t('home.evidence'))
   );
 
   const placePicker = el('div', 'place-picker');
@@ -252,33 +253,32 @@ function renderVerdict(panel, { interp, v, bet }) {
     stat(formatPct(v.conditional_rate, 0), t('verdict.stat.condRate'), 'stat-big');
     stat(formatNumber(v.n), t('verdict.stat.condN'));
     stat(formatPct(v.base_rate), t('verdict.stat.baseRate'));
-    stat(`[${formatPct(v.diff_lower)}, ${formatPct(v.diff_upper)}]`, t('verdict.stat.diffCI'), 'stat-wide');
   } else if (v.kind === 'conditional_share') {
     // UK1-style: mean share in trigger years vs other years, Welch CI
     stat(formatPct(v.trigger_mean_share), t('verdict.stat.triggerShare'), 'stat-big');
     stat(formatNumber(v.cond_n), t('verdict.stat.condCount'));
     stat(formatPct(v.nontrigger_mean_share), t('verdict.stat.nonTriggerShare'));
-    stat(`[${formatPct(v.welch_lower)}, ${formatPct(v.welch_upper)}]`, t('verdict.stat.diffCI'), 'stat-wide');
   } else if (v.kind === 'tercile_conditional') {
     // UK2-style: P(outcome | condition) with Wilson CI vs 1/3
     stat(formatPct(v.p_lamb_given_lion, 0), t('verdict.stat.pLamb'), 'stat-big');
     stat(formatNumber(v.lion_lamb_hits) + ' / ' + formatNumber(v.lion_n), t('verdict.stat.condCount'));
     stat(formatPct(v.chance_baseline), t('verdict.chance'));
-    stat(`[${formatPct(v.lower)}, ${formatPct(v.upper)}]`, t('verdict.interval'), 'stat-wide');
   } else {
     stat(formatPct(v.hitRate, 0), t('verdict.hitRate'), 'stat-big');
     stat(formatNumber(v.n), t('verdict.n'));
     stat(formatNumber(v.hitYears) + ' / ' + formatNumber(v.n), t('verdict.hitYears'));
     stat(formatPct(v.chance_baseline), t('verdict.chance'));
-    stat(`[${formatPct(v.lower)}, ${formatPct(v.upper)}]`, t('verdict.interval'), 'stat-wide');
   }
 
   panel.append(stats);
 
-  // Interval-vs-chance line
-  const intervalKey = (v.lower > v.chance_baseline) ? 'above' : 'straddle';
-  panel.append(el('p', 'interval-check ' + (intervalKey === 'above' ? 'ok' : 'warn'),
-    t('verdict.interval' + (intervalKey === 'above' ? 'Above' : 'Straddle'))));
+  // Visual range bar: interval band + reference marker + observed point
+  const rb = rangeBarFor(v);
+  if (rb) panel.append(rb);
+
+  // Kind-specific explanation line (matches the frozen test criterion)
+  const explClass = v.verdict_key === 'supported' ? 'ok' : (v.verdict_key === 'not_supported' ? 'bad' : 'warn');
+  panel.append(el('p', 'interval-check ' + explClass, explainVerdict(interp, v)));
 
   // Period blocks (R9) — only when the metric produced them
   if (v.blocks) {
@@ -300,6 +300,93 @@ function renderVerdict(panel, { interp, v, bet }) {
 
   // Caveat (R13/R16)
   panel.append(el('p', 'caveat', t('verdict.caveat')));
+}
+
+// ---------- verdict explanation + range bar ----------
+
+function fillTpl(key, map) {
+  return Object.entries(map).reduce((s, [k, val]) => s.replaceAll('{' + k + '}', val), t(key));
+}
+
+function explainVerdict(interp, v) {
+  const P = formatPct, N = formatNumber;
+  const ci = { lo: P(v.lower), hi: P(v.upper) };
+  if (v.kind === 'conditional') {
+    const map = { condN: N(v.n), condRate: P(v.conditional_rate, 0), base: P(v.base_rate), lo: P(v.diff_lower), hi: P(v.diff_upper) };
+    const key = v.verdict_key === 'supported' ? 'verdict.ex.condPass'
+      : v.verdict_key === 'not_supported' ? 'verdict.ex.condFail' : 'verdict.ex.condInc';
+    return fillTpl(key, map);
+  }
+  if (v.kind === 'conditional_share') {
+    const map = { condN: N(v.cond_n), tShare: P(v.trigger_mean_share), nShare: P(v.nontrigger_mean_share), lo: P(v.welch_lower), hi: P(v.welch_upper) };
+    const key = v.verdict_key === 'supported' ? 'verdict.ex.sharePass'
+      : v.verdict_key === 'not_supported' ? 'verdict.ex.shareFail' : 'verdict.ex.shareInc';
+    return fillTpl(key, map);
+  }
+  if (v.kind === 'tercile_conditional') {
+    const map = { lionN: N(v.lion_n), hits: N(v.lion_lamb_hits), rate: P(v.p_lamb_given_lion, 0), lo: ci.lo, hi: ci.hi };
+    const key = v.verdict_key === 'supported' ? 'verdict.ex.tercPass'
+      : v.verdict_key === 'not_supported' ? 'verdict.ex.tercFail' : 'verdict.ex.tercInc';
+    return fillTpl(key, map);
+  }
+  const lift = v.chance_baseline ? v.hitRate / v.chance_baseline : null;
+  const map = {
+    rate: P(v.hitRate, 0), n: N(v.n), lo: ci.lo, hi: ci.hi,
+    chance: P(v.chance_baseline),
+    lift: lift != null ? N(Math.round(lift * 10) / 10) : '',
+  };
+  const isRank = interp && interp.comparison && interp.comparison.type === 'rank';
+  if (isRank) {
+    const key = v.verdict_key === 'supported' ? 'verdict.ex.rankPass'
+      : (lift != null && lift >= 1 ? 'verdict.ex.rankFailAbove' : 'verdict.ex.rankFailBelow');
+    return fillTpl(key, map);
+  }
+  return fillTpl(v.verdict_key === 'supported' ? 'verdict.ex.propPass' : 'verdict.ex.propFail', map);
+}
+
+function rangeBarFor(v) {
+  let lo, hi, point, mark, min, max, markLabel;
+  if (v.kind === 'conditional') {
+    lo = v.diff_lower; hi = v.diff_upper;
+    point = v.conditional_rate - v.base_rate; mark = 0; markLabel = t('verdict.ex.zeroMark');
+    const m = Math.max(Math.abs(lo), Math.abs(hi), 0.02) * 1.2;
+    min = -m; max = m;
+  } else if (v.kind === 'conditional_share') {
+    lo = v.welch_lower; hi = v.welch_upper;
+    point = v.trigger_mean_share - v.nontrigger_mean_share; mark = 0; markLabel = t('verdict.ex.zeroMark');
+    const m = Math.max(Math.abs(lo), Math.abs(hi), 0.02) * 1.2;
+    min = -m; max = m;
+  } else if (v.kind === 'tercile_conditional') {
+    lo = v.lower; hi = v.upper; point = v.p_lamb_given_lion;
+    mark = v.chance_baseline; markLabel = t('verdict.ex.chanceMark');
+    min = 0; max = Math.min(1, Math.max(hi, mark, point) * 1.25);
+  } else if (Number.isFinite(v.hitRate)) {
+    lo = v.lower; hi = v.upper; point = v.hitRate;
+    mark = v.chance_baseline; markLabel = t('verdict.ex.chanceMark');
+    min = 0; max = Math.min(1, Math.max(hi, mark, point) * 1.25);
+  } else {
+    return null;
+  }
+  const span = max - min;
+  const x = (val) => Math.max(0, Math.min(100, ((val - min) / span) * 100));
+  const bar = el('div', 'range-bar');
+  bar.dir = 'ltr';
+  bar.setAttribute('role', 'img');
+  const band = el('span', 'rb-band');
+  band.style.left = x(lo) + '%';
+  band.style.width = Math.max(1.5, x(hi) - x(lo)) + '%';
+  const mk = el('span', 'rb-mark');
+  mk.style.left = x(mark) + '%';
+  const pt = el('span', 'rb-point');
+  pt.style.left = x(point) + '%';
+  bar.append(band, mk, pt);
+  bar.setAttribute('aria-label',
+    `[${formatPct(lo)} – ${formatPct(hi)}] ${t('verdict.ex.ivl')} · ${markLabel} ${formatPct(mark)} · ${t('verdict.ex.observed')} ${formatPct(point)}`);
+  const cap = el('p', 'range-caption',
+    `[${formatPct(lo)} – ${formatPct(hi)}] ${t('verdict.ex.ivl')} · ${markLabel} ${formatPct(mark)} · ${t('verdict.ex.observed')} ${formatPct(point)}`);
+  const wrap = el('div', 'range-wrap');
+  wrap.append(bar, cap);
+  return wrap;
 }
 
 function betBanner(v, bet) {

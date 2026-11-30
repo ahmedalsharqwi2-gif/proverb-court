@@ -21,7 +21,7 @@
   "interpretations": [
     {
       "id": "C2-a",
-      "label_ar": "أمشير (الشهر الكبطي 6) يمتلك أكبر عدد من أيام الرياح الشديدة (هبّات ريح ≥ 50 كم/س) مقارنةً بأي شهر كبطي آخر",
+      "label_ar": "أمشير (الشهر الكبطي ٦) يمتلك أكبر عدد من أيام الرياح الشديدة (هبّات ريح ≥ ٥٠ كم/س) مقارنةً بأي شهر كبطي آخر",
       "label_en": "Amshir (Coptic month 6) has the most gale days (wind gusts ≥ 50 km/h) of any Coptic month",
       "calendar": "coptic",
       "metric": {
@@ -51,7 +51,7 @@
     },
     {
       "id": "C2-b",
-      "label_ar": "أمشير (الشهر الكبطي 6) يمتلك أعلى متوسط لسرعة الرياح اليومية مقارنةً بأي شهر كبطي آخر (تعريف مختلف)",
+      "label_ar": "أمشير (الشهر الكبطي ٦) يمتلك أعلى متوسط لسرعة الرياح اليومية مقارنةً بأي شهر كبطي آخر (تعريف مختلف)",
       "label_en": "Amshir (Coptic month 6) has the highest monthly mean of daily mean wind speed of any Coptic month (different definition)",
       "calendar": "coptic",
       "metric": {
@@ -79,5 +79,25 @@
       "tab_ar": "متوسط الرياح"
     }
   ],
-  "translit": "Amsheer abu el-za'abeeb el-kteer yakhod el-'agooza wi-yeteer"
+  "translit": "Amsheer abu el-za'abeeb el-kteer yakhod el-'agooza wi-yeteer",
+  "anchors": {
+    "en": [
+      [
+        "Amshir"
+      ],
+      [
+        "gale",
+        "wind"
+      ]
+    ],
+    "ar": [
+      [
+        "أمشير"
+      ],
+      [
+        "الزعابيب",
+        "الرياح"
+      ]
+    ]
+  }
 }

@@ -11,7 +11,7 @@
       "https://www.metoffice.gov.uk/weather/learn-about/weather/weather-and-art/weather-lore"
     ],
     "short": "Wikipedia Weather lore + Met Office (traditional English proverb, 1625+)",
-    "short_ar": "ويكيبيديا لفولكلور الطقس + مكتب الأرصاد البريطاني (مثل إنجليزي تقليدي، 1625+)"
+    "short_ar": "ويكيبيديا لفولكلور الطقس + مكتب الأرصاد البريطاني (مثل إنجليزي تقليدي، ١٦٢٥+)"
   },
   "testability": "testable",
   "not_testable_reason": null,
@@ -21,8 +21,8 @@
   "interpretations": [
     {
       "id": "UK2-a",
-      "label_en": "When Mar 1-7 composite storminess (precip + wind z-score) is in the upper tercile across all years (lion), Mar 25-31 composite storminess falls in the lower tercile (lamb) more often than by chance; Wilson CI of P(lamb|lion) must exclude 1/3",
-      "label_ar": "حين تكون درجة العاصفة المركّبة (هطول + رياح) لأيام 1–7 مارس في الثلث الأعلى بين كل السنوات (كالأسد)، تقع درجة العاصفة لأيام 25–31 مارس في الثلث الأدنى (كالحمل) بنسبة تتجاوز الصدفة؛ ومجال ثقة ويلسون لـ P(حمل|أسد) يستبعد الثلث",
+      "label_en": "When March 1–7 composite storminess (precip + wind z-score) is in the upper tercile across all years (lion), March 25–31 composite storminess falls in the lower tercile (lamb) more often than by chance; Wilson CI of P(lamb|lion) must exclude 1/3",
+      "label_ar": "حين تكون درجة العاصفة المركّبة (هطول + رياح) لأيام ١–٧ مارس في الثلث الأعلى بين كل السنوات (كالأسد)، تقع درجة العاصفة لأيام ٢٥–٣١ مارس في الثلث الأدنى (كالحمل) بنسبة تتجاوز الصدفة؛ ومجال ثقة ويلسون لاحتمال (حمل|أسد) يستبعد الثلث",
       "calendar": "gregorian",
       "metric": {
         "composite": "storminess",
@@ -54,5 +54,29 @@
       "proxy": false,
       "proxy_note": null
     }
-  ]
+  ],
+  "anchors": {
+    "en": [
+      [
+        "March"
+      ],
+      [
+        "lion"
+      ],
+      [
+        "lamb"
+      ]
+    ],
+    "ar": [
+      [
+        "مارس"
+      ],
+      [
+        "أسد"
+      ],
+      [
+        "حمل"
+      ]
+    ]
+  }
 }
