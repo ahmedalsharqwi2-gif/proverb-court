@@ -11,7 +11,8 @@
       "https://www.altreeq.com/366225"
     ],
     "short": "El-Watan News + Al-Tareeq (Egyptian press)",
-    "short_ar": "الوطن + الطريق (صحافة مصرية)"
+    "short_ar": "الوطن + الطريق (صحافة مصرية)",
+    "citation_ar": "الوطن، ١١ أكتوبر ٢٠٢٣؛ الطريق، ١٢ يناير ٢٠٢٣. توثيق صحفي للاستخدام."
   },
   "testability": "testable",
   "not_testable_reason": null,

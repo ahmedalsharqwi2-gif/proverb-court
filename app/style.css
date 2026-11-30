@@ -599,6 +599,30 @@ html[lang="ar"] .verdict-word { font-family: var(--font-display-ar); }
 .bet-banner.disagree { background: var(--no-tint); color: var(--no-ink); }
 .bet-banner.partialNeutral { background: var(--warn-tint); color: var(--warn-ink); }
 .bet-banner strong { color: inherit; }
+.called-it-chip {
+  display: inline-block;
+  background: var(--ok-tint);
+  color: var(--ok-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 3px 12px;
+  margin: 0 0 8px;
+}
+.stamp::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 3px solid currentColor;
+  opacity: 0;
+  pointer-events: none;
+  animation: stamp-pulse 120ms 260ms ease-out;
+}
+@keyframes stamp-pulse {
+  0% { opacity: 0.6; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.25); }
+}
 .banner-outcome { margin-inline-start: 6px; font-weight: 700; }
 
 /* Stats */

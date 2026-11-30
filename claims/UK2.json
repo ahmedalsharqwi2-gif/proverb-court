@@ -11,7 +11,8 @@
       "https://www.metoffice.gov.uk/weather/learn-about/weather/weather-and-art/weather-lore"
     ],
     "short": "Wikipedia Weather lore + Met Office (traditional English proverb, 1625+)",
-    "short_ar": "ويكيبيديا لفولكلور الطقس + مكتب الأرصاد البريطاني (مثل إنجليزي تقليدي، ١٦٢٥+)"
+    "short_ar": "ويكيبيديا لفولكلور الطقس + مكتب الأرصاد البريطاني (مثل إنجليزي تقليدي، ١٦٢٥+)",
+    "citation_ar": "مثل إنجليزي تقليدي موثَّق منذ ١٦٢٥ على الأقل (فرانسيس كوارلز، أوراكل الراعي). مذكور في: ويكيبيديا (مقال «Weather lore»، بصيغته التنبؤية من القرن التاسع عشر)؛ وصفحة مكتب الأرصاد الجوية عن أمثال الطقس."
   },
   "testability": "testable",
   "not_testable_reason": null,

@@ -128,6 +128,11 @@ function ctx() {
       placeBet(vkey, value) {
         sessionStorage.setItem('bet:' + vkey, value);
         rerender();
+        const panel = claimEl().querySelector('.verdict-panel');
+        if (panel) {
+          panel.scrollIntoView({ block: 'start', behavior: 'smooth' });
+          window.scrollBy(0, -24);
+        }
       },
     },
   };

@@ -118,7 +118,10 @@ export function renderClaim(container, ctx) {
   const srcSummary = el('summary');
   srcSummary.append(el('span', 'source-label', t('claim.source')),
     el('span', 'source-hint', t('claim.sourceHint')));
-  src.append(srcSummary, el('p', null, claim.source ? claim.source.citation : ''));
+  const citation = claim.source
+    ? (getLang() === 'ar' && claim.source.citation_ar ? claim.source.citation_ar : claim.source.citation)
+    : '';
+  src.append(srcSummary, el('p', null, citation));
   // Original wording + transliteration live here only (purity: not in main view)
   const origText = getLang() === 'ar' ? claim.text_en : claim.text_ar;
   if (origText) src.append(el('p', 'source-orig', origText));
@@ -249,6 +252,9 @@ function renderVerdict(panel, { interp, v, bet }) {
   // Bet-agreement banner
   const banner = betBanner(v, bet);
   panel.append(banner);
+  if (banner.classList.contains('agree')) {
+    panel.append(el('p', 'called-it-chip', t('banner.calledIt')));
+  }
 
   // Stat row — shape depends on the metric kind
   const stats = el('div', 'stat-row');
