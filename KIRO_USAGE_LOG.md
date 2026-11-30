@@ -35,3 +35,9 @@ One line per significant Kiro interaction. Honest record; entries added as they 
 - Kiro wrote claims C3 (Baba, delta-negative), C6 (Baramhat, not-testable), G1 (St Swithin, conditional), added per-claim places, extended compute_verdicts.
 - Real results: C3 supported 75/75 = 100% [95.1-100%] at all 3 Egyptian cities (Paopi colder than Thout every year — climatologically expected, shown with its definition). G1 inconclusive at Winchester: wet Jul 15 years (24) had 0% >=20-wet-day follow-through vs 7.9% base rate; Newcombe CI of difference [-16.2%, +6.5%] straddles 0.
 - I verified the Candlemas wording independently: "When the wind's in the east on Candlemas day, there it will stick till the second of May" — Sanad's window (Feb 3 - May 2) matches the rhyme exactly.
+
+## 2026-12-01 00:13 EET — Sessions 12-14: UK metrics + claims UK1/UK2 + freeze log
+- Kiro added 'conditional_share' (Candlemas) and 'tercile_conditional' (lion/lamb) aggregations, fixed its own purity violation (cached climatology on the series object -> rebuilt per call), added composite='storminess' (z of precip + z of wind vs per-calendar-day climatology, per the frozen definition).
+- Claims UK1/UK2 written with thresholds FROZEN before first run; METHODOLOGY.md created with freeze entries.
+- Real London results: UK1 inconclusive (only 4/76 years had an easterly dominant direction on Feb 2; trigger-year mean easterly share 21.9% vs 19.7% non-trigger; Welch diff +2.2pp CI [-9.8, +14.3]). UK2 inconclusive (P(lamb|lion) = 7/25 = 28.0%, Wilson CI [14.3%, 47.6%] vs 1/3).
+- KNOWN GAP (fix next): uk_metrics.test.js not yet written; new aggregations currently lack dedicated tests (99 older tests green).

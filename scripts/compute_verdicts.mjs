@@ -40,7 +40,8 @@ import { selectVerdict, applyVerdictRules } from '../engine/verdicts.js';
 
 // ─── Inputs ───────────────────────────────────────────────────────────────────
 
-const CLAIM_FILES = ['claims/C1.json', 'claims/C2.json', 'claims/C3.json', 'claims/G1.json', 'claims/C6.json'];
+const CLAIM_FILES = ['claims/C1.json', 'claims/C2.json', 'claims/C3.json', 'claims/G1.json', 'claims/C6.json',
+  'claims/UK1.json', 'claims/UK2.json'];
 const COPTIC_PLACES = ['cairo', 'alexandria', 'aswan'];
 
 // The 75 complete Coptic years (design §R9, metrics.js PERIOD_BLOCKS).
@@ -75,6 +76,110 @@ function newcombe95(x1, n1, x2, n2) {
   const upper = estimate + Math.sqrt((u1 - p1) ** 2 + (p2 - l2) ** 2);
 
   return { lower, upper, estimate };
+}
+
+// ─── Student-t machinery (Welch CI, UK1) ───────────────────────────────────────
+
+/** Lanczos approximation of ln Γ(z). */
+function _logGamma(z) {
+  const g = [76.18009172947146, -86.50532032941677, 24.01409824083091,
+    -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+  let x = z;
+  let tmp = x + 5.5;
+  tmp -= (x + 0.5) * Math.log(tmp);
+  let ser = 1.000000000190015;
+  for (let j = 0; j < 6; j++) ser += g[j] / ++x;
+  return -tmp + Math.log(2.5066282746310005 * ser);
+}
+
+/** Continued-fraction evaluation for the regularized incomplete beta. */
+function _betacf(a, b, x) {
+  const MAXIT = 200, EPS = 3e-14, FPMIN = 1e-300;
+  const qab = a + b, qap = a + 1, qam = a - 1;
+  let c = 1, d = 1 - qab * x / qap;
+  if (Math.abs(d) < FPMIN) d = FPMIN;
+  d = 1 / d;
+  let h = d;
+  for (let m = 1; m <= MAXIT; m++) {
+    const m2 = 2 * m;
+    let aa = m * (b - m) * x / ((qap + m2) * (a + m2));
+    d = 1 + aa * d;
+    if (Math.abs(d) < FPMIN) d = FPMIN;
+    c = 1 + aa / c;
+    if (Math.abs(c) < FPMIN) c = FPMIN;
+    d = 1 / d;
+    h *= d * c;
+    aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+    d = 1 + aa * d;
+    if (Math.abs(d) < FPMIN) d = FPMIN;
+    c = 1 + aa / c;
+    if (Math.abs(c) < FPMIN) c = FPMIN;
+    d = 1 / d;
+    h *= d * c;
+    if (Math.abs(h * c - 1) < EPS) break;
+  }
+  return h;
+}
+
+/** Regularized incomplete beta function I_x(a, b). */
+function _regIncBeta(a, b, x) {
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  const bt = Math.exp(
+    _logGamma(a + b) - _logGamma(a) - _logGamma(b)
+    + a * Math.log(x) + b * Math.log(1 - x),
+  );
+  if (x < (a + 1) / (a + b + 2)) return bt * _betacf(a, b, x) / a;
+  return 1 - bt * _betacf(b, a, 1 - x) / b;
+}
+
+/** CDF of Student's t with df degrees of freedom at t. */
+function _tCdf(t, df) {
+  const x = df / (df + t * t);
+  const p = 0.5 * _regIncBeta(df / 2, 0.5, x);
+  return t > 0 ? 1 - p : p;
+}
+
+/** Two-sided 97.5% quantile of Student's t (by bisection on the CDF). */
+function _t975(df) {
+  if (!Number.isFinite(df) || df <= 0) return 1.959964;
+  let lo = 0, hi = 1000;
+  for (let i = 0; i < 300; i++) {
+    const mid = (lo + hi) / 2;
+    if (_tCdf(mid, df) < 0.975) lo = mid; else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
+/**
+ * Welch (unpooled) 95% CI for mean(x1) − mean(x2), with the
+ * Welch–Satterthwaite approximation for the degrees of freedom.
+ *
+ * @param {number[]} xs  sample 1 (trigger years, UK1)
+ * @param {number[]} ys  sample 2 (non-trigger years, UK1)
+ * @returns {{ diff, lower, upper, se, df, n1, n2, m1, m2 } | null}
+ */
+function welchMeanDiff(xs, ys) {
+  const n1 = xs.length, n2 = ys.length;
+  if (n1 < 2 || n2 < 2) return null;
+  const m1 = xs.reduce((s, v) => s + v, 0) / n1;
+  const m2 = ys.reduce((s, v) => s + v, 0) / n2;
+  const v1 = xs.reduce((s, v) => s + (v - m1) ** 2, 0) / (n1 - 1);
+  const v2 = ys.reduce((s, v) => s + (v - m2) ** 2, 0) / (n2 - 1);
+  const se1 = v1 / n1, se2 = v2 / n2;
+  const se = se1 + se2;
+  if (se === 0) {
+    return { diff: m1 - m2, lower: m1 - m2, upper: m1 - m2,
+             se: 0, df: 0, n1, n2, m1, m2 };
+  }
+  const df = se * se / (se1 * se1 / (n1 - 1) + se2 * se2 / (n2 - 1));
+  const t = _t975(df);
+  return {
+    diff: m1 - m2,
+    lower: m1 - m2 - t * Math.sqrt(se),
+    upper: m1 - m2 + t * Math.sqrt(se),
+    se, df, n1, n2, m1, m2,
+  };
 }
 
 /**
@@ -147,6 +252,121 @@ function evalConditional(interp, metricResult) {
 }
 
 /**
+ * UK1 (Candlemas, conditional_share): verdict = Welch 95% CI of the
+ * mean-share difference (trigger years − non-trigger years) excludes 0.
+ * Baseline reported is the all-years mean window share.
+ */
+function evalConditionalShare(interp, metricResult) {
+  if (!metricResult || metricResult.n === 0) {
+    return {
+      kind: 'conditional_share',
+      hitYears: metricResult?.condN ?? 0,
+      n: metricResult?.n ?? 0,
+      cond_n: metricResult?.condN ?? 0,
+      trigger_mean_share: null,
+      nontrigger_mean_share: null,
+      all_years_mean_share: null,
+      welch_diff: null, welch_lower: null, welch_upper: null, welch_df: null,
+      chance_baseline: null,
+      verdict_key: 'insufficient_data',
+      interval_verdict_key: 'insufficient_data',
+      blocks: null,
+    };
+  }
+
+  const triggerShares = [];
+  const nonTriggerShares = [];
+  for (const y of metricResult.yearly) {
+    (y.triggerInSector ? triggerShares : nonTriggerShares).push(y.share);
+  }
+
+  const allMean = metricResult.baseShare;
+  const trigMean = triggerShares.length
+    ? triggerShares.reduce((s, v) => s + v, 0) / triggerShares.length : null;
+  const nonTrigMean = nonTriggerShares.length
+    ? nonTriggerShares.reduce((s, v) => s + v, 0) / nonTriggerShares.length : null;
+
+  const w = welchMeanDiff(triggerShares, nonTriggerShares);
+
+  let verdict_key;
+  if (!w) {
+    verdict_key = 'insufficient_data';
+  } else if (w.lower > 0) {
+    verdict_key = 'supported';          // east on Candlemas → more east after
+  } else if (w.upper < 0) {
+    verdict_key = 'not_supported';       // significantly reversed
+  } else {
+    verdict_key = 'inconclusive';
+  }
+
+  return {
+    kind: 'conditional_share',
+    hitYears: metricResult.condHits,
+    n: metricResult.n,
+    cond_n: metricResult.condN,
+    trigger_mean_share: trigMean,
+    nontrigger_mean_share: nonTrigMean,
+    all_years_mean_share: allMean,
+    welch_diff: w ? w.diff : null,
+    welch_lower: w ? w.lower : null,
+    welch_upper: w ? w.upper : null,
+    welch_df: w ? w.df : null,
+    chance_baseline: allMean,
+    verdict_key,
+    interval_verdict_key: verdict_key,
+    blocks: null,
+  };
+}
+
+/**
+ * UK2 (lion/lamb, tercile_conditional): verdict = P(lamb | lion) with a
+ * Wilson 95% CI that must exclude 1/3. Supported iff lower bound > 1/3;
+ * not_supported iff upper bound < 1/3; else inconclusive.
+ */
+function evalTercileConditional(interp, metricResult) {
+  const THIRD = 1 / 3;
+  if (!metricResult || metricResult.condN === 0 || metricResult.n === 0) {
+    return {
+      kind: 'tercile_conditional',
+      hitYears: null, n: metricResult?.n ?? 0, cond_n: metricResult?.condN ?? 0,
+      lion_n: metricResult?.condN ?? 0, lion_lamb_hits: metricResult?.condHits ?? 0,
+      p_lamb_given_lion: null, lower: null, upper: null,
+      base_outcome_rate: null, chance_baseline: THIRD,
+      verdict_key: 'insufficient_data',
+      interval_verdict_key: 'insufficient_data',
+      blocks: null,
+    };
+  }
+
+  const x = metricResult.condHits;
+  const n = metricResult.condN;
+  const { lower, upper, estimate } = wilson95(x, n);
+
+  let verdict_key;
+  if (lower > THIRD) verdict_key = 'supported';
+  else if (upper < THIRD) verdict_key = 'not_supported';
+  else verdict_key = 'inconclusive';
+
+  return {
+    kind: 'tercile_conditional',
+    hitYears: x,
+    n: metricResult.n,
+    cond_n: n,
+    lion_n: n,
+    lion_lamb_hits: x,
+    p_lamb_given_lion: estimate,
+    lamb_lion_lower: lower,
+    lamb_lion_upper: upper,
+    lower, upper,
+    base_outcome_rate: metricResult.baseRate,
+    chance_baseline: THIRD,
+    verdict_key,
+    interval_verdict_key: verdict_key,
+    blocks: null,
+  };
+}
+
+/**
  * Evaluate a standard (non-conditional) interpretation.
  */
 function evalCombination(interp, series) {
@@ -191,7 +411,7 @@ function evalCombination(interp, series) {
 // ─── Main ─────────────────────────────────────────────────────────────────────
 
 // Load all required series
-const allPlaces = [...new Set([...COPTIC_PLACES, 'winchester'])];
+const allPlaces = [...new Set([...COPTIC_PLACES, 'winchester', 'london'])];
 const seriesByPlace = {};
 for (const p of allPlaces) {
   const raw = readFileSync(join(ROOT, 'data', `${p}.json`), 'utf8');
@@ -243,13 +463,18 @@ for (const claim of claims) {
       continue;
     }
 
-    const isConditional = interp.metric?.aggregation === 'conditional';
+    const aggregation = interp.metric?.aggregation;
+    const isConditional = aggregation === 'conditional';
+    const isShare = aggregation === 'conditional_share';
+    const isTercile = aggregation === 'tercile_conditional';
 
     for (const p of claimPlaces) {
       let r;
-      if (isConditional) {
+      if (isConditional || isShare || isTercile) {
         const metricResult = computeMetric(interp, seriesByPlace[p], COPTIC_YEARS);
-        r = evalConditional(interp, metricResult);
+        if (isConditional)      r = evalConditional(interp, metricResult);
+        else if (isShare)       r = evalConditionalShare(interp, metricResult);
+        else /* tercile */      r = evalTercileConditional(interp, metricResult);
       } else {
         r = evalCombination(interp, seriesByPlace[p]);
       }
@@ -261,7 +486,7 @@ for (const claim of claims) {
         place: p,
         hitYears: r.hitYears,
         n: r.n,
-        hitRate: r.hitRate,
+        hitRate: r.hitRate ?? r.p_lamb_given_lion ?? null,
         lower: r.lower,
         upper: r.upper,
         verdict_key: r.verdict_key,
@@ -277,7 +502,28 @@ for (const claim of claims) {
           diff_lower: r.diff_lower,
           diff_upper: r.diff_upper,
         } : {}),
-        isConditional,
+        // UK1 extras
+        ...(isShare ? {
+          cond_n: r.cond_n,
+          trigger_mean_share: r.trigger_mean_share,
+          nontrigger_mean_share: r.nontrigger_mean_share,
+          all_years_mean_share: r.all_years_mean_share,
+          welch_diff: r.welch_diff,
+          welch_lower: r.welch_lower,
+          welch_upper: r.welch_upper,
+          welch_df: r.welch_df,
+        } : {}),
+        // UK2 extras
+        ...(isTercile ? {
+          cond_n: r.cond_n,
+          lion_n: r.lion_n,
+          lion_lamb_hits: r.lion_lamb_hits,
+          p_lamb_given_lion: r.p_lamb_given_lion,
+          lamb_lion_lower: r.lamb_lion_lower,
+          lamb_lion_upper: r.lamb_lion_upper,
+          base_outcome_rate: r.base_outcome_rate,
+        } : {}),
+        isConditional, isShare, isTercile,
       });
     }
   }

@@ -195,6 +195,458 @@ function _strictTopKHit(monthValues, targetMonth, topK) {
   return strictlyAbove < topK && strictlyAbove + sameCount <= topK;
 }
 
+// ─── Sector membership (wind direction) ───────────────────────────────────────
+
+/**
+ * True iff a compass direction (degrees, 0–360) lies in the inclusive sector
+ * [from, to]. Sectors that wrap through north (from > to, e.g. 350–10) are
+ * handled by the disjunction.
+ *
+ * Boundary convention (tested): 45 and 135 are INSIDE the east sector;
+ * 44.9 and 135.1 are outside.
+ */
+function _inSector(deg, from, to) {
+  if (deg === null || deg === undefined) return false;
+  if (from <= to) return deg >= from && deg <= to;
+  return deg >= from || deg <= to; // wrapping sector
+}
+
+// ─── Gregorian years helper (generalized) ─────────────────────────────────────
+
+/**
+ * Map a list of Coptic years to Gregorian years, keeping only years where the
+ * probe date (probeMonth/probeDay) is present in the series for `variable`.
+ *
+ * Verified anchor: Coptic year CY starts ~11 Sep of Gregorian year CY + 283
+ * and ends ~10 Sep of CY + 284.  For the 75 testable Coptic years 1667–1741
+ * the Gregorian years touched are 1950–2025, which is exactly the data range.
+ */
+function _gregYearsFromCopticYears(copticYears, series, probeMonth = 7, probeDay = 15, variable = 'precip') {
+  if (copticYears.length === 0) return [];
+  const minCY = Math.min(...copticYears);
+  const maxCY = Math.max(...copticYears);
+
+  const startGreg = minCY + 283;
+  const endGreg   = maxCY + 284;
+
+  const mm = String(probeMonth).padStart(2, '0');
+  const dd = String(probeDay).padStart(2, '0');
+
+  const years = [];
+  for (let gy = startGreg; gy <= endGreg; gy++) {
+    const probe = `${gy}-${mm}-${dd}`;
+    if (probe >= series.start && series.get(probe, variable) !== null) {
+      years.push(gy);
+    }
+  }
+  return years;
+}
+
+// ─── Conditional-share aggregation (Candlemas — "wind's in the east") ────────
+
+/**
+ * Candlemas rhyme: "When the wind's in the east on Candlemas day, there it
+ * will stick till the second of May."
+ *
+ * For each Gregorian year:
+ *   - trigger day (default Feb 2, Candlemas): condition = wind direction
+ *     inside the inclusive sector [sector.from, sector.to] (default 45–135,
+ *     the easterly quadrant: NE through E to SE).
+ *   - window (default the 89 days after the trigger, Feb 3 – May 2):
+ *     share of days whose direction is inside the same sector.
+ *   - a year "hits" when the window share >= min_share (default 0.5).
+ *
+ * Returns the conditional share (mean window share among trigger years) vs
+ * the base share (mean over all years), plus hit rates in the G1 style.
+ *
+ * Metric fields (all optional, defaults shown):
+ *   variable        'wdir'  (any compass-degree variable)
+ *   sector          { from: 45, to: 135 }   inclusive
+ *   trigger         { month: 2, day: 2 }
+ *   window_length   89
+ *   min_share        0.5
+ * Flat fallbacks sector_from/sector_to/trigger_month/trigger_day are accepted.
+ */
+function _computeConditionalShare(interpretation, series, copticYears) {
+  const { metric } = interpretation;
+  const variable     = metric.variable ?? 'wdir';
+  const sectorFrom   = metric.sector?.from ?? metric.sector_from ?? 45;
+  const sectorTo     = metric.sector?.to   ?? metric.sector_to   ?? 135;
+  const triggerMonth = metric.trigger?.month ?? metric.trigger_month ?? 2;
+  const triggerDay   = metric.trigger?.day   ?? metric.trigger_day   ?? 2;
+  const windowLen    = metric.window_length ?? 89;
+  const minShare     = metric.min_share ?? 0.5;
+
+  const mm = String(triggerMonth).padStart(2, '0');
+  const dd = String(triggerDay).padStart(2, '0');
+
+  const gregYears = _gregYearsFromCopticYears(
+    copticYears, series, triggerMonth, triggerDay, variable,
+  );
+
+  const yearly = [];
+  const hitYears = [];
+  const condHitYears = [];
+
+  let shareSumAll = 0;   // sum of window shares, all valid years
+  let shareSumCond = 0;  // sum of window shares, trigger-condition years
+  let condN = 0;
+  let hits = 0;          // window share >= min_share, all years
+  let condHits = 0;      // trigger condition AND window share >= min_share
+
+  for (const gy of gregYears) {
+    const triggerDate = `${gy}-${mm}-${dd}`;
+    const triggerVal = series.get(triggerDate, variable);
+    if (triggerVal === null) continue;
+
+    const windowDates = [];
+    for (let i = 1; i <= windowLen; i++) {
+      windowDates.push(_addDays(triggerDate, i));
+    }
+    const comp = checkCompleteness(windowDates, series, variable);
+    if (!comp.ok) continue; // R10 gate
+
+    let valid = 0;
+    let inSectorCount = 0;
+    for (const d of windowDates) {
+      const v = series.get(d, variable);
+      if (v === null) continue;
+      valid++;
+      if (_inSector(v, sectorFrom, sectorTo)) inSectorCount++;
+    }
+    if (valid === 0) continue;
+
+    const share = inSectorCount / valid;
+    const triggerInSector = _inSector(triggerVal, sectorFrom, sectorTo);
+    const windowHit = share >= minShare;
+
+    if (windowHit) { hits++; hitYears.push(gy); }
+    if (triggerInSector) {
+      condN++;
+      shareSumCond += share;
+      if (windowHit) { condHits++; condHitYears.push(gy); }
+    }
+    shareSumAll += share;
+
+    yearly.push({
+      gregYear: gy,
+      triggerValue: triggerVal,
+      triggerInSector,
+      share,
+      inSectorCount,
+      validDays: valid,
+      windowHit,
+    });
+  }
+
+  const totalYears = yearly.length;
+  const conditionalShare = condN > 0 ? shareSumCond / condN : 0;
+  const baseShare        = totalYears > 0 ? shareSumAll / totalYears : 0;
+  const condHitRate      = condN > 0 ? condHits / condN : 0;
+  const baseHitRate      = totalYears > 0 ? hits / totalYears : 0;
+
+  return {
+    kind: 'conditional_share',
+    variable,
+    sector: { from: sectorFrom, to: sectorTo },
+    trigger: { month: triggerMonth, day: triggerDay },
+    windowLength: windowLen,
+    minShare,
+    yearly,
+    hitYears,
+    condHitYears,
+    totalYears,
+    n: totalYears,
+    condN,
+    condHits,
+    conditionalShare,
+    baseShare,
+    conditional: conditionalShare,  // headline number for the verdict panel
+    baseRate: baseShare,
+    condHitRate,
+    baseHitRate,
+    hitRate: baseHitRate, // used by period blocks (P(window hit), all years)
+  };
+}
+
+// ─── Storminess climatology builder ──────────────────────────────────────────
+
+/** Small epsilon to floor std, preventing division by zero. */
+const CLIM_EPSILON = 1e-6;
+
+/**
+ * Build a per-calendar-day (MM-DD) climatology of mean and std for two
+ * variables (precip and wind) over ALL available days in the series.
+ *
+ * Returns a Map keyed by 'MM-DD' →
+ *   { precipMean, precipStd, windMean, windStd }
+ * where std is floored at CLIM_EPSILON.
+ *
+ * "All years in the series" means every day from series.start to
+ * series.start + series.n - 1; we iterate by index so no date parsing is
+ * needed inside the hot loop.
+ */
+function _buildStorminessClimatology(series) {
+  const { start, n: seriesN } = series;
+
+  // Collect values by MM-DD
+  const byDay = new Map(); // 'MM-DD' → { precip: number[], wind: number[] }
+
+  const startDate = new Date(`${start}T00:00:00Z`);
+  for (let i = 0; i < seriesN; i++) {
+    const d = new Date(startDate.getTime() + i * 86400000);
+    const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+    const dd = String(d.getUTCDate()).padStart(2, '0');
+    const key = `${mm}-${dd}`;
+    if (!byDay.has(key)) byDay.set(key, { precip: [], wind: [] });
+    const entry = byDay.get(key);
+
+    const pv = series.vars.precip?.[i];
+    const wv = series.vars.wind?.[i];
+    if (pv !== null && pv !== undefined) entry.precip.push(pv);
+    if (wv !== null && wv !== undefined) entry.wind.push(wv);
+  }
+
+  // Compute mean + floored std for each MM-DD
+  const clim = new Map();
+  for (const [key, { precip, wind }] of byDay) {
+    const pMean = precip.length > 0
+      ? precip.reduce((s, v) => s + v, 0) / precip.length : 0;
+    const wMean = wind.length > 0
+      ? wind.reduce((s, v) => s + v, 0) / wind.length : 0;
+
+    const pVar = precip.length > 1
+      ? precip.reduce((s, v) => s + (v - pMean) ** 2, 0) / precip.length : 0;
+    const wVar = wind.length > 1
+      ? wind.reduce((s, v) => s + (v - wMean) ** 2, 0) / wind.length : 0;
+
+    clim.set(key, {
+      precipMean: pMean,
+      precipStd: Math.max(Math.sqrt(pVar), CLIM_EPSILON),
+      windMean: wMean,
+      windStd: Math.max(Math.sqrt(wVar), CLIM_EPSILON),
+    });
+  }
+  return clim;
+}
+
+/**
+ * Compute the storminess z-score for a single ISO date:
+ *   z = (precip - meanPrecip[MM-DD]) / stdPrecip[MM-DD]
+ *     + (wind  - meanWind[MM-DD])  / stdWind[MM-DD]
+ *
+ * Returns null if either variable is unavailable on that date.
+ *
+ * @param {string}  isoDate   'YYYY-MM-DD'
+ * @param {Series}  series    result of loadSeries()
+ * @param {Map}     clim      result of _buildStorminessClimatology()
+ * @returns {number|null}
+ */
+function _storminessZ(isoDate, series, clim) {
+  const pv = series.get(isoDate, 'precip');
+  const wv = series.get(isoDate, 'wind');
+  if (pv === null || wv === null) return null;
+
+  const mm = isoDate.slice(5, 7);
+  const dd = isoDate.slice(8, 10);
+  const key = `${mm}-${dd}`;
+  const c = clim.get(key);
+  if (!c) return null;
+
+  return (pv - c.precipMean) / c.precipStd + (wv - c.windMean) / c.windStd;
+}
+
+// ─── Tercile-conditional aggregation (March "in like a lion, out like a lamb") ─
+
+/**
+ * "March comes in like a lion and goes out like a lamb": when the start of
+ * March is wintry (early-window aggregate in the LOWER tercile of all years),
+ * the end of March turns mild (late-window aggregate in the UPPER tercile).
+ *
+ * Terciles are cut on the empirical distribution of the per-year aggregates
+ * over all valid years (climatology of the windows themselves, so the test
+ * is self-contained and place-agnostic):
+ *   with k sorted values, the lower tercile holds the smallest floor(k/3)
+ *   values and the upper tercile the largest floor(k/3); a value belongs to
+ *   the lower tercile iff value <= lowerCut (boundary INCLUSIVE toward the
+ *   extreme) and to the upper tercile iff value >= upperCut.
+ *
+ * When metric.composite === 'storminess', the per-day value used is the
+ * storminess z-score:
+ *   z(d) = (precip(d) − μ_precip(MM-DD)) / σ_precip(MM-DD)
+ *        + (wind(d)   − μ_wind(MM-DD))   / σ_wind(MM-DD)
+ * where μ/σ are computed per calendar day (MM-DD) over ALL years in the full
+ * series (1950–2025), std floored at CLIM_EPSILON = 1e-6.
+ * The window aggregate is the mean z over the window days.
+ *
+ * Metric fields (defaults shown):
+ *   variable            'tmax'
+ *   composite           undefined | 'storminess'
+ *   month               3        (Gregorian)
+ *   early               { start_day: 1,  days: 7 }   "in like a lion"
+ *   late                { start_day: 25, days: 7 }   "out like a lamb"
+ *   condition_tercile   'lower'  (early window tercile that triggers)
+ *   outcome_tercile     'upper'  (late window tercile that counts as the lamb)
+ */
+function _computeTercileConditional(interpretation, series, copticYears) {
+  const { metric } = interpretation;
+  const composite = metric.composite ?? null;         // 'storminess' | null
+  const variable  = composite ? null : (metric.variable ?? 'tmax');
+  const month     = metric.month ?? 3;
+  const earlyStart = metric.early?.start_day ?? metric.early_start_day ?? 1;
+  const earlyDays  = metric.early?.days       ?? metric.early_days      ?? 7;
+  const lateStart  = metric.late?.start_day   ?? metric.late_start_day   ?? 25;
+  const lateDays   = metric.late?.days        ?? metric.late_days        ?? 7;
+  const condTercile  = metric.condition_tercile ?? 'lower';
+  const outTercile   = metric.outcome_tercile  ?? 'upper';
+
+  const mm = String(month).padStart(2, '0');
+  const p2 = (n) => String(n).padStart(2, '0');
+
+  // For completeness checking and year scanning we need a probe variable.
+  // For storminess, both 'precip' and 'wind' must be present; probe on 'precip'.
+  const probeVar = composite === 'storminess' ? 'precip' : variable;
+
+  const gregYears = _gregYearsFromCopticYears(copticYears, series, month, earlyStart, probeVar);
+
+  // For storminess: build full-series climatology (pure — no caching on the
+  // series object; the single pass over the series is O(n) and cheap).
+  const clim = composite === 'storminess'
+    ? _buildStorminessClimatology(series)
+    : null;
+
+  /**
+   * Compute the window aggregate (mean z or mean variable) for a list of dates.
+   * Returns null if any date fails the R10 gate.
+   */
+  function windowAggregate(dates) {
+    if (composite === 'storminess') {
+      // Check completeness for both precip and wind
+      const compP = checkCompleteness(dates, series, 'precip');
+      const compW = checkCompleteness(dates, series, 'wind');
+      if (!compP.ok || !compW.ok) return null;
+
+      let zSum = 0;
+      let zCount = 0;
+      for (const d of dates) {
+        const z = _storminessZ(d, series, clim);
+        if (z === null) return null;  // missing day — treat as incomplete
+        zSum += z;
+        zCount++;
+      }
+      return zCount === 0 ? null : zSum / zCount;
+    } else {
+      const comp = checkCompleteness(dates, series, variable);
+      if (!comp.ok) return null;
+      return _mean(dates, series, variable);
+    }
+  }
+
+  // Pass 1 — per-year aggregates
+  const records = [];
+  for (const gy of gregYears) {
+    const earlyDates = [];
+    for (let i = 0; i < earlyDays; i++) {
+      earlyDates.push(`${gy}-${mm}-${p2(earlyStart + i)}`);
+    }
+    const lateDates = [];
+    for (let i = 0; i < lateDays; i++) {
+      lateDates.push(`${gy}-${mm}-${p2(lateStart + i)}`);
+    }
+
+    const earlyMean = windowAggregate(earlyDates);
+    const lateMean  = windowAggregate(lateDates);
+    if (earlyMean === null || lateMean === null) continue;
+
+    records.push({ gregYear: gy, earlyMean, lateMean });
+  }
+
+  const totalYears = records.length;
+  const k = totalYears;
+
+  // Tercile cuts from the empirical distributions
+  const earlySorted = records.map(r => r.earlyMean).sort((a, b) => a - b);
+  const lateSorted  = records.map(r => r.lateMean).sort((a, b) => a - b);
+  const third = Math.floor(k / 3);
+
+  let earlyCut, earlyCutIndex;
+  let lateCut, lateCutIndex;
+  if (k >= 3) {
+    earlyCutIndex = third;               // values [0, third) are the lower tercile
+    lateCutIndex  = k - third;           // values [k - third, k) are the upper tercile
+    earlyCut = earlySorted[earlyCutIndex - 1]; // max of the lower tercile
+    lateCut  = lateSorted[lateCutIndex];       // min of the upper tercile
+  } else {
+    earlyCut = lateCut = null;
+  }
+
+  // Pass 2 — condition / outcome membership
+  const isCondition = (v) =>
+    condTercile === 'lower' ? (earlyCut !== null && v <= earlyCut)
+                             : (earlyCut !== null && v >= earlySorted[k - third]);
+  const isOutcome = (v) =>
+    outTercile === 'upper' ? (lateCut !== null && v >= lateCut)
+                            : (lateCut !== null && v <= lateSorted[third - 1]);
+
+  const hitYears = [];       // outcome years (all)
+  const condHitYears = [];   // condition AND outcome
+  const yearly = [];
+
+  let condN = 0;
+  let condHits = 0;
+  let outcomes = 0;
+
+  for (const r of records) {
+    const condition = isCondition(r.earlyMean);
+    const outcome = isOutcome(r.lateMean);
+
+    if (outcome) { outcomes++; hitYears.push(r.gregYear); }
+    if (condition) {
+      condN++;
+      if (outcome) { condHits++; condHitYears.push(r.gregYear); }
+    }
+    yearly.push({
+      gregYear: r.gregYear,
+      earlyMean: r.earlyMean,
+      lateMean: r.lateMean,
+      condition,
+      outcome,
+    });
+  }
+
+  const baseRate = totalYears > 0 ? outcomes / totalYears : 0;
+  const conditional = condN > 0 ? condHits / condN : 0;
+
+  return {
+    kind: 'tercile_conditional',
+    variable,
+    composite,
+    month,
+    windows: {
+      early: { start_day: earlyStart, days: earlyDays },
+      late: { start_day: lateStart, days: lateDays },
+    },
+    terciles: {
+      earlyLowerCut: earlyCut ?? null,
+      earlyUpperCut: k >= 3 ? earlySorted[k - third] : null,
+      lateLowerCut: k >= 3 ? lateSorted[third - 1] : null,
+      lateUpperCut: lateCut ?? null,
+    },
+    conditionTercile: condTercile,
+    outcomeTercile: outTercile,
+    yearly,
+    hitYears,
+    condHitYears,
+    totalYears,
+    n: totalYears,
+    condN,
+    condHits,
+    conditional,
+    baseRate,
+    hitRate: baseRate, // outcome rate over all years (period-block convention)
+  };
+}
+
 // ─── computeMetric ────────────────────────────────────────────────────────────
 
 /**
@@ -215,9 +667,15 @@ export function computeMetric(interpretation, series, copticYears) {
   const { metric, comparison } = interpretation;
   const { aggregation, variable, threshold_gte } = metric;
 
-  // Handle conditional separately (G1 / St Swithin's)
+  // Handle conditional variants separately
   if (aggregation === 'conditional') {
     return _computeConditional(interpretation, series, copticYears);
+  }
+  if (aggregation === 'conditional_share') {
+    return _computeConditionalShare(interpretation, series, copticYears);
+  }
+  if (aggregation === 'tercile_conditional') {
+    return _computeTercileConditional(interpretation, series, copticYears);
   }
 
   const targetMonth = comparison?.target_month;
@@ -317,7 +775,7 @@ function _computeConditional(interpretation, series, copticYears) {
   // The copticYears array is used only to determine the year range.
   // 1667 AM → ~1950 CE, 1741 AM → ~2024 CE.
 
-  const gregYears = _gregYearsFromCopticYears(copticYears, series);
+  const gregYears = _gregYearsFromCopticYearsLegacy(copticYears, series);
 
   let wetConditionCount = 0;    // Jul 15 is wet
   let wetConditionHits  = 0;    // Jul 15 wet AND >=minWetDays in next windowLen
@@ -383,23 +841,8 @@ function _computeConditional(interpretation, series, copticYears) {
  * CY + 284.  For the 75 testable Coptic years 1667–1741 the Gregorian years
  * touched are 1950–2025, which is exactly the data range.
  */
-function _gregYearsFromCopticYears(copticYears, series) {
-  if (copticYears.length === 0) return [];
-  const minCY = Math.min(...copticYears);
-  const maxCY = Math.max(...copticYears);
-
-  const startGreg = minCY + 283;
-  const endGreg   = maxCY + 284;
-
-  const years = [];
-  for (let gy = startGreg; gy <= endGreg; gy++) {
-    // Only include years where Jul 15 is in the series
-    const jul15 = `${gy}-07-15`;
-    if (jul15 >= series.start && series.get(jul15, 'precip') !== null) {
-      years.push(gy);
-    }
-  }
-  return years;
+function _gregYearsFromCopticYearsLegacy(copticYears, series) {
+  return _gregYearsFromCopticYears(copticYears, series, 7, 15, 'precip');
 }
 
 // ─── Period blocks (R9) ───────────────────────────────────────────────────────
