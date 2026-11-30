@@ -1,0 +1,45 @@
+{
+  "id": "C3",
+  "text_ar": "بابة خش واقفل الدرابة",
+  "text_en": "Baba: come in and shut the vent",
+  "translit": "Baba khosh wi-ofol el-daraba",
+  "source": {
+    "citation": "El-Watan, 11 Oct 2023; Al-Treeq, 12 Jan 2023. Press/usage attestation.",
+    "wording_verified": true,
+    "urls": [
+      "https://www.elwatannews.com/news/details/6926059",
+      "https://www.altreeq.com/366225"
+    ],
+    "short": "attested in the Egyptian press",
+    "short_ar": "موثّق في الصحافة المصرية"
+  },
+  "testability": "testable",
+  "not_testable_reason": null,
+  "interpretations": [
+    {
+      "id": "C3-a",
+      "label_ar": "يبدأ شهر بابة (الشهر الكبطي 2) بانخفاض في متوسط درجة الحرارة الصغرى اليومية مقارنةً بشهر توت السابق (الشهر 1)، أي أن الفرق (بابة − توت) سالب",
+      "label_en": "Paopi (Coptic month 2) mean daily tmin is lower than the preceding month Thout (month 1), i.e. the delta (Paopi − Thout) is negative — temperature drops when Baba begins",
+      "calendar": "coptic",
+      "metric": {
+        "variable": "tmin",
+        "aggregation": "delta",
+        "threshold_gte": null
+      },
+      "comparison": {
+        "type": "delta",
+        "direction": "drop",
+        "target_month": 2
+      },
+      "chance_baseline": 0.5,
+      "verdict_rules": {
+        "supported_min": 0.62,
+        "partial_min": 0.45,
+        "min_lift_over_chance": 1.1
+      },
+      "adjustable": [],
+      "proxy": false,
+      "proxy_note": null
+    }
+  ]
+}

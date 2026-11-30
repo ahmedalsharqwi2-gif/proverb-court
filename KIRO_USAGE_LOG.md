@@ -30,3 +30,8 @@ One line per significant Kiro interaction. Honest record; entries added as they 
 ## 2026-11-30 23:37 EET — Session 9: verdict runner + first real numbers
 - Kiro wrote scripts/compute_verdicts.mjs and found a claim-schema bug: C1 needed rank_direction 'lowest' (engine defaulted to 'highest', giving 0/75).
 - Real results: C1 Touba supported in all 3 Egyptian cities (Cairo 70.7% [59.6-79.8]); C2 Amshir not supported under gale-day definition (Cairo 17.3% [10.4-27.4], above chance but under the 50% bar). I updated C1/C2 source citations to the verified press attestations myself (load-bearing wording data, not delegated).
+
+## 2026-11-30 23:57 EET — Sessions 10-11: claims C3/C6/G1 + full verdict run
+- Kiro wrote claims C3 (Baba, delta-negative), C6 (Baramhat, not-testable), G1 (St Swithin, conditional), added per-claim places, extended compute_verdicts.
+- Real results: C3 supported 75/75 = 100% [95.1-100%] at all 3 Egyptian cities (Paopi colder than Thout every year — climatologically expected, shown with its definition). G1 inconclusive at Winchester: wet Jul 15 years (24) had 0% >=20-wet-day follow-through vs 7.9% base rate; Newcombe CI of difference [-16.2%, +6.5%] straddles 0.
+- I verified the Candlemas wording independently: "When the wind's in the east on Candlemas day, there it will stick till the second of May" — Sanad's window (Feb 3 - May 2) matches the rhyme exactly.

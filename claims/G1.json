@@ -1,0 +1,47 @@
+{
+  "id": "G1",
+  "text_ar": "لو نزل مطر يوم سان سويثن هيفضل ينزل أربعين يوم",
+  "text_en": "St Swithin's Day, if it does rain, full forty days it will remain",
+  "translit": null,
+  "source": {
+    "citation": "Met Office weather-lore page; BBC Religions pages. English traditional rhyme, usage attestation.",
+    "wording_verified": true,
+    "urls": [
+      "https://www.metoffice.gov.uk/weather/learn-about/weather/weather-and-art/weather-lore",
+      "https://www.bbc.co.uk/religion/religions/christianity/saints/swithin_1.shtml"
+    ],
+    "short": "Met Office weather-lore + BBC Religions (usage attestation)",
+    "short_ar": "مكتب الأرصاد الجوية البريطاني + بي بي سي للأديان (توثيق استخدامي)"
+  },
+  "testability": "testable",
+  "not_testable_reason": null,
+  "places": ["winchester"],
+  "interpretations": [
+    {
+      "id": "G1-a",
+      "label_ar": "إذا كان يوم 15 يوليو ممطرًا (هطول ≥ 1 ملم)، فإن احتمال سقوط ≥ 20 يومًا ممطرًا في الأربعين يومًا التالية يتجاوز المعدل الأساسي غير المشروط",
+      "label_en": "If 15 July is wet (precip ≥ 1 mm), the probability of ≥ 20 wet days in the following 40 days exceeds the unconditional base rate; the difference Wilson CI must exclude 0",
+      "calendar": "gregorian",
+      "metric": {
+        "variable": "precip",
+        "aggregation": "conditional",
+        "threshold_gte": 1.0,
+        "window_length": 40,
+        "min_wet_days": 20
+      },
+      "comparison": {
+        "type": "conditional_vs_base"
+      },
+      "chance_baseline": null,
+      "verdict_rules": {
+        "supported_min": null,
+        "partial_min": null,
+        "min_lift_over_chance": null,
+        "method": "conditional_wilson_ci"
+      },
+      "adjustable": ["threshold_gte", "min_wet_days"],
+      "proxy": false,
+      "proxy_note": null
+    }
+  ]
+}

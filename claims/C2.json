@@ -1,5 +1,6 @@
 {
   "id": "C2",
+  "places": ["cairo", "alexandria", "aswan"],
   "text_ar": "أمشير أبو الزعابيب الكتير ياخد العجوزة ويطير",
   "text_en": "Amshir, father of many gales, picks up the old woman and flies away",
   "source": {

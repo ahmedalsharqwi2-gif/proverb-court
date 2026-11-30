@@ -1,0 +1,22 @@
+{
+  "id": "C6",
+  "text_ar": "برمهات روح الغيط وهات",
+  "text_en": "Baramhat: go to the field and bring it back",
+  "translit": "Baramhat rooh el-ghet wi-haat",
+  "source": {
+    "citation": "Al-Treeq, 12 Jan 2023; Arabic Wikipedia (Coptic calendar article). Press/usage attestation.",
+    "wording_verified": true,
+    "urls": [
+      "https://www.altreeq.com/366225",
+      "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%AA%D9%82%D9%88%D9%8A%D9%85_%D8%A7%D9%84%D9%82%D8%A8%D8%B7%D9%8A"
+    ],
+    "short": "Al-Treeq + Arabic Wikipedia",
+    "short_ar": "الطريق + ويكيبيديا العربية"
+  },
+  "testability": "not_testable",
+  "not_testable_reason": {
+    "ar": "المثل يتعلق بموسم الحصاد والزراعة، وليس بالطقس",
+    "en": "The saying is about harvest and farming activity, not about weather"
+  },
+  "interpretations": []
+}

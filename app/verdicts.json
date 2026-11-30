@@ -376,5 +376,164 @@
         "overlap": true
       }
     ]
+  },
+  "C3/C3-a/cairo": {
+    "hitYears": 75,
+    "n": 75,
+    "hitRate": 1,
+    "lower": 0.9512744540953,
+    "upper": 1,
+    "chance_baseline": 0.5,
+    "verdict_key": "supported",
+    "interval_verdict_key": "supported",
+    "blocks": [
+      {
+        "label": "1667–1691 A.M.",
+        "startYear": 1667,
+        "endYear": 1691,
+        "hitRate": 1,
+        "n": 25,
+        "lower": 0.8668035060468213,
+        "upper": 1,
+        "overlap": true
+      },
+      {
+        "label": "1692–1716 A.M.",
+        "startYear": 1692,
+        "endYear": 1716,
+        "hitRate": 1,
+        "n": 25,
+        "lower": 0.8668035060468213,
+        "upper": 1,
+        "overlap": true
+      },
+      {
+        "label": "1717–1741 A.M.",
+        "startYear": 1717,
+        "endYear": 1741,
+        "hitRate": 1,
+        "n": 25,
+        "lower": 0.8668035060468213,
+        "upper": 1,
+        "overlap": true
+      }
+    ]
+  },
+  "C3/C3-a/alexandria": {
+    "hitYears": 75,
+    "n": 75,
+    "hitRate": 1,
+    "lower": 0.9512744540953,
+    "upper": 1,
+    "chance_baseline": 0.5,
+    "verdict_key": "supported",
+    "interval_verdict_key": "supported",
+    "blocks": [
+      {
+        "label": "1667–1691 A.M.",
+        "startYear": 1667,
+        "endYear": 1691,
+        "hitRate": 1,
+        "n": 25,
+        "lower": 0.8668035060468213,
+        "upper": 1,
+        "overlap": true
+      },
+      {
+        "label": "1692–1716 A.M.",
+        "startYear": 1692,
+        "endYear": 1716,
+        "hitRate": 1,
+        "n": 25,
+        "lower": 0.8668035060468213,
+        "upper": 1,
+        "overlap": true
+      },
+      {
+        "label": "1717–1741 A.M.",
+        "startYear": 1717,
+        "endYear": 1741,
+        "hitRate": 1,
+        "n": 25,
+        "lower": 0.8668035060468213,
+        "upper": 1,
+        "overlap": true
+      }
+    ]
+  },
+  "C3/C3-a/aswan": {
+    "hitYears": 75,
+    "n": 75,
+    "hitRate": 1,
+    "lower": 0.9512744540953,
+    "upper": 1,
+    "chance_baseline": 0.5,
+    "verdict_key": "supported",
+    "interval_verdict_key": "supported",
+    "blocks": [
+      {
+        "label": "1667–1691 A.M.",
+        "startYear": 1667,
+        "endYear": 1691,
+        "hitRate": 1,
+        "n": 25,
+        "lower": 0.8668035060468213,
+        "upper": 1,
+        "overlap": true
+      },
+      {
+        "label": "1692–1716 A.M.",
+        "startYear": 1692,
+        "endYear": 1716,
+        "hitRate": 1,
+        "n": 25,
+        "lower": 0.8668035060468213,
+        "upper": 1,
+        "overlap": true
+      },
+      {
+        "label": "1717–1741 A.M.",
+        "startYear": 1717,
+        "endYear": 1741,
+        "hitRate": 1,
+        "n": 25,
+        "lower": 0.8668035060468213,
+        "upper": 1,
+        "overlap": true
+      }
+    ]
+  },
+  "G1/G1-a/winchester": {
+    "hitYears": 0,
+    "n": 24,
+    "hitRate": 0,
+    "lower": -0.1617293519363121,
+    "upper": 0.06536088987795002,
+    "base_n": 76,
+    "base_hits": 6,
+    "base_rate": 0.07894736842105263,
+    "conditional_rate": 0,
+    "diff_lower": -0.1617293519363121,
+    "diff_upper": 0.06536088987795002,
+    "diff_estimate": -0.07894736842105263,
+    "chance_baseline": 0.07894736842105263,
+    "verdict_key": "inconclusive",
+    "interval_verdict_key": "inconclusive",
+    "blocks": null
+  },
+  "C6": {
+    "id": "C6",
+    "verdict_key": "not_testable",
+    "not_testable_reason": {
+      "ar": "المثل يتعلق بموسم الحصاد والزراعة، وليس بالطقس",
+      "en": "The saying is about harvest and farming activity, not about weather"
+    },
+    "hitYears": null,
+    "n": null,
+    "hitRate": null,
+    "lower": null,
+    "upper": null,
+    "chance_baseline": null,
+    "blocks": null
   }
 }
