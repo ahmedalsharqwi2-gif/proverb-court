@@ -1,5 +1,12 @@
 // i18n.js — bilingual strings (AR/EN) + live language switching.
 // Design §4: one translations object keyed {ar, en}; UI re-renders on switch.
+//
+// Language-purity rules (enforced by tests/i18n_purity.test.js):
+//   EN mode: every visible string is pure English (no Arabic characters).
+//   AR mode: every visible string is pure Arabic with Eastern Arabic digits
+//            (٠١٢٣٤٥٦٧٨٩); no Latin letters in UI strings.
+//   Originals and transliterations are shown only inside the collapsed
+//   Source <details> element, not in main UI strings.
 
 const translations = {
   ar: {
@@ -10,15 +17,17 @@ const translations = {
     'home.subheading': 'اختر مثلًا، اختر مكانًا، ثم راهن قبل أن ترى الحكم',
     'home.place': 'المكان',
     'home.open': 'افتح الدعوى',
-    'home.footer': 'بيانات ERA5 عبر Open-Meteo · نماذج إعادة التحليل، لا سجلات محطات · دقة تقريبية 25 كم',
+    'home.footer': 'بيانات إعادة التحليل (نموذج المناخ) عبر خدمة Open-Meteo · نماذج إعادة التحليل، لا سجلات محطات · دقة تقريبية ٢٥ كم',
     'claim.back': '⟵ كل الدعاوى',
     'claim.place': 'المكان',
     'claim.claimNo': 'الدعوى',
     'claim.definition': 'التعريف المُختبَر',
     'claim.interpretation': 'التفسير',
-    'claim.proxy': 'متغير بديل (proxy)',
+    'claim.proxy': 'متغير بديل',
     'claim.proxyNote': 'ملاحظة: ',
     'claim.source': 'المصدر',
+    'claim.originalText': 'النص الأصلي',
+    'claim.transliteration': 'الكتابة بالحروف اللاتينية',
     'claim.predict.title': 'راهن أولًا — قبل أن ترى الحكم',
     'claim.predict.text': 'هل يثبت المثل عند هذا التعريف وهذا المكان؟',
     'claim.predict.true': 'هتثبت بالتعريف ده',
@@ -28,14 +37,14 @@ const translations = {
     'verdict.hitRate': 'نسبة السنوات المُصيبة',
     'verdict.n': 'عدد السنوات',
     'verdict.chance': 'احتمال الصدفة',
-    'verdict.interval': 'فترة ويلسون 95٪',
+    'verdict.interval': 'فترة ويلسون ٩٥٪',
     'verdict.hitYears': 'سنوات مُصيبة',
     'verdict.intervalCheck': 'مقارنة بالصدفة',
-    'verdict.intervalAbove': 'فترة الثقة 95٪ تقع كليًا فوق احتمال الصدفة — الأثر يصعب أن يكون صدفة محضة.',
-    'verdict.intervalStraddle': 'فترة الثقة 95٪ تشمل احتمال الصدفة، فالنتيجة غير حاسمة مقارنة بالصدفة المحضة.',
-    'verdict.blocks': 'ثلاث فترات، 25 سنة كبطية لكل فترة',
+    'verdict.intervalAbove': 'فترة الثقة ٩٥٪ تقع كليًا فوق احتمال الصدفة — الأثر يصعب أن يكون صدفة محضة.',
+    'verdict.intervalStraddle': 'فترة الثقة ٩٥٪ تشمل احتمال الصدفة، فالنتيجة غير حاسمة مقارنة بالصدفة المحضة.',
+    'verdict.blocks': 'ثلاث فترات، ٢٥ سنة قبطية لكل فترة',
     'verdict.blocksNote': 'فترات الثقة للفترات الثلاث متداخلة، فلا يُستنتج اتجاه عبر الزمن.',
-    'verdict.caveat': 'تنبيه: هذه نتيجة نموذج إعادة تحليل (ERA5 عبر Open-Meteo)، وليست سجلات محطات؛ شبكة تقريبية 25 كم وقد تختلف عن التجربة المحلية.',
+    'verdict.caveat': 'تنبيه: هذه نتيجة نموذج إعادة تحليل (بيانات المناخ)، وليست سجلات محطات؛ شبكة تقريبية ٢٥ كم وقد تختلف عن التجربة المحلية.',
     'verdict.supported': 'مدعوم',
     'verdict.partially_supported': 'مدعوم جزئيًا',
     'verdict.not_supported': 'غير مدعوم وفق هذا التعريف',
@@ -53,6 +62,7 @@ const translations = {
     'stamp.partially_supported': 'جزئي',
     'stamp.not_supported': 'مرفوض',
     'units.years': 'سنة',
+    'units.of': 'من',
   },
   en: {
     'app.tagline': 'Do you believe the saying? The data rules',
@@ -71,6 +81,8 @@ const translations = {
     'claim.proxy': 'proxy',
     'claim.proxyNote': 'Note: ',
     'claim.source': 'Source',
+    'claim.originalText': 'Original text',
+    'claim.transliteration': 'Transliteration',
     'claim.predict.title': 'Place your bet — before you see the verdict',
     'claim.predict.text': 'Under this definition, at this place, does the saying hold?',
     'claim.predict.true': 'Supported under this definition',
@@ -105,6 +117,7 @@ const translations = {
     'stamp.partially_supported': 'PARTIAL',
     'stamp.not_supported': 'STRUCK',
     'units.years': 'years',
+    'units.of': 'of',
   }
 };
 
