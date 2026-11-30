@@ -35,11 +35,22 @@ export function renderHome(container, ctx) {
   const sealImg = el('img', 'hero-seal');
   sealImg.src = 'seal.svg';
   sealImg.alt = '';
+  const strip = el('div', 'hero-evidence');
+  const mini = (num, label) => {
+    const d = el('div', 'mini-stat');
+    d.append(el('span', 'mini-num', num), el('span', 'mini-label', label));
+    return d;
+  };
+  strip.append(
+    mini(t('home.statYearsNum'), t('home.statYears')),
+    mini(t('home.statSayingsNum'), t('home.statSayings')),
+    mini(t('home.statRulingsNum'), t('home.statRulings'))
+  );
   hero.append(
     sealImg,
     el('h1', 'hero-title', getLang() === 'ar' ? 'محكمة الأمثال' : 'Proverb Court'),
     el('p', 'hero-sub', t('app.tagline')),
-    el('p', 'hero-evidence', t('home.evidence'))
+    strip
   );
 
   const placePicker = el('div', 'place-picker');
@@ -64,6 +75,18 @@ export function renderHome(container, ctx) {
   for (const claim of claims) {
     grid.append(claimCard(claim, state, actions, claims));
   }
+  // Filler card: honest 8th cell explaining how rulings work
+  const how = el('article', 'claim-card how-card');
+  how.append(el('h3', 'how-title', t('home.howTitle')));
+  how.append(el('p', 'how-text', t('home.howText')));
+  const howLink = el('a', 'btn btn-gold', t('home.howCta'));
+  howLink.href = 'https://github.com/ahmedalsharqwi2-gif/proverb-court/blob/main/METHODOLOGY.md';
+  howLink.target = '_blank';
+  howLink.rel = 'noopener';
+  const howFoot = el('div', 'card-foot');
+  howFoot.append(howLink);
+  how.append(howFoot);
+  grid.append(how);
 
   container.append(hero, placePicker, heading, grid);
 }

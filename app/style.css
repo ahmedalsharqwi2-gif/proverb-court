@@ -176,14 +176,47 @@ html[lang="ar"] .hero-title {
 }
 .hero-evidence {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
+  align-items: stretch;
+  gap: 20px;
   margin: 0 0 32px;
-  color: var(--ink-2);
-  font-size: 0.75rem;
-  font-weight: 600;
+  flex-wrap: wrap;
 }
-html[lang="en"] .hero-evidence { text-transform: uppercase; letter-spacing: 0.12em; }
+.mini-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-inline-end: 20px;
+  border-inline-end: 1px solid var(--line);
+}
+.mini-stat:last-child { border-inline-end: none; padding-inline-end: 0; }
+.mini-num {
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+.mini-label { font-size: 12px; color: var(--ink-2); }
+html[lang="en"] .mini-label { text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; }
+
+.how-card {
+  background: var(--tint);
+  box-shadow: none;
+  cursor: default;
+}
+.how-card::before { background: var(--tint-dark) !important; }
+@media (hover: hover) and (pointer: fine) {
+  .how-card:hover { transform: none; box-shadow: none; }
+}
+.how-title {
+  font-family: var(--font-display-en);
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--ink);
+  margin: 0;
+}
+html[lang="ar"] .how-title { font-family: var(--font-display-ar); }
+.how-text { color: var(--ink-2); font-size: 0.9375rem; margin: 0; }
 
 /* ---------- Place picker — segmented pills ---------- */
 
