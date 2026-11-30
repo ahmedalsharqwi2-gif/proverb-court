@@ -67,3 +67,12 @@ hexes, Fraunces/El Messiri/IBM Plex pairing, stamp spec, bet-gate, home grid).
 Implemented by hand in app/style.css (full rewrite), app/index.html (font swap,
 scales line-icon), app/ui.js (stamp sub-line, verdict-tagged range bar).
 Kiro CLI remained quota-limited; logged here per the honesty rule. 121 tests green.
+
+## 2026-12-01 ~01:37-01:45 Cairo — independent scientific validation + fixes (hand work, post-quota)
+Per Ahmed's 15-phase brief (01:35). No Kiro session — monthly quota still exhausted; logged per the honesty rule.
+- validation/validate.py: from-scratch Python reimplementation of the whole verdict pipeline (own JDN Coptic calendar, Wilson/Newcombe/Welch, terciles, tie-rule ranking, R10 gate, period blocks). Reproduces all 16 frozen entries exactly (validation/report.json).
+- REAL BUG FOUND + FIXED: three defects in the JS Student-t helpers (logGamma missing /z, betacf qam/qap, convergence test) inflated t quantiles; UK1's Welch interval was too wide. Corrected bounds disclosed in SCIENTIFIC_VALIDATION.md; no verdict key changed. Helpers extracted to engine/student_t.js, pinned by tests/student_t.test.js.
+- validation/sensitivity.py + SENSITIVITY.md: G1 disjoint-groups check, 20k-rep block bootstrap, UK2 window shifts, St Swithin literal 40/40 test (0 hits in 76 years).
+- DATA_PROVENANCE.md + scripts/fetch_data.py; Open-Meteo CC BY 4.0 license verified live; footer now links source + license in EN and AR.
+- Refetch gap disclosed: gust/precip reproduce exactly, tmin/tmax/wind do not; original pull config not fully recoverable.
+- 131 tests green (was 121).
