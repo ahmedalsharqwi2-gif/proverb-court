@@ -206,7 +206,7 @@ function chartCard(title, caption, svg, summary, legend) {
 function cityView(root, ctx) {
   const L = LOCATIONS.find((l) => l.id === ST.city);
   const box = el('div');
-  const back = el('button', 'btn', t('atlas.back')); back.type = 'button';
+  const back = el('button', 'btn atlas-back', t('atlas.back')); back.type = 'button';
   back.addEventListener('click', () => { ST.city = null; renderAtlas(root, ctx); window.dispatchEvent(new Event('atlas-changed')); });
   box.append(back, el('h2', 'lab-h', `${nm(L)}، ${L.country[getLang()]}`.replace('،', getLang() === 'ar' ? '،' : ',')));
   box.append(el('p', 'lab-small', fill(t('atlas.coords'), { lat: '\u2066' + formatNumber(L.lat) + '\u2069', lon: '\u2066' + formatNumber(L.lon) + '\u2069' }) + '. ' + fill(t('atlas.row.cov'), { a: yr(L.coverage.start), b: yr(L.coverage.end) })));
@@ -235,7 +235,9 @@ function cityView(root, ctx) {
     const it = c && (c.interpretations || []).find((x) => x.id === iid); const il = it ? it['label_' + getLang()] : '';
     const sp = el('strong', null, txt); sp.lang = getLang(); li.append(sp);
     if (il && (c.interpretations || []).length > 1) li.append(el('div', 'lab-small', il));
-    li.append(el('div', 'lab-small', `${t('atlas.verdict')}: ${t('stamp.' + VERDICTS[k].verdict_key)}`));
+    const vd = el('div', 'lab-small');
+    vd.append(t('atlas.verdict') + ': ', el('span', 'verdict-pill v-' + VERDICTS[k].verdict_key, t('stamp.' + VERDICTS[k].verdict_key)));
+    li.append(vd);
     ul.append(li);
   }
   if (keys.length) box.append(ul);
@@ -246,9 +248,9 @@ function cityView(root, ctx) {
 
 export function renderAtlas(root, ctx) {
   root.textContent = '';
-  root.append(el('h1', 'lab-title', t('atlas.title')), el('p', null, t('atlas.intro')), el('p', 'lab-small', summaryLine()));
   const city = ST.city && LOCATIONS.find((l) => l.id === ST.city && l.status === 'validated');
-  if (city) { root.append(cityView(root, ctx)); return; }
+  if (city) { root.append(el('h1', 'lab-title', t('atlas.title'))); root.append(cityView(root, ctx)); return; }  // no intro repeat above a city profile (Muse P1)
+  root.append(el('h1', 'lab-title', t('atlas.title')), el('p', null, t('atlas.intro')), el('p', 'lab-small', summaryLine()));
   ST.city = null;
   root.append(toggle(root, ctx));
   root.append(ST.view === 'map' ? mapView(root, ctx) : listView(root, ctx));

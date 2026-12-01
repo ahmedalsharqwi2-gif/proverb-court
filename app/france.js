@@ -101,7 +101,7 @@ function card(id, rows, meansArgs, defFile) {
   const h = el('h2', 'lab-h', t(`fr.${id}.name`)); h.id = `fr-h-${id}`; sec.append(h);
   const q = el('p', 'fr-saying', SAYING[id]); q.lang = 'fr'; q.dir = 'ltr'; sec.append(q);
   sec.append(el('p', null, t(`fr.${id}.meaning`)), el('p', 'lab-small', t(`fr.${id}.source`)));
-  const v = el('p', 'fr-verdict'); v.append(el('span', 'lab-small', t('fr.verdictLabel') + ': '), el('strong', `ink-warn`, t('stamp.' + d.verdictKey))); sec.append(v);
+  const v = el('p', 'fr-verdict'); v.append(el('span', 'lab-small', t('fr.verdictLabel') + ': '), el('strong', 'verdict-pill v-' + d.verdictKey, t('stamp.' + d.verdictKey))); sec.append(v);
   sec.append(el('h3', 'fr-sub', t('fr.def')), el('p', null, t(`fr.${id}.def`)));
   sec.append(el('h3', 'fr-sub', t('fr.rule')), el('p', null, t(`fr.${id}.rule`)));
   sec.append(el('h3', 'fr-sub', t('fr.numbers')));

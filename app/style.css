@@ -1214,3 +1214,24 @@ h1.proverb-lg { margin: 0.25em 0 0.4em; font-family: inherit; }
 /* 6. Compare-nav ghost buttons looked dead */
 .compare-nav .btn-ghost { border-color: var(--line); background: var(--surface); color: var(--ink); }
 .compare-nav .btn-ghost:disabled { opacity: .5; }
+
+/* ---------- Muse design polish (2026-12-01), P1 ---------- */
+/* 7. Sealed skeleton: start-aligned second bar + lock glyph */
+.sealed-block.short { margin-inline: 0; }
+.sealed-label::before { content: "\1F512 "; }
+/* 8. Room under the sticky header; back button spacing */
+#screen-atlas, #screen-france { padding-block-start: 28px; }
+.atlas-back { margin-bottom: 16px; }
+/* 9. Atlas list rows: no stray paragraph margins */
+.atlas-row .lab-small { margin: 0; }
+/* 11. Verdict pill reused on Atlas city cases and the France verdict */
+.verdict-pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-weight: 700; font-size: .8125rem; }
+.verdict-pill.v-supported, .verdict-pill.v-partially_supported { background: var(--ok-tint); color: var(--ok-ink); }
+.verdict-pill.v-not_supported { background: var(--no-tint); color: var(--no-ink); }
+.verdict-pill.v-inconclusive, .verdict-pill.v-not_testable, .verdict-pill.v-insufficient_data { background: var(--warn-tint); color: var(--warn-ink); }
+/* 12. France numbers table and body copy */
+.fr-stats { font-size: 14px; grid-template-columns: 55% auto; }
+.fr-card > p { font-size: 15px; line-height: 1.5; }
+/* 13. Source accordion: chevron pinned to the far side, even in AR */
+.source-box { padding: 12px 16px; }
+.source-box summary { flex-wrap: nowrap; justify-content: space-between; }
