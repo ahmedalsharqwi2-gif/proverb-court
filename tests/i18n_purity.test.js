@@ -10,6 +10,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { translations, PLACES } from '../app/i18n.js';
 import '../app/ar_overrides.js';
 import '../app/france.js';
+import '../app/atlas.js';
 
 const LATIN_WHITELIST = /ERA5|Open-Meteo|CC BY 4\.0/g;
 const ARABIC_RE = /[؀-ۿ]/;

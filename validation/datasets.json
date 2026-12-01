@@ -1,0 +1,219 @@
+{
+ "cairo": {
+  "file": true,
+  "n": 27759,
+  "start": "1950-01-01",
+  "end": "2025-12-31",
+  "missing": {
+   "tmin": 0,
+   "tmax": 0,
+   "gust": 0,
+   "wind": 0,
+   "precip": 0,
+   "sun": 0
+  },
+  "out_of_range": {},
+  "tmin_gt_tmax_days": 0,
+  "mean_tmean_c": 22.46,
+  "sha256": "86d26e813a53e1c2249e99fb65814d7dd9b6d2e1ccc32dc3096b225cfb773e24",
+  "registry_status": "validated",
+  "pass": true,
+  "reasons": []
+ },
+ "alexandria": {
+  "file": true,
+  "n": 27759,
+  "start": "1950-01-01",
+  "end": "2025-12-31",
+  "missing": {
+   "tmin": 0,
+   "tmax": 0,
+   "gust": 0,
+   "wind": 0,
+   "precip": 0,
+   "sun": 0
+  },
+  "out_of_range": {},
+  "tmin_gt_tmax_days": 0,
+  "mean_tmean_c": 20.99,
+  "sha256": "f66bb208397de135ac68658291c3c19abb074db150be58fdf8e8bfabe6427605",
+  "registry_status": "validated",
+  "pass": true,
+  "reasons": []
+ },
+ "aswan": {
+  "file": true,
+  "n": 27759,
+  "start": "1950-01-01",
+  "end": "2025-12-31",
+  "missing": {
+   "tmin": 0,
+   "tmax": 0,
+   "gust": 0,
+   "wind": 0,
+   "precip": 0,
+   "sun": 0
+  },
+  "out_of_range": {},
+  "tmin_gt_tmax_days": 0,
+  "mean_tmean_c": 27.38,
+  "sha256": "b61fa4104076abc4bf80dd4051295383095e5d468f30b93cf4b3b7b2f3edaeb1",
+  "registry_status": "validated",
+  "pass": true,
+  "reasons": []
+ },
+ "winchester": {
+  "file": true,
+  "n": 27759,
+  "start": "1950-01-01",
+  "end": "2025-12-31",
+  "missing": {
+   "tmin": 0,
+   "tmax": 0,
+   "gust": 0,
+   "wind": 0,
+   "precip": 0,
+   "sun": 0
+  },
+  "out_of_range": {},
+  "tmin_gt_tmax_days": 0,
+  "mean_tmean_c": 10.24,
+  "sha256": "b2bd78c85c77b29f1c1a90be82510f40b2fe16c700f3c64dbb2b9c866e2ac3c0",
+  "registry_status": "validated",
+  "pass": true,
+  "reasons": []
+ },
+ "london": {
+  "file": true,
+  "n": 27759,
+  "start": "1950-01-01",
+  "end": "2025-12-31",
+  "missing": {
+   "tmin": 0,
+   "tmax": 0,
+   "gust": 0,
+   "wind": 0,
+   "precip": 0,
+   "sun": 0
+  },
+  "out_of_range": {},
+  "tmin_gt_tmax_days": 0,
+  "mean_tmean_c": 10.51,
+  "sha256": "31b8d13b53e71fb07791b1c3dc94405c768b74a58374223aed5f875c0e5c0bcf",
+  "registry_status": "validated",
+  "pass": true,
+  "reasons": []
+ },
+ "tanta": {
+  "file": true,
+  "n": 27759,
+  "start": "1950-01-01",
+  "end": "2025-12-31",
+  "missing": {
+   "tmin": 0,
+   "tmax": 0,
+   "gust": 0,
+   "wind": 0,
+   "precip": 0,
+   "sun": 0
+  },
+  "out_of_range": {},
+  "tmin_gt_tmax_days": 0,
+  "mean_tmean_c": 22.06,
+  "sha256": "c7be9c41611cdcd310f6aa52148f360aa6880702a1c6a061a2e38d298f0f04bd",
+  "registry_status": "planned",
+  "pass": true,
+  "reasons": []
+ },
+ "paris": {
+  "file": true,
+  "n": 27759,
+  "start": "1950-01-01",
+  "end": "2025-12-31",
+  "missing": {
+   "tmin": 0,
+   "tmax": 0,
+   "gust": 0,
+   "wind": 0,
+   "precip": 0,
+   "sun": 0
+  },
+  "out_of_range": {},
+  "tmin_gt_tmax_days": 0,
+  "mean_tmean_c": 10.48,
+  "sha256": "051b358c41ee4a429cc2175b9d3031c4d85b914b3f752f6e00d08206ad665843",
+  "registry_status": "planned",
+  "pass": true,
+  "reasons": []
+ },
+ "tokyo": {
+  "file": true,
+  "n": 27759,
+  "start": "1950-01-01",
+  "end": "2025-12-31",
+  "missing": {
+   "tmin": 0,
+   "tmax": 0,
+   "gust": 0,
+   "wind": 0,
+   "precip": 0,
+   "sun": 0
+  },
+  "out_of_range": {},
+  "tmin_gt_tmax_days": 0,
+  "mean_tmean_c": 15.5,
+  "sha256": "d0c9070e4c494858b53fe389022039c6394ff59e911c46754cb1e92ac64403b0",
+  "registry_status": "planned",
+  "pass": true,
+  "reasons": []
+ },
+ "new_delhi": {
+  "file": true,
+  "n": 27759,
+  "start": "1950-01-01",
+  "end": "2025-12-31",
+  "missing": {
+   "tmin": 0,
+   "tmax": 0,
+   "gust": 0,
+   "wind": 0,
+   "precip": 0,
+   "sun": 0
+  },
+  "out_of_range": {},
+  "tmin_gt_tmax_days": 0,
+  "mean_tmean_c": 25.13,
+  "sha256": "a520b02dc5c75ed809fdf6bacc0ded870ee6687e7e89ef29219bda86182d0373",
+  "registry_status": "planned",
+  "pass": true,
+  "reasons": []
+ },
+ "new_york": {
+  "file": false,
+  "pass": false,
+  "reasons": [
+   "no data file"
+  ]
+ },
+ "sydney": {
+  "file": false,
+  "pass": false,
+  "reasons": [
+   "no data file"
+  ]
+ },
+ "casablanca": {
+  "file": false,
+  "pass": false,
+  "reasons": [
+   "no data file"
+  ]
+ },
+ "cape_town": {
+  "file": false,
+  "pass": false,
+  "reasons": [
+   "no data file"
+  ]
+ }
+}

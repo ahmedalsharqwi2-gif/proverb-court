@@ -105,3 +105,17 @@ html[lang="ar"] .ch-proverb { font-family: var(--font-display-ar); }
 .fr-saying { font-size: 1.15rem; font-style: italic; margin: 6px 0; }
 .fr-sub { font-size: 0.95rem; margin: 14px 0 4px; }
 .fr-stats dd { margin: 0; }
+
+/* Atlas */
+.atlas-toggle { display: flex; gap: 8px; margin: 12px 0; }
+.atlas-list { list-style: none; padding: 0; margin: 8px 0 20px; display: grid; gap: 10px; }
+.atlas-row { padding: 12px; border: 1px solid var(--line, #EDDFC9); border-radius: 12px; background: #fff; display: grid; gap: 4px; }
+.atlas-planned { border-style: dashed; background: transparent; }
+.atlas-row-head { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.atlas-chip { font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; }
+.atlas-chip-live { color: #0F5C37; }
+.atlas-chip-plan { color: #5a5a4f; border-style: dashed; }
+.atlas-map svg { width: 100%; height: auto; border: 1px solid var(--line, #EDDFC9); border-radius: 12px; }
+.atlas-chart { margin: 16px 0; }
+.atlas-chart svg { width: 100%; max-width: 560px; height: auto; }
+.atlas-key { display: inline-block; width: 10px; height: 10px; background: var(--k); margin-inline-end: 2px; }

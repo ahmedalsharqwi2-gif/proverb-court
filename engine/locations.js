@@ -117,7 +117,7 @@ export const LOCATIONS = [
  },
  {
   "id": "tanta",
-  "status": "planned",
+  "status": "validated",
   "name": {
    "en": "Tanta",
    "ar": "طنطا"
@@ -140,7 +140,7 @@ export const LOCATIONS = [
  },
  {
   "id": "paris",
-  "status": "planned",
+  "status": "validated",
   "name": {
    "en": "Paris",
    "ar": "باريس"
@@ -163,7 +163,7 @@ export const LOCATIONS = [
  },
  {
   "id": "tokyo",
-  "status": "planned",
+  "status": "validated",
   "name": {
    "en": "Tokyo",
    "ar": "طوكيو"
@@ -186,7 +186,7 @@ export const LOCATIONS = [
  },
  {
   "id": "new_delhi",
-  "status": "planned",
+  "status": "validated",
   "name": {
    "en": "New Delhi",
    "ar": "نيودلهي"

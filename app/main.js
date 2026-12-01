@@ -7,6 +7,7 @@ import { renderChallenge, setChallengeCases, challengeCases } from './challenge.
 import { renderClassroom, classroomParams, setClassroomFromParams } from './classroom.js';
 import { renderCalendar, calendarParams, setCalendarFromParams } from './calendar.js';
 import { renderFrance, setFrData } from './france.js';
+import { renderAtlas, setAtlasData, setAtlasFromParams, atlasParams } from './atlas.js';
 import './ar_overrides.js';
 
 const state = {
@@ -50,6 +51,7 @@ async function loadData() {
     if (e && !e.kind && e.diff_lower != null && e.base_n != null && e.conditional_rate != null) e.kind = 'conditional';
   }
   verdicts = v;
+  setAtlasData(v, fr, loaded);
 }
 
 // ---------- URL hash state (shareable deep links) ----------
@@ -62,6 +64,7 @@ function readHash() {
   if (h.get('screen') === 'challenge') { state.screen = 'challenge'; setChallengeCases((h.get('cases') || '').split(',')); }
   if (h.get('screen') === 'classroom') { state.screen = 'classroom'; setClassroomFromParams(h); }
   if (h.get('screen') === 'france') state.screen = 'france';
+  if (h.get('screen') === 'atlas') { state.screen = 'atlas'; setAtlasFromParams(h); }
   if (h.get('screen') === 'calendar') { state.screen = 'calendar'; setCalendarFromParams(h); }
   const cid = h.get('claim');
   if (cid && CLAIM_IDS.includes(cid)) {
@@ -93,6 +96,9 @@ function writeHash() {
   } else if (state.screen === 'classroom') {
     p.set('screen', 'classroom');
     for (const [k, v] of classroomParams()) p.set(k, v);
+  } else if (state.screen === 'atlas') {
+    p.set('screen', 'atlas');
+    for (const [k, v] of atlasParams()) p.set(k, v);
   } else if (state.screen === 'france') {
     p.set('screen', 'france');
   } else if (state.screen === 'calendar') {
@@ -115,16 +121,19 @@ function labEl()    { return document.getElementById('screen-lab'); }
 function calEl()    { return document.getElementById('screen-calendar'); }
 function chEl()     { return document.getElementById('screen-challenge'); }
 function clEl()     { return document.getElementById('screen-classroom'); }
+function atEl()     { return document.getElementById('screen-atlas'); }
 function frEl()     { return document.getElementById('screen-france'); }
 
 function rerender() {
-  const other = state.screen === 'lab' || state.screen === 'calendar' || state.screen === 'challenge' || state.screen === 'classroom' || state.screen === 'france';
+  const other = state.screen === 'lab' || state.screen === 'calendar' || state.screen === 'challenge' || state.screen === 'classroom' || state.screen === 'france' || state.screen === 'atlas';
   const claim = other ? null : claims.find(c => c.id === state.claimId);
   document.body.dataset.screen = state.screen === 'lab' ? 'lab' : (state.screen === 'calendar' ? 'calendar' : (state.screen === 'challenge' ? 'challenge' : (state.screen === 'classroom' ? 'classroom' : (claim ? 'claim' : 'home'))));
   labEl().hidden = state.screen !== 'lab';
   calEl().hidden = state.screen !== 'calendar';
   chEl().hidden = state.screen !== 'challenge';
   clEl().hidden = state.screen !== 'classroom';
+  atEl().hidden = state.screen !== 'atlas';
+  if (state.screen === 'atlas') renderAtlas(atEl(), ctx());
   frEl().hidden = state.screen !== 'france';
   if (state.screen === 'france') renderFrance(frEl());
   if (state.screen === 'classroom') renderClassroom(clEl(), ctx());
@@ -225,11 +234,11 @@ function renderFooter() {
 // ---------- navigation ----------
 
 function refreshNav() {
-  const cur = state.screen === 'lab' ? 'lab' : (state.screen === 'calendar' ? 'calendar' : (state.screen === 'challenge' ? 'challenge' : (state.screen === 'classroom' ? 'classroom' : (state.screen === 'france' ? 'france' : 'home'))));
+  const cur = state.screen === 'lab' ? 'lab' : (state.screen === 'calendar' ? 'calendar' : (state.screen === 'challenge' ? 'challenge' : (state.screen === 'classroom' ? 'classroom' : (state.screen === 'france' ? 'france' : (state.screen === 'atlas' ? 'atlas' : 'home')))));
   document.getElementById('site-nav').setAttribute('aria-label', t('nav.label'));
   for (const b of document.querySelectorAll('.nav-link')) {
     const k = b.dataset.nav;
-    b.textContent = k === 'lab' ? t('nav.lab') : (k === 'calendar' ? t('nav.calendar') : (k === 'challenge' ? t('nav.challenge') : (k === 'classroom' ? t('nav.classroom') : (k === 'france' ? t('nav.france') : t('nav.cases')))));
+    b.textContent = k === 'lab' ? t('nav.lab') : (k === 'calendar' ? t('nav.calendar') : (k === 'challenge' ? t('nav.challenge') : (k === 'classroom' ? t('nav.classroom') : (k === 'france' ? t('nav.france') : (k === 'atlas' ? t('nav.atlas') : t('nav.cases'))))));
     if (k === cur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   }
 }
@@ -237,10 +246,12 @@ function wireNav() {
   document.getElementById('nav-home').addEventListener('click', () => { state.screen = 'cases'; state.claimId = null; rerender(); window.scrollTo({ top: 0 }); });
   document.getElementById('nav-lab').addEventListener('click', () => { state.screen = 'lab'; rerender(); window.scrollTo({ top: 0 }); });
   document.getElementById('nav-calendar').addEventListener('click', () => { state.screen = 'calendar'; rerender(); window.scrollTo({ top: 0 }); });
+  document.getElementById('nav-atlas').addEventListener('click', () => { state.screen = 'atlas'; rerender(); window.scrollTo({ top: 0 }); });
   document.getElementById('nav-france').addEventListener('click', () => { state.screen = 'france'; rerender(); window.scrollTo({ top: 0 }); });
   document.getElementById('nav-classroom').addEventListener('click', () => { state.screen = 'classroom'; rerender(); window.scrollTo({ top: 0 }); });
   document.getElementById('nav-challenge').addEventListener('click', () => { setChallengeCases(null); state.screen = 'challenge'; rerender(); window.scrollTo({ top: 0 }); });
   window.addEventListener('lab-changed', writeHash);
+  window.addEventListener('atlas-changed', writeHash);
   window.addEventListener('hashchange', () => { readHash(); rerender(); window.scrollTo({ top: 0 }); });
 }
 

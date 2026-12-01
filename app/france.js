@@ -6,6 +6,7 @@ import { t, getLang, formatNumber, formatPct, translations } from './i18n.js';
 
 Object.assign(translations.en, {
   'nav.france': 'France',
+  'nav.atlas': 'Atlas',
   'fr.title': 'France: two sayings tested on Paris',
   'fr.intro': 'Two French sayings, tested on one place, Paris. Each definition was frozen and recorded before any Paris number was computed. Each card shows the definition, the sample, the baseline, the interval and the verdict.',
   'fr.scope': 'One place only. This says nothing about other regions of France or about other countries.',
@@ -45,6 +46,7 @@ Object.assign(translations.en, {
 });
 Object.assign(translations.ar, {
   'nav.france': 'فرنسا',
+  'nav.atlas': 'الأطلس',
   'fr.title': 'فرنسا: مثلان فرنسيان في ميزان باريس',
   'fr.intro': 'مثلان فرنسيان اختُبرا في مكان واحد هو باريس. ثُبِّت كل تعريف وسُجِّل قبل حساب أي رقم لباريس. تعرض كل بطاقة التعريف والعيّنة والمقارنة المرجعية والفاصل والحكم.',
   'fr.scope': 'مكان واحد فقط. لا يقول هذا شيئًا عن مناطق أخرى من فرنسا ولا عن بلدان أخرى.',

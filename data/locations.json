@@ -118,7 +118,7 @@
   },
   {
    "id": "tanta",
-   "status": "planned",
+   "status": "validated",
    "name": {
     "en": "Tanta",
     "ar": "طنطا"
@@ -141,7 +141,7 @@
   },
   {
    "id": "paris",
-   "status": "planned",
+   "status": "validated",
    "name": {
     "en": "Paris",
     "ar": "باريس"
@@ -164,7 +164,7 @@
   },
   {
    "id": "tokyo",
-   "status": "planned",
+   "status": "validated",
    "name": {
     "en": "Tokyo",
     "ar": "طوكيو"
@@ -187,7 +187,7 @@
   },
   {
    "id": "new_delhi",
-   "status": "planned",
+   "status": "validated",
    "name": {
     "en": "New Delhi",
     "ar": "نيودلهي"
