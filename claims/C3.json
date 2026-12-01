@@ -6,8 +6,8 @@
     "aswan"
   ],
   "text_ar": "بابة خش واقفل الدرابة",
-  "text_en": "Baba: come in and shut the vent",
-  "translit": "Baba khosh wi-ofol el-daraba",
+  "text_en": "In Babah, go inside and close up against the cold.",
+  "translit": "Babah khosh wi-ofol el-daraba",
   "source": {
     "citation": "Al-Treeq, 12 Jan 2023 (article titled with the proverb); Youm7, 18 Oct 2026 (quotes the proverb verbatim). Press/usage attestation.",
     "wording_verified": true,
@@ -19,13 +19,14 @@
     "short_ar": "الطريق + اليوم السابع (صحافة مصرية)",
     "citation_ar": "الطريق، ١٢ يناير ٢٠٢٣ (مقال يحمل عنوان المثل)؛ اليوم السابع، ١٨ أكتوبر ٢٠٢٦ (ينقل المثل حرفيًا). توثيق صحفي للاستخدام."
   },
+  "attestation_note": "Wording attested 2026-12-01 (science verification, relayed by the main agent): Coptic Encyclopedia CE:440a-443b (primary) and Youm7, 18 Oct 2026. Variant «بابة ادخل واقفل البوابة» (Al Watan, 10 Oct 2020) recorded, not displayed. A wording «اتفضل واقفل البيبان» was proposed in an earlier draft and was never in this repository (git history searched); it is not attested and is not used. Tested claim, dataset, decision rule and verdict unchanged. Display text is not changed by this note.",
   "testability": "testable",
   "not_testable_reason": null,
   "interpretations": [
     {
       "id": "C3-a",
       "label_ar": "يبدأ شهر بابة (الشهر الكبطي ٢) بانخفاض في متوسط درجة الحرارة الصغرى اليومية مقارنةً بشهر توت السابق (الشهر ١)، أي أن الفرق (بابة − توت) سالب",
-      "label_en": "Baba (Paopi, Coptic month 2) mean daily minimum temperature is lower than the preceding month Thout (month 1), i.e. the delta (Paopi minus Thout) is negative",
+      "label_en": "Babah (Paopi, Coptic month 2) mean daily minimum temperature is lower than the preceding month Thout (month 1), i.e. the delta (Paopi minus Thout) is negative",
       "calendar": "coptic",
       "metric": {
         "variable": "tmin",
@@ -51,7 +52,7 @@
   "anchors": {
     "en": [
       [
-        "Baba"
+        "Babah"
       ]
     ],
     "ar": [

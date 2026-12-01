@@ -24,7 +24,7 @@ at the end.
 - Status: VERIFIED with both spellings attested; our choice (الزعابيب) is
   the better-attested one today.
 
-## C3 — Baba: come in and shut the vent
+## C3 — In Babah, go inside and close up against the cold.
 - Displayed AR: بابة خش واقفل الدرابة
 - Al-Treeq (366225): article title is the proverb. EXACT.
 - Youm7 (article 7582843): body quote «بابة خش واقفل الدرابة». EXACT.

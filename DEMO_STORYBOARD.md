@@ -33,7 +33,7 @@ Source: Sanad's draft script (30 Nov), corrected against the shipped app
 - C6 Baramhat: «برمهات روح الغيط وهات» / Baramhat rooh el-ghet wi-haat /
   "Baramhat: go to the field and bring it back"
 - C3 Baba (home grid only, not opened in this cut): «بابة خش واقفل الدرابة» /
-  Baba khosh wi-ofol el-daraba / "Baba: come in and shut the vent"
+  Babah khosh wi-ofol el-daraba / "In Babah, go inside and close up against the cold."
 
 ## Numbers used (verbatim from the shipped engine, 75 Coptic years)
 

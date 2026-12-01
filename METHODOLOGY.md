@@ -53,8 +53,8 @@ are reported against the declared bar.
   years. The proverb overstates Amshir's dominance even though Amshir is windier
   than a random month.
 
-### C3 — Baba «بابة خش واقفل الدرابة»
-- Frozen definition: Baba (Paopi, Coptic month 2) mean daily tmin is lower than
+### C3 — Babah «بابة خش واقفل الدرابة»
+- Frozen definition: Babah (Paopi, Coptic month 2) mean daily tmin is lower than
   the preceding month Thout (month 1); delta < 0.
 - Chance baseline 50%; verdict rule supported_min 0.62, partial_min 0.45, lift 1.1.
 - Result: SUPPORTED, 75/75 = 100% [95.1-100] in all three cities.

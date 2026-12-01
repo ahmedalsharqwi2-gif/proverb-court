@@ -188,7 +188,7 @@ Object.assign(translations.ar, {
 
 const M = {
   coptic: {
-    en: ['', 'Tout', 'Baba', 'Hatour', 'Kiahk', 'Touba', 'Amshir', 'Baramhat', 'Baramouda', 'Bashans', 'Paoni', 'Epip', 'Mesori'],
+    en: ['', 'Tout', 'Babah', 'Hatour', 'Kiahk', 'Touba', 'Amshir', 'Baramhat', 'Baramouda', 'Bashans', 'Paoni', 'Epip', 'Mesori'],
     ar: ['', 'توت', 'بابة', 'هاتور', 'كيهك', 'طوبة', 'أمشير', 'برمهات', 'برمودة', 'بشنس', 'بؤونة', 'أبيب', 'مسرى'],
   },
   gregorian: {

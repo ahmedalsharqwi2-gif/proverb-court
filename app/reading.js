@@ -5,7 +5,7 @@ import { t, getLang, formatPct } from './i18n.js';
 
 // Month names as the rest of the app spells them (the engine's transliteration differs).
 const MONTHS = {
-  en: ['', 'Tout', 'Baba', 'Hatour', 'Kiahk', 'Touba', 'Amshir', 'Baramhat', 'Baramouda', 'Bashans', 'Paoni', 'Epip', 'Mesori'],
+  en: ['', 'Tout', 'Babah', 'Hatour', 'Kiahk', 'Touba', 'Amshir', 'Baramhat', 'Baramouda', 'Bashans', 'Paoni', 'Epip', 'Mesori'],
   ar: ['', 'توت', 'بابة', 'هاتور', 'كيهك', 'طوبة', 'أمشير', 'برمهات', 'برمودة', 'بشنس', 'بؤونة', 'أبيب', 'مسرى'],
 };
 const copticMonthName = (m, lang) => MONTHS[lang][m];
