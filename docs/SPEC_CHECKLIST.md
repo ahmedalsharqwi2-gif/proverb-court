@@ -23,7 +23,7 @@ Branch: dev/spec-final (baseline tag baseline-4bae099). Deadline verified: 2026-
 | 1.4 | Honest hypothesis provenance preserved everywhere | PARTIALLY COMPLETE | grep over README, SUBMISSION, METHODOLOGY, KIRO_CONTRIBUTION, DEMO_STORYBOARD, app strings: blind (C3,G1,UK1,UK2) vs pinned (C1,C2) consistent; SUBMISSION "Pre-registration" line corrected; in-app rule-history row added. Devpost text and v4 demo still to re-check |
 | 1.5 | Verdict interpretation: what tested, what it does not prove, inconclusive != false | IMPLEMENTED BUT NOT VERIFIED | in-app panel EN/AR (app/reading.js), screenshots checked, axe clean on it; AR wording awaiting native review via Sanad |
 | 1.6 | Data provenance, checksums, manifest, refetch gap | PARTIALLY COMPLETE | MANIFEST.json + test done; Aswan refetch gap cannot be closed (disclosed) so BLOCKED for that sub-point |
-| 2.1-2.5 | Science Lab (builder, live preview EN/AR, workflow, output, save/share/export) | NOT STARTED | |
+| 2.1-2.5 | Science Lab (builder, live preview EN/AR, workflow, output, save/share/export) | IMPLEMENTED, VERIFIED IN BROWSER (EN/AR, 390 and 1280 px, axe 0, no console errors). PARTIAL on variables: wind direction not exposed (London only). | engine/lab.js, app/lab.js, 13 engine tests; e2e/lab-audit.mjs; screenshots e2e/shots/lab-*. Lock is local, not pre-registration. Web Worker not used: compute measured at ~tens of ms. |
 | 3.1-3.4 | Interactive Coptic Calendar | NOT STARTED | |
 | 4.1-4.4 | Belief Challenge | NOT STARTED | |
 | 5 | Evidence Explorer upgrade | NOT STARTED | |

@@ -2,10 +2,13 @@
 
 import { t, setLang, getLang, applyDocumentLang, onLangChange, placeIds } from './i18n.js';
 import { renderHome, renderClaim } from './ui.js';
+import { renderLab, setLabFromParams, labParams } from './lab.js';
+import './ar_overrides.js';
 
 const state = {
   lang: getLang(),
   place: 'cairo',        // default place
+  screen: 'cases',       // 'cases' | 'lab'
   claimId: null,         // null → home screen
   interp: null,          // interpretation id within current claim
 };
@@ -49,6 +52,7 @@ function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
   const lg = h.get('lang');
   if (lg === 'en' || lg === 'ar') setLang(lg);
+  if (h.get('screen') === 'lab') { state.screen = 'lab'; setLabFromParams(h); }
   const cid = h.get('claim');
   if (cid && CLAIM_IDS.includes(cid)) {
     state.claimId = cid;
@@ -70,7 +74,10 @@ function readHash() {
 function writeHash() {
   const p = new URLSearchParams();
   p.set('lang', getLang());
-  if (state.claimId) {
+  if (state.screen === 'lab') {
+    p.set('screen', 'lab');
+    for (const [k, v] of labParams()) p.set(k, v);
+  } else if (state.claimId) {
     p.set('claim', state.claimId);
     if (state.interp) p.set('interp', state.interp);
     p.set('place', state.place);
@@ -83,14 +90,20 @@ function writeHash() {
 
 function homeEl()   { return document.getElementById('screen-home'); }
 function claimEl()  { return document.getElementById('screen-claim'); }
+function labEl()    { return document.getElementById('screen-lab'); }
 
 function rerender() {
-  const claim = claims.find(c => c.id === state.claimId);
-  document.body.dataset.screen = claim ? 'claim' : 'home';
+  const claim = state.screen === 'lab' ? null : claims.find(c => c.id === state.claimId);
+  document.body.dataset.screen = state.screen === 'lab' ? 'lab' : (claim ? 'claim' : 'home');
+  labEl().hidden = state.screen !== 'lab';
+  if (state.screen === 'lab') renderLab(labEl());
+  refreshNav();
   // Always keep the hidden screen current too, so a language switch can never
   // leave a stale-language home behind a claim (and vice versa).
   renderHome(homeEl(), ctx());
-  if (!claim) {
+  if (state.screen === 'lab') {
+    homeEl().hidden = true; claimEl().hidden = true; claimEl().textContent = '';
+  } else if (!claim) {
     homeEl().hidden = false;
     claimEl().hidden = true;
     claimEl().textContent = '';
@@ -114,6 +127,7 @@ function ctx() {
     },
     actions: {
       openClaim(id) {
+        state.screen = 'cases';
         state.claimId = id;
         const c = claims.find(x => x.id === id);
         const ci = c.interpretations || [];
@@ -171,11 +185,28 @@ function renderFooter() {
   }
 }
 
+// ---------- navigation ----------
+
+function refreshNav() {
+  const cur = state.screen === 'lab' ? 'lab' : 'home';
+  document.getElementById('site-nav').setAttribute('aria-label', t('nav.label'));
+  for (const b of document.querySelectorAll('.nav-link')) {
+    const k = b.dataset.nav;
+    b.textContent = k === 'lab' ? t('nav.lab') : t('nav.cases');
+    if (k === cur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  }
+}
+function wireNav() {
+  document.getElementById('nav-home').addEventListener('click', () => { state.screen = 'cases'; state.claimId = null; rerender(); window.scrollTo({ top: 0 }); });
+  document.getElementById('nav-lab').addEventListener('click', () => { state.screen = 'lab'; rerender(); window.scrollTo({ top: 0 }); });
+  window.addEventListener('lab-changed', writeHash);
+}
+
 // ---------- language toggle ----------
 
 function wireLangToggle() {
   const btn = document.getElementById('lang-toggle');
-  const refresh = () => { btn.textContent = t('nav.lang'); };
+  const refresh = () => { btn.textContent = t('nav.lang'); btn.removeAttribute('aria-label'); };
   btn.addEventListener('click', () => setLang(getLang() === 'ar' ? 'en' : 'ar'));
   onLangChange(rerender);
   onLangChange(refresh);
@@ -184,7 +215,7 @@ function wireLangToggle() {
 
 function wireBrandHome() {
   const brand = document.getElementById('brand-home');
-  const go = () => { state.claimId = null; rerender(); };
+  const go = () => { state.screen = 'cases'; state.claimId = null; rerender(); };
   brand.addEventListener('click', go);
   brand.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
@@ -197,6 +228,7 @@ async function boot() {
   applyDocumentLang();
   wireLangToggle();
   wireBrandHome();
+  wireNav();
   try {
     await loadData();
     readHash();
