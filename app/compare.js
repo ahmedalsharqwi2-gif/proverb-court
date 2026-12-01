@@ -7,7 +7,67 @@
 //
 // compareTakeaway() is pure and unit-tested (tests/compare.test.js).
 
-import { t, placeName, getLang, formatNumber, formatPct, PLACES } from './i18n.js';
+import { t, placeName, getLang, formatNumber, formatPct, PLACES, translations } from './i18n.js';
+
+Object.assign(translations.en, {
+  'compare.scale': 'All bars use the same 0–100% scale. The band is the 95% interval; the tick is the chance rate.',
+  'compare.nlabel': 'n = ',
+  'compare.interval': '95% interval',
+  'compare.chance': 'Chance rate',
+  'compare.diff': 'Observed minus chance',
+  'compare.pts': 'percentage points',
+  'compare.caveat': 'Each city is tested separately with the same definition. These are side-by-side results, not a test of whether cities differ from each other: a gap between two cities can be chance, and no significance test between cities is run here. Reanalysis data on a coarse grid, not station records.',
+  'compare.why': 'The app does not explain why verdicts differ between places. Cities differ in coast, desert and latitude, but this comparison cannot say which, if any, matters.',
+  'compare.map': 'Where the places sit (schematic, by grid latitude and longitude; not a basemap).',
+  'compare.nav': 'Go to',
+  'compare.nav.case': 'This case',
+  'compare.nav.explorer': 'Evidence Explorer',
+  'compare.nav.lab': 'Science Lab',
+  'compare.nav.explorerNeeds': 'Evidence Explorer (place your bet first)',
+});
+Object.assign(translations.ar, {
+  'compare.scale': 'كل الأشرطة بمقياس واحد من ٠ إلى ١٠٠٪. الشريط الملوّن هو فاصل الثقة ٩٥٪، والعلامة هي نسبة الصدفة.',
+  'compare.nlabel': 'العدد: ',
+  'compare.interval': 'فاصل الثقة ٩٥٪',
+  'compare.chance': 'نسبة الصدفة',
+  'compare.diff': 'المرصود ناقص الصدفة',
+  'compare.pts': 'نقطة مئوية',
+  'compare.caveat': 'كل مدينة تُختبر على حدة بالتعريف نفسه. هذه نتائج متجاورة، وليست اختبارًا لوجود فرق بين المدن: فالفجوة بين مدينتين قد تكون صدفة، ولا يُجرى هنا أي اختبار دلالة بين المدن. البيانات إعادة تحليل على شبكة خشنة، وليست سجلات محطات.',
+  'compare.why': 'لا يفسّر التطبيق لماذا تختلف الأحكام بين الأماكن. المدن تختلف في الساحل والصحراء وخط العرض، لكن هذه المقارنة لا تقول أيّها يؤثر، إن كان أيٌّ منها يؤثر.',
+  'compare.map': 'مواضع الأماكن (رسم تخطيطي بخط العرض والطول للشبكة، وليس خريطة أساس).',
+  'compare.nav': 'انتقل إلى',
+  'compare.nav.case': 'هذه القضية',
+  'compare.nav.explorer': 'مستكشف الأدلة',
+  'compare.nav.lab': 'المختبر العلمي',
+  'compare.nav.explorerNeeds': 'مستكشف الأدلة (راهن أولًا)',
+});
+
+/** Descriptive numbers for one city card (no significance implied). */
+export function cmpStats(v) {
+  const hr = v.hitRate, ch = v.chance_baseline;
+  return { lo: v.lower, hi: v.upper, chance: ch, diffPts: Math.round((hr - ch) * 1000) / 10 };
+}
+
+/** Schematic equirectangular positions in a W×H box, longitude scaled by cos(latitude). */
+export function mapPoints(ids, W = 320, H = 150, pad = 28) {
+  const pts = ids.map((id) => ({ id, lat: GEO[id].lat, lon: GEO[id].lon }));
+  const lat0 = pts.reduce((a, p) => a + p.lat, 0) / pts.length;
+  const k = Math.cos((lat0 * Math.PI) / 180);
+  const xs = pts.map((p) => p.lon * k), ys = pts.map((p) => p.lat);
+  const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+  const sx = maxX > minX ? (W - 2 * pad) / (maxX - minX) : 0;
+  const sy = maxY > minY ? (H - 2 * pad) / (maxY - minY) : 0;
+  const sc = Math.min(sx || Infinity, sy || Infinity);
+  const f = Number.isFinite(sc) ? sc : 1;
+  const offX = (W - (maxX - minX) * f) / 2, offY = (H - (maxY - minY) * f) / 2;
+  return pts.map((p, i) => ({ id: p.id, x: offX + (xs[i] - minX) * f, y: H - (offY + (ys[i] - minY) * f) }));
+}
+
+// Grid-cell centres used for the data (data/*.json lat/lon).
+const GEO = {
+  cairo: { lat: 30.0, lon: 31.25 }, alexandria: { lat: 31.0, lon: 30.0 }, aswan: { lat: 24.0, lon: 33.0 },
+  winchester: { lat: 51.0, lon: -1.25 }, london: { lat: 51.5, lon: -0.25 },
+};
 
 function el(tag, cls, text) {
   const n = document.createElement(tag);
@@ -100,10 +160,20 @@ export function buildCompareSection(claim, interp, currentPlace, verdicts, bet) 
     grid.append(cityCard(r, bet, i, pidActive(r.place, currentPlace)));
   }
   section.append(grid);
+  if (bet) {
+    section.append(el('p', 'compare-scale', t('compare.scale')));
+    const map = geoMap(rows);
+    if (map) section.append(map);
+  }
 
   const tone = takeawayTone(rows);
   const takeaway = el('p', 'takeaway takeaway-' + tone, compareTakeaway(rows, lang));
   section.append(takeaway);
+  if (bet) {
+    section.append(el('p', 'compare-caveat', t('compare.caveat')));
+    section.append(el('p', 'compare-caveat', t('compare.why')));
+  }
+  section.append(compareNav(!!bet));
   return section;
 }
 
@@ -148,7 +218,14 @@ function cityCard(row, bet, index, active) {
   const rate = el('p', 'city-rate ink-' + toneOf(v.verdict_key), formatPct(v.hitRate, 0));
   card.append(rate);
   card.append(miniRangeBar(v));
-  card.append(el('p', 'city-n', 'n = ' + formatNumber(v.n) + ' ' + t('compare.years')));
+  const st = cmpStats(v);
+  const dl = el('dl', 'city-stats');
+  const add = (k, val) => { dl.append(el('dt', null, t(k)), el('dd', null, val)); };
+  add('compare.interval', `${formatPct(st.lo, 0)}–${formatPct(st.hi, 0)}`);
+  add('compare.chance', formatPct(st.chance, 1));
+  add('compare.diff', `\u200E${st.diffPts > 0 ? '+' : (st.diffPts < 0 ? '−' : '')}${formatNumber(Math.abs(st.diffPts))}\u200E ${t('compare.pts')}`);
+  card.append(dl);
+  card.append(el('p', 'city-n', t('compare.nlabel') + formatNumber(v.n) + ' ' + t('compare.years')));
   return card;
 }
 
@@ -172,4 +249,66 @@ function miniRangeBar(v) {
   bar.setAttribute('aria-label',
     `${formatPct(lo)}–${formatPct(hi)}, ${t('verdict.chance')} ${formatPct(base)}`);
   return bar;
+}
+
+
+const COLOR = { supported: '#1d6b43', not_supported: '#9b2c2c', inconclusive: '#8a5a00' };
+
+/** Lightweight schematic map: dots at grid lat/lon, coloured only by the engine's verdict. */
+function geoMap(rows) {
+  const ok = rows.filter((r) => r.v && GEO[r.place]);
+  if (ok.length < 2) return null;
+  const W = 320, H = 160;
+  const pts = mapPoints(ok.map((r) => r.place), W, H, 34);
+  const NS = 'http://www.w3.org/2000/svg';
+  const wrap = el('figure', 'geo-map');
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('aria-hidden', 'true');
+  svg.classList.add('geo-svg');
+  const frame = document.createElementNS(NS, 'rect');
+  frame.setAttribute('x', 1); frame.setAttribute('y', 1); frame.setAttribute('width', W - 2); frame.setAttribute('height', H - 2);
+  frame.setAttribute('rx', 8); frame.setAttribute('fill', 'none'); frame.setAttribute('stroke', '#d9d2c3');
+  svg.append(frame);
+  const X = (pt) => pt.x; // geography is never mirrored, in either language
+  for (const pt of pts) {
+    const r = ok.find((x) => x.place === pt.id);
+    const cx = X(pt);
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', cx); c.setAttribute('cy', pt.y); c.setAttribute('r', 8);
+    c.setAttribute('fill', COLOR[r.v.verdict_key] || '#555');
+    // Labels beside the dot; when two dots are close, push their labels to opposite sides.
+    const near = pts.find((o) => o !== pt && Math.abs(X(o) - cx) < 70 && Math.abs(o.y - pt.y) < 30);
+    let anchor = 'middle', lx = cx, ly = pt.y + 24;
+    if (near) { const left = X(near) > cx; anchor = left ? 'end' : 'start'; lx = cx + (left ? -14 : 14); ly = pt.y + 4; }
+    const tx = document.createElementNS(NS, 'text');
+    tx.setAttribute('x', lx); tx.setAttribute('y', ly); tx.setAttribute('text-anchor', anchor); tx.setAttribute('direction', 'ltr');
+    tx.setAttribute('font-size', '12'); tx.setAttribute('fill', '#1f2a24'); tx.textContent = placeName(pt.id);
+    svg.append(c, tx);
+  }
+  wrap.append(svg, el('figcaption', 'geo-cap', t('compare.map')));
+  return wrap;
+}
+
+function compareNav(hasBet) {
+  const nav = el('nav', 'compare-nav');
+  nav.setAttribute('aria-label', t('compare.nav'));
+  const mk = (label, fn, disabled) => {
+    const b = el('button', 'btn btn-ghost', label);
+    b.type = 'button';
+    if (disabled) b.disabled = true;
+    else b.addEventListener('click', fn);
+    return b;
+  };
+  nav.append(
+    mk(t('compare.nav.case'), () => {
+      const target = document.querySelector('.verdict-panel:not([hidden])') || document.querySelector('.gate') || document.body;
+      target.scrollIntoView({ block: 'start' });
+    }),
+    mk(t(hasBet ? 'compare.nav.explorer' : 'compare.nav.explorerNeeds'), () => {
+      document.getElementById('evidence')?.scrollIntoView({ block: 'start' });
+    }, !hasBet),
+    mk(t('compare.nav.lab'), () => { document.getElementById('nav-lab')?.click(); }),
+  );
+  return nav;
 }

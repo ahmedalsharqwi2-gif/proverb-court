@@ -1182,3 +1182,14 @@ html[lang="ar"] .lab-title, html[lang="ar"] .lab-h { font-family: var(--font-dis
 .drill-tablewrap { overflow: auto; max-block-size: 320px; border: 1px solid var(--line); border-radius: 12px; margin-top: 10px; }
 .drill-year { font: inherit; min-block-size: 44px; min-inline-size: 44px; background: transparent; border: 0; color: var(--brand); text-decoration: underline; cursor: pointer; }
 h1.proverb-lg { margin: 0.25em 0 0.4em; font-family: inherit; }
+
+/* Phase 6 geographic comparison */
+.city-stats { width: 100%; margin: 4px 0 0; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font-size: 12px; text-align: start; }
+.city-stats dt { color: var(--ink-2); }
+.city-stats dd { margin: 0; font-weight: 600; color: var(--ink); }
+.compare-scale, .compare-caveat { margin: 12px 0 0; font-size: .8125rem; color: var(--ink-2); line-height: 1.5; }
+.geo-map { margin: 14px 0 0; padding: 8px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); max-width: 420px; }
+.geo-svg { width: 100%; height: auto; display: block; }
+.geo-cap { margin-top: 4px; font-size: 12px; color: var(--ink-2); }
+.compare-nav { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 719px) { .city-card { grid-template-areas: "stamp name" "stamp rate" "bar bar" "stats stats" "n n"; } .city-card .city-stats { grid-area: stats; } }

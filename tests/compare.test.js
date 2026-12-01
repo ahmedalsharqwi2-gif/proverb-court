@@ -52,3 +52,17 @@ test('AR: all-fail starts without a conjunction', () => {
   const s = compareTakeaway(rows, 'ar');
   assert.ok(s.startsWith('مش بيثبت في'), s);
 });
+
+import { cmpStats, mapPoints } from '../app/compare.js';
+test('cmpStats: observed minus chance in percentage points, no significance field', () => {
+  const s = cmpStats({ hitRate: 0.7067, chance_baseline: 0.0833, lower: 0.5956, upper: 0.7976 });
+  assert.equal(s.diffPts, 62.3);
+  assert.deepEqual(Object.keys(s).sort(), ['chance', 'diffPts', 'hi', 'lo']);
+});
+test('mapPoints: positions stay inside the box, north is up, order preserved', () => {
+  const pts = mapPoints(['cairo', 'alexandria', 'aswan'], 320, 150, 28);
+  for (const p of pts) { assert.ok(p.x >= 0 && p.x <= 320 && p.y >= 0 && p.y <= 150); }
+  const by = Object.fromEntries(pts.map((p) => [p.id, p]));
+  assert.ok(by.alexandria.y < by.cairo.y && by.cairo.y < by.aswan.y);
+  assert.ok(by.alexandria.x < by.cairo.x);
+});
