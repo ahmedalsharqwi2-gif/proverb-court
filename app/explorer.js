@@ -113,8 +113,13 @@ function renderStrip(ticks, verdictKey, onPick, selectedIdx) {
     rect.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); onPick(i); } });
     svg.append(rect);
     if (labelIdx.has(i)) {
+      // Edge labels anchor inward so they never clip outside the viewBox.
+      const first = i === 0, last = i === ticks.length - 1;
       const label = svgEl('text', {
-        x: x + TICK_W / 2, y: STRIP_H + 12, 'text-anchor': 'middle', class: 'tick-label',
+        x: first ? 2 : last ? w - 2 : x + TICK_W / 2,
+        y: STRIP_H + 12,
+        'text-anchor': first ? 'start' : last ? 'end' : 'middle',
+        class: 'tick-label',
       });
       label.textContent = formatNumber(tk.year);
       svg.append(label);
@@ -129,7 +134,7 @@ function pctOf(x, lo, span) { return ((x - lo) / span) * 100; }
 /** Promoted interval band (Exhibit B). mode 'rate': 0–100% scale, chance tick;
  *  mode 'diff': symmetric scale around 0, "no difference" tick. */
 function renderBand(band, verdictKey) {
-  const wrap = el('div', 'xband');
+  const wrap = el('div', 'xband v-' + verdictKey);
   let lo, hi, tickLabel;
   if (band.mode === 'rate') {
     lo = 0; hi = 1;
@@ -140,7 +145,7 @@ function renderBand(band, verdictKey) {
     tickLabel = t('explorer.noDiff');
   }
   const span = hi - lo;
-  const track = el('div', 'xband-track v-' + verdictKey);
+  const track = el('div', 'xband-track');
   const bandEl = el('div', 'xband-fill');
   bandEl.style.insetInlineStart = pctOf(band.lo, lo, span) + '%';
   bandEl.style.width = Math.max(0.5, pctOf(band.hi, lo, span) - pctOf(band.lo, lo, span)) + '%';
