@@ -1,0 +1,46 @@
+# Kiro contribution summary (Devpost)
+
+How Kiro was actually used to build Proverb Court. The full session-by-session
+record is `KIRO_USAGE_LOG.md`; the specs Kiro wrote live in
+`/.kiro/specs/proverb-court/` (requirements 111 lines, design 202, tasks 186).
+Nothing here is retrofitted: every claim below traces to a log entry written
+at the time.
+
+## What Kiro built (14 CLI sessions, 2026-11-30 23:10 → 2026-12-01 00:21 Cairo)
+
+- **Requirements spec** (`requirements.md`): 18 requirements R0–R17 from the
+  approved product plan.
+- **Architecture design** (`design.md`): four pure-ESM engine modules, data
+  contract, the JDN-based Coptic calendar algorithm, the
+  predict-before-reveal flow, RTL/LTR strategy, URL scheme.
+- **Task decomposition** (`tasks.md`): 34 tasks in 6 phases, each mapped to
+  requirements with a verification step.
+- **Calendar engine** (`engine/calendar.js`): Coptic↔Gregorian conversion
+  (epoch JDN 1825030; leap = year mod 4 == 3). Kiro caught a spec bug here:
+  a wrong spot-check anchor (1666/5/17 vs the correct 1666/4/23), verified
+  independently.
+- **Statistical engine** (`engine/intervals.js`, `engine/metrics.js`,
+  `engine/verdicts.js`): Wilson intervals, rank/count/delta/conditional
+  metrics, verdict classification, period blocks. Later sessions added the
+  `conditional_share` and `tercile_conditional` aggregations and the
+  storminess composite.
+- **Verdict runner** (`scripts/compute_verdicts.mjs`): Kiro wrote it and
+  found a real claim-schema bug (C1 needed `rank_direction: 'lowest'`).
+- **Test design**: the property-based suites (P1–P13) — calendar anchors,
+  strict tie handling, threshold boundaries, delta sign, interval
+  monotonicity, bilingual completeness.
+
+## What was done by hand (disclosed, no Kiro)
+
+Kiro's monthly quota ran out at 00:21 on Dec 1 (`UsageLimitReachedError`).
+Everything after is hand work and says so in the log: the visual design
+system implementation, the i18n purity and claims-consistency test files,
+and the Dec 1 independent scientific validation (which found and fixed a
+real Student-t bug in the verdict runner — see `SCIENTIFIC_VALIDATION.md`).
+
+## Honesty statement
+
+No Kiro sessions, prompts, or contributions are fabricated or exaggerated;
+the quota-exhausted portion is explicitly labeled. The frozen methodology
+(`METHODOLOGY.md` freeze log) was written before any metric ran, and no
+verdict was ever changed to a nicer result.

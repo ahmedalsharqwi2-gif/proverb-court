@@ -3,6 +3,7 @@
 
 import { t, placeName, placeIds, getLang, isRTL, formatNumber, formatPct } from './i18n.js';
 import { buildExplorePanel } from './explore.js';
+import { buildCompareSection } from './compare.js';
 
 // Per-language proverb text (strict purity: one language only in main view)
 const provText = (claim) => (getLang() === 'ar' ? claim.text_ar : claim.text_en);
@@ -247,6 +248,11 @@ export function renderClaim(container, ctx) {
     verdictPanel.hidden = true;
   }
   container.append(verdictPanel);
+
+  // Geographic comparison (Muse P1 spec §1): sealed until the bet, then all
+  // city verdicts reveal together. Bet state is never re-asked on switch.
+  const cmp = buildCompareSection(claim, interp, effPlace, verdicts, bet);
+  if (cmp) container.append(cmp);
 
   // Exploratory thresholds playground (R8/R15) — only after the bet is
   // placed, so it never leaks the verdict direction; never touches the
