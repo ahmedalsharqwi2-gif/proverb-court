@@ -134,7 +134,7 @@ export function renderClaim(container, ctx) {
 
   const head = el('header', 'claim-head');
   head.append(el('span', 'claim-no', t('claim.claimNo') + ' ' + docketNo(ctx.claims, claim)));
-  head.append(el('p', provClass('proverb-lg'), provText(claim)));
+  head.append(el('h1', provClass('proverb-lg'), provText(claim)));
 
   if (claim.source && claim.source.short) {
     head.append(el('p', 'source-short', t('claim.source') + ': ' + (getLang() === 'ar' && claim.source.short_ar ? claim.source.short_ar : claim.source.short)));
@@ -190,7 +190,7 @@ export function renderClaim(container, ctx) {
   }
 
   const defBox = el('section', 'definition-box');
-  defBox.append(el('h3', 'box-title', t('claim.definition')));
+  defBox.append(el('h2', 'box-title', t('claim.definition')));
   if (interp) defBox.append(el('p', 'definition-text',
     getLang() === 'ar' ? interp.label_ar : interp.label_en));
   if (interp && interp.proxy) {
@@ -203,7 +203,7 @@ export function renderClaim(container, ctx) {
   // Not-testable claims (R6): reason card, no numbers, no bet
   if (claim.testability === 'not_testable') {
     const nt = el('section', 'verdict-panel revealed');
-    nt.append(el('h3', 'box-title', t('verdict.title')));
+    nt.append(el('h2', 'box-title', t('verdict.title')));
     const stamp = el('div', 'stamp v-not_testable');
     stamp.setAttribute('aria-hidden', 'true');
     const ring = el('div', 'stamp-ring');
@@ -226,7 +226,7 @@ export function renderClaim(container, ctx) {
   // Prediction gate (R0)
   const bet = sessionStorage.getItem('bet:' + vkey);
   const gate = el('section', 'predict-gate');
-  gate.append(el('h3', 'box-title', t('claim.predict.title')));
+  gate.append(el('h2', 'box-title', t('claim.predict.title')));
   gate.append(el('p', 'gate-text', t('claim.predict.text')));
 
   const betRow = el('div', 'bet-row');
@@ -284,7 +284,7 @@ export function renderClaim(container, ctx) {
 
 function renderVerdict(panel, { claim, interp, v, bet, place }) {
   panel.textContent = '';
-  panel.append(el('h3', 'box-title', t('verdict.title')));
+  panel.append(el('h2', 'box-title', t('verdict.title')));
 
   const stamp = el('div', `stamp v-${v.verdict_key}`);
   stamp.setAttribute('aria-hidden', 'true');
@@ -347,7 +347,7 @@ function renderVerdict(panel, { claim, interp, v, bet, place }) {
   // Period blocks (R9) — only when the metric produced them
   if (v.blocks) {
   const blocksWrap = el('div', 'blocks');
-  blocksWrap.append(el('h4', 'blocks-title', t('verdict.blocks')));
+  blocksWrap.append(el('h3', 'blocks-title', t('verdict.blocks')));
   const blockRow = el('div', 'block-row');
   for (const b of v.blocks) {
     const card = el('div', 'block-card');

@@ -86,7 +86,7 @@ export function buildCompareSection(claim, interp, currentPlace, verdicts, bet) 
   });
 
   const section = el('section', 'compare-section');
-  section.append(el('h3', 'box-title', t('compare.title')));
+  section.append(el('h2', 'box-title', t('compare.title')));
 
   // Bet summary bar — proof the bet survives the switch
   if (bet) {
@@ -111,7 +111,7 @@ function pidActive(pid, current) { return pid === current; }
 
 function cityCard(row, bet, index, active) {
   const card = el('article', 'city-card' + (active ? ' current' : ''));
-  card.append(el('h4', 'city-name', placeName(row.place)));
+  card.append(el('h3', 'city-name', placeName(row.place)));
 
   if (!bet) {
     // Sealed: dashed circle + label, stats as tint blocks

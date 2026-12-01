@@ -14,16 +14,16 @@ Object.assign(translations.en, {
   'lab.mode.exp': 'This is an exploratory analysis. It does not change any published verdict.',
   'lab.excl.none': 'No years excluded.', 'lab.excl.some': '{n} years excluded for missing data: {list}.',
   'lab.fp': 'Fingerprint of the definition', 'lab.years.note': 'Coptic years 1667–1741 and Gregorian years 1950–2025 are available.',
-  'lab.era.h': 'Does it change over time?', 'lab.era.note': 'Hit rate by era with 95% intervals. Overlapping intervals mean no clear change over time.',
+  'lab.era.h': 'Does it change over time?', 'lab.era.note': 'Hit rate by era with 95% intervals. Overlapping intervals alone cannot settle whether the rate changed; that takes a direct test of the difference between eras.',
   'lab.era.a': '{a}–{b}',
 });
 Object.assign(translations.ar, {
-  'lab.kpi.rate': 'نسبة الإصابة', 'lab.kpi.trigger': 'النسبة بعد المُحفِّز', 'lab.kpi.ref': 'المرجع', 'lab.kpi.years': 'السنوات',
-  'lab.loadFail': 'تعذّر تحميل بيانات المناخ لهذه المدينة.', 'lab.pick.month': 'شهر الفترة', 'lab.rangeHint': 'اليوم والشهر',
+  'lab.kpi.rate': 'نسبة الإصابة', 'lab.kpi.trigger': 'النسبة في سنوات المُحفِّز', 'lab.kpi.ref': 'المرجع', 'lab.kpi.years': 'السنوات',
+  'lab.loadFail': 'تعذّر تحميل بيانات المناخ لهذه المدينة.', 'lab.pick.month': 'الشهر', 'lab.rangeHint': 'اليوم والشهر',
   'lab.mode.exp': 'هذا تحليل استكشافي. لا يغيّر أي حكم منشور.',
   'lab.excl.none': 'لم تُستبعد أي سنة.', 'lab.excl.some': 'استُبعدت {n} سنة لنقص البيانات: {list}.',
   'lab.fp': 'بصمة التعريف', 'lab.years.note': 'السنوات القبطية ١٦٦٧–١٧٤١ والميلادية ١٩٥٠–٢٠٢٥ متاحة.',
-  'lab.era.h': 'هل يتغير مع الزمن؟', 'lab.era.note': 'نسبة الإصابة حسب الحقبة بفواصل ثقة ٩٥٪. تداخل الفواصل يعني عدم وجود تغير واضح مع الزمن.',
+  'lab.era.h': 'هل يتغير مع الزمن؟', 'lab.era.note': 'نسبة الإصابة حسب الحقبة بفواصل ثقة ٩٥٪. تداخل الفواصل وحده لا يحسم هل تغيّرت النسبة؛ الحسم يحتاج اختبارًا مباشرًا للفرق بين الحقب.',
   'lab.era.a': '{a}–{b}',
 });
 
@@ -35,14 +35,15 @@ Object.assign(translations.en, {
 });
 Object.assign(translations.ar, {
   'lab.hint.1': 'حدّد بدقة ماذا يعني المثل: أي مدينة وأي مقياس وأي حد، ليمكن فحصه على سجل الطقس.',
-  'lab.hint.2': 'قبل أن تظهر أي نتيجة، سجّل ما تتوقعه، لتقارن توقعك بالنتيجة بدل أن تبرّره بعد ظهورها.',
+  'lab.hint.2': 'قبل ظهور أي نتيجة، سجّل ما تتوقعه، لتقارن توقعك بالنتيجة بدل أن تبرّره لنفسك بعد ظهورها.',
   'lab.hint.3': 'القفل يسجّل على هذا الجهاز التعريف الذي اخترته قبل أن ترى أي رقم. وهو سجل محلي وليس تسجيلًا مسبقًا رسميًا.',
-  'lab.hint.4': 'يشغّل هذا تعريفك على سجل الطقس اليومي ويعرض نسبة الإصابة ومعدلًا مرجعيًا وفاصل ثقة ٩٥٪.',
+  'lab.hint.4': 'يشغّل تعريفك على سجل الطقس اليومي ويعرض نسبة الإصابة ومعدلًا مرجعيًا وفاصل ثقة ٩٥٪.',
 });
 
 const STORE_KEY = 'pc.lab.saved.v1';
+export const _seriesCacheKey = 1;
 const seriesCache = new Map();
-function getSeries(place) {
+export function getSeries(place) {
   if (!seriesCache.has(place)) seriesCache.set(place, fetch(`../data/${place}.json`).then((r) => { if (!r.ok) throw new Error(place + ' ' + r.status); return r.json().then(loadSeries); }));
   return seriesCache.get(place);
 }

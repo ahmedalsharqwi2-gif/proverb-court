@@ -52,7 +52,7 @@ open, and a verdict you can audit.
   KIRO_USAGE_LOG.md, including the point where the monthly quota ran out
   (Dec 1, 00:21 Cairo) and the remaining work was completed by hand and
   logged as such.
-- Muse (Meta's AI assistant): design direction and critique rounds (verdict
+- Muse (an AI design-consultation tool): design direction and critique rounds (verdict
   vocabulary, interval visualization, bet gate, the light "friendly case
   file" system). Used as advice only; the design was implemented by hand in
   this repo, no Muse-generated assets ship.

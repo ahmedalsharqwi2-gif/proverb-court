@@ -95,7 +95,7 @@ export function buildExplorePanel(claim, interp, place) {
 
   const box = el('section', 'explore-box');
   const head = el('div', 'explore-head');
-  head.append(el('h4', 'box-title', t('explore.title')));
+  head.append(el('h2', 'box-title', t('explore.title')));
   head.append(el('span', 'explore-badge', t('explore.badge')));
   box.append(head);
   box.append(el('p', 'explore-note', t('explore.note')));

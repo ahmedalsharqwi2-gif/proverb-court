@@ -1177,3 +1177,19 @@ html[lang="ar"] .lab-title, html[lang="ar"] .lab-h { font-family: var(--font-dis
 .lab-saved-i { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .lab-saved-i span { flex: 1 1 260px; font-size: 14px; }
 @media (max-width: 520px) { .site-header { flex-wrap: wrap; } .site-nav { order: 3; inline-size: 100%; margin: 0; } .lab-era-row { grid-template-columns: 70px 1fr 40px; } }
 .lab-hint { color: var(--ink-2); font-size: 14px; margin: 0 0 10px; }
+
+.tick-dim { opacity: .22; }
+.drill { margin-top: 12px; }
+.drill-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.drill-lab { font-size: 13px; color: var(--ink-2); }
+.drill-chip { min-block-size: 44px; border: 1px solid var(--line); font-size: 14px; }
+.drill-chip[aria-pressed="true"] { background: var(--brand-tint); color: var(--brand); border-color: var(--brand); }
+.drill-detail { background: var(--tint); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-top: 10px; }
+.drill-h { margin: 0 0 6px; font-size: 16px; } .drill-h5 { margin: 12px 0 4px; font-size: 14px; color: var(--ink-2); }
+.drill-why { margin: 4px 0; }
+.drill-table { border-collapse: collapse; inline-size: 100%; font-size: 14px; }
+.drill-table th, .drill-table td { text-align: start; padding: 4px 8px; border-bottom: 1px solid var(--line); }
+.drill-table tr.is-target { background: var(--brand-tint); font-weight: 700; } .drill-table tr.is-winner { background: var(--warn-tint); }
+.drill-tablewrap { overflow: auto; max-block-size: 320px; border: 1px solid var(--line); border-radius: 12px; margin-top: 10px; }
+.drill-year { font: inherit; min-block-size: 44px; min-inline-size: 44px; background: transparent; border: 0; color: var(--brand); text-decoration: underline; cursor: pointer; }
+h1.proverb-lg { margin: 0.25em 0 0.4em; font-family: inherit; }
