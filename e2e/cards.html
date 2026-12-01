@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>cards e2e</title>
+<body><pre id="out">running</pre>
+<script type="module">
+import { allCards, validateScene } from '../app/sharecard.js';
+import { renderCardPNG, sceneFor, ensureCardFonts } from '../app/cardpng.js';
+const q = new URLSearchParams(location.search);
+const only = q.get('only') ? q.get('only').split(',') : null;
+const scale = +(q.get('scale') || 1);
+const verdicts = await (await fetch('../app/verdicts.json')).json();
+const claims = {};
+for (const id of ['C1','C2','C3','C6','G1','UK1','UK2']) claims[id] = await (await fetch(`../claims/${id}.json`)).json();
+await ensureCardFonts();
+const report = [];
+const base = location.origin + '/app/';
+for (const [key, v] of Object.entries(verdicts)) {
+  if (v.verdict_key === 'not_testable' || !key.includes('/')) continue;
+  if (only && !only.includes(key)) continue;
+  const [cid, iid, place] = key.split('/');
+  const claim = claims[cid]; const interp = claim.interpretations.find((i) => i.id === iid);
+  const claimIndex = Object.keys(claims).indexOf(cid) + 1;
+  for (const card of allCards({ claim, interp, place, v, claimIndex, baseUrl: base })) {
+    const blob = await renderCardPNG(card, { scale });
+    const scene = await sceneFor(card);
+    const name = `${card.fileBase}${scale > 1 ? '@' + scale + 'x' : ''}.png`;
+    await fetch('/save/' + name, { method: 'POST', body: blob });
+    report.push({ key, file: name, lang: card.lang, size: card.size, url: scene.url, problems: validateScene(scene), issues: scene.issues, W: scene.W, H: scene.H, claimIndex, texts: scene.ops.flatMap((o) => o.k === 'text' ? [[o.fam, o.weight, o.text]] : o.k === 'stamp' ? [[o.fam, 700, o.word], [o.subFam, 700, o.sub]] : []), qr: scene.ops.find((o) => o.k === 'qr') && { x: scene.ops.find((o) => o.k === 'qr').x, y: scene.ops.find((o) => o.k === 'qr').y, box: 160, quiet: scene.ops.find((o) => o.k === 'qr').quietModules } });
+  }
+}
+await fetch('/report', { method: 'POST', body: JSON.stringify(report) });
+document.getElementById('out').textContent = 'DONE ' + report.length;
+</script>

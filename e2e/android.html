@@ -1,0 +1,49 @@
+<!doctype html><meta charset="utf-8"><title>android e2e</title><body><pre id="out">running</pre>
+<script type="module">
+import { buildSharePanel, allCards } from '../app/sharecard.js';
+import * as png from '../app/cardpng.js';
+const results = {}; const log = (k, v) => { results[k] = v; };
+const verdicts = await (await fetch('../app/verdicts.json')).json();
+const claim = await (await fetch('../claims/C1.json')).json();
+const interp = claim.interpretations[0]; const v = verdicts['C1/C1-a/cairo'];
+const params = { claim, interp, place: 'cairo', v, claimIndex: 1 };
+const card = allCards(params).find((c) => c.lang === 'en' && c.size === 'story');
+log('ua', navigator.userAgent); log('touch', navigator.maxTouchPoints); log('innerWidth', innerWidth);
+
+// 1. downloads: intercept the anchor click, record what a real browser would save
+const saved = [];
+const origClick = HTMLAnchorElement.prototype.click;
+HTMLAnchorElement.prototype.click = function () { if (this.download) { saved.push({ name: this.download, inDom: document.body.contains(this), href: this.href.slice(0, 5) }); } };
+const blob = await png.downloadPNG(card);
+await png.downloadSVG(card);
+await png.downloadAll(allCards(params).slice(0, 2));
+log('downloads', JSON.parse(JSON.stringify(saved))); log('pngType', blob.type); log('pngBytes', blob.size);
+const bmp = await createImageBitmap(blob); log('pngDecoded', [bmp.width, bmp.height]);
+const big = await png.renderCardPNG(card, { scale: 2 }); const b2 = await createImageBitmap(big); log('png2x', [b2.width, b2.height]);
+const svgText = await png.renderCardSVG(card); log('svgEmbedsFonts', /@font-face/.test(svgText) && /data:font\/ttf;base64,/.test(svgText)); log('svgBytes', svgText.length);
+
+// 2. share paths
+const mk = (o) => { for (const k of ['share', 'canShare']) delete navigator[k]; Object.defineProperty(navigator, 'share', { value: o.share, configurable: true }); Object.defineProperty(navigator, 'canShare', { value: o.canShare, configurable: true }); };
+const setClip = (fn) => Object.defineProperty(navigator, 'clipboard', { value: fn ? { writeText: fn } : undefined, configurable: true });
+let shared = null;
+mk({ share: async (d) => { shared = d; }, canShare: (d) => !!d.files }); results.shareFiles = await png.shareCard(card); log('shareFilesPayload', shared && { files: shared.files.map((f) => [f.name, f.type, f.size > 1000]), hasUrl: /#lang=en/.test(shared.text || '') });
+shared = null; mk({ share: async (d) => { shared = d; }, canShare: () => false }); results.shareLinkOnly = await png.shareCard(card); log('shareLinkPayload', shared && shared.url);
+mk({ share: async () => { const e = new Error('x'); e.name = 'AbortError'; throw e; }, canShare: () => true }); results.shareCancel = await png.shareCard(card);
+let copied = null; mk({ share: undefined, canShare: undefined }); setClip(async (t) => { copied = t; }); results.copyFallback = await png.shareCard(card); log('copiedText', copied);
+setClip(null); saved.length = 0; results.downloadFallback = await png.shareCard(card); log('fallbackSaved', JSON.parse(JSON.stringify(saved)));
+
+// 3. panel states
+const t = (k) => k;
+const noBet = buildSharePanel({ ...params, bet: null, t });
+log('noBet', { button: noBet.querySelector('button').textContent, disabled: noBet.querySelector('button').disabled, previews: noBet.querySelectorAll('.share-preview').length, hasNumbers: /\d/.test(noBet.textContent.replace(/share\.title/, '')) });
+log('notTestable', buildSharePanel({ ...params, v: verdicts['C6'], bet: 'true', t }));
+const ready = buildSharePanel({ ...params, bet: 'true', t }); document.body.append(ready);
+log('ready', { previews: ready.querySelectorAll('.share-preview svg').length, buttons: [...ready.querySelectorAll('button')].map((b) => b.textContent) });
+// generating state: label flips synchronously on click, restores after
+const btn = [...ready.querySelectorAll('button')].find((b) => /PNG/.test(b.textContent) && !/all/i.test(b.textContent));
+saved.length = 0; btn.click(); log('labelWhileBusy', btn.textContent + '/' + btn.disabled);
+await new Promise((r) => setTimeout(r, 2500)); log('labelAfter', btn.textContent + '/' + btn.disabled); log('panelDownload', saved.map((s) => s.name));
+HTMLAnchorElement.prototype.click = origClick;
+await fetch('/result/android', { method: 'POST', body: JSON.stringify(results, null, 1) });
+document.getElementById('out').textContent = 'DONE';
+</script>

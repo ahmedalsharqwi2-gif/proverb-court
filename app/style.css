@@ -1065,18 +1065,7 @@ html[dir="rtl"] .xblock-est { transform: translate(50%, -50%) rotate(45deg); }
 .xband-end.xband-low2 { top: 44px; }
 .xband-staggered { margin-bottom: 52px; }
 
-/* ── Shareable verdict cards (Muse P1 §3) ───────────────────────── */
-.share-section { margin-top: 28px; }
-.share-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.share-cell {
-  margin: 0; border: 1px solid var(--line); border-radius: 18px;
-  background: var(--surface); padding: 12px; display: flex;
-  flex-direction: column; gap: 8px; align-items: flex-start;
-}
-.share-preview { width: 100%; }
-.share-preview svg { width: 100%; height: auto; display: block; border-radius: 10px; }
-.share-cap { font-size: .8125rem; color: var(--ink-2); }
-@media (max-width: 719px) { .share-grid { grid-template-columns: 1fr; } }
+/* Shareable verdict cards: moved to share.css (cards branch). */
 
 /* ── Sanad Android review fixes (Dec 1) ─────────────────────────── */
 .banner-outcome { display: block; margin-inline-start: 0; margin-top: 6px; }
