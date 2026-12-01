@@ -1164,7 +1164,7 @@ html[lang="ar"] .lab-title, html[lang="ar"] .lab-h { font-family: var(--font-dis
 .lab-table { border-collapse: collapse; inline-size: 100%; font-size: 14px; } .lab-table th, .lab-table td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: start; white-space: nowrap; }
 .lab-table thead th { position: sticky; inset-block-start: 0; background: var(--tint); }
 .lab-saved-i { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .lab-saved-i span { flex: 1 1 260px; font-size: 14px; }
-@media (max-width: 520px) { .site-header { flex-wrap: wrap; } .site-nav { order: 3; inline-size: 100%; margin: 0; } .lab-era-row { grid-template-columns: 70px 1fr 40px; } }
+@media (max-width: 520px) { .site-header { flex-wrap: wrap; height: auto; min-height: 64px; padding-block: 8px; row-gap: 4px; } .site-nav { order: 3; inline-size: 100%; margin: 0; } .lab-era-row { grid-template-columns: 70px 1fr 40px; } }
 .lab-hint { color: var(--ink-2); font-size: 14px; margin: 0 0 10px; }
 
 .tick-dim { opacity: .22; }
