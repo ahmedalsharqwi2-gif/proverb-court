@@ -1,7 +1,8 @@
 /**
  * tests/calendar.test.js
  *
- * Property-based tests for engine/calendar.js (node --test).
+ * Property-structured tests for engine/calendar.js (node --test). See
+ * tests/generative.test.js for the seeded-random generative counterparts.
  *
  * P1  round-trip: fromCoptic(toCoptic(d)) === d  for all fixture rows
  * P2  month lengths: months 1-12 always 30 days; month 13 = 5 (common) or
