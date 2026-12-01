@@ -18,32 +18,40 @@ Object.assign(translations.en, {
   'ch.predict': 'What will the evidence say?',
   'ch.p.supported': 'Supported', 'ch.p.not_supported': 'Not supported', 'ch.p.inconclusive': 'Inconclusive', 'ch.p.not_testable': 'Not testable',
   'ch.p.hint.supported': 'The data back the saying.', 'ch.p.hint.not_supported': 'The data do not back it.', 'ch.p.hint.inconclusive': 'The data cannot tell.', 'ch.p.hint.not_testable': 'Weather data cannot test it.',
+  'ch.numbers.tercile': '{hit} of {cn} qualifying years had the predicted outcome ({rate}). 95% interval {lo} to {hi}. Chance rate {chance}.',
+  'ch.numbers.diff': 'Years meeting the condition: {cn}. Their rate: {rate}. All years: {base}. Difference: {d} {pts}, 95% interval {lo} to {hi} {pts}.',
+  'ch.numbers.share': 'Trigger years: {cn} of {n}. Mean share in trigger years: {a}. In other years: {b}. Difference: {d} {pts}, 95% interval {lo} to {hi} {pts}.',
+  'ch.pts': 'percentage points',
+  'ch.rule.rate': 'Rule fixed in advance: supported needs a rate of at least {min} and at least {lift} times the chance rate. Below {part} is not supported. In between is partially supported.',
+  'ch.rule.tercile': 'Rule fixed in advance: supported if the whole interval is above one third (the chance rate), not supported if it is wholly below, otherwise inconclusive.',
+  'ch.rule.diff': 'Rule fixed in advance: supported if the whole interval for the difference is above zero, not supported if it is wholly below zero, otherwise inconclusive.',
+  'ch.rule.share': 'Rule fixed in advance: supported if the whole interval for the difference in mean share is above zero, not supported if it is wholly below zero, otherwise inconclusive.',
   'ch.sealed': 'The verdict is sealed until you answer.',
   'ch.yours': 'Your call', 'ch.verdict': 'Verdict',
   'ch.match': 'Your call matched the verdict.', 'ch.nomatch': 'Your call differed from the verdict.',
-  'ch.uncertain': 'The data could not decide here. Calling it supported or not supported treats uncertainty as an answer.',
+  'ch.uncertain': 'The data could not decide here. Calling it supported or not supported treats an open question as settled.',
   'ch.cautious': 'The data gave a clear answer here. Calling it inconclusive was more cautious than the evidence needed.',
   'ch.numbers': '{hit} of {n} years met the definition ({rate}). 95% interval {lo} to {hi}. Chance rate {chance}.',
   'ch.nonum': 'No number is computed for this saying, because it is not about weather.',
-  'ch.learn.supported': 'Evidence: the rate is above the chance baseline and the whole interval sits clear of it. That backs the rule as written, not the saying in every sense.',
-  'ch.learn.not_supported': 'Evidence: the rate is not above the chance baseline by enough. A saying can be loved and still not show up in the data.',
-  'ch.learn.inconclusive': 'Uncertainty: the interval includes the chance rate, so these years cannot tell a real pattern from luck.',
+  'ch.learn.supported': "Evidence: the result met this case's decision rule. That backs the rule as written, not the saying in every sense.",
+  'ch.learn.not_supported': "Evidence: the result fell short of this case's decision rule. A rate can sit above chance and still fall short. A saying can be loved and still not show up in the data.",
+  'ch.learn.inconclusive': 'Uncertainty: the interval includes the comparison value (chance, or no difference), so these years cannot tell a real pattern from luck.',
   'ch.learn.not_testable': 'Hypothesis: a saying must become a measurable rule before data can test it. This one is about farming, not weather.',
   'ch.open': 'Open the full case', 'ch.next': 'Next case', 'ch.finish': 'See the summary',
   'ch.sum.title': 'Your summary',
   'ch.sum.done': 'Cases completed: {n} of {total}.',
   'ch.sum.match': 'Calls that matched the verdict: {n}.',
-  'ch.sum.unc': 'Cases where uncertainty was misread: {n}.',
+  'ch.sum.unc': 'Cases where your read of the uncertainty differed from the data: {n}.',
   'ch.sum.none': 'None.',
   'ch.sum.unexpected': 'Results that differed from your call',
   'ch.sum.revisit': 'Revisit',
   'ch.sum.lab': 'Try next in the Science Lab',
-  'ch.sum.labText': 'Pick a saying you called wrong and write your own version of its rule, then predict and run it.',
+  'ch.sum.labText': 'Pick a saying where your call differed from the verdict and write your own version of its rule, then predict and run it.',
   'ch.sum.lab.btn': 'Open the Science Lab',
   'ch.sum.note': 'This is a learning tally, not a score of ability. A call that matches is not proof you reasoned well, and one that differs is not a mistake in reasoning.',
   'ch.concepts': 'Ideas behind the challenge',
   'ch.c.hyp': 'Hypothesis: a saying becomes a rule that data can test.',
-  'ch.c.evid': 'Evidence: the same rule is run on 76 years of data.',
+  'ch.c.evid': 'Evidence: the same rule is run on the weather record, 1950 to 2025.',
   'ch.c.base': 'Baseline: what chance alone would give.',
   'ch.c.ci': 'Interval: the range the true rate plausibly sits in.',
   'ch.c.cause': 'Correlation is not causation: a pattern does not say why.',
@@ -51,7 +59,7 @@ Object.assign(translations.en, {
   'ch.c.bias': 'Confirmation bias: we remember the hits and forget the misses.',
 });
 Object.assign(translations.ar, {
-  'ch.title': 'تحدّي المعتقدات',
+  'ch.title': 'تحدّي القناعات',
   'ch.intro': 'اقرأ المثل، وقل ما تظن أن سجل الطقس يُظهره، ثم شاهد الحكم. سبع قضايا. إجاباتك تبقى في هذا المتصفح.',
   'ch.start': 'ابدأ التحدي', 'ch.resume': 'تابع', 'ch.reset': 'امسح التقدم', 'ch.replay': 'العب مرة أخرى',
   'ch.progress': 'القضية {i} من {n}',
@@ -59,37 +67,45 @@ Object.assign(translations.ar, {
   'ch.predict': 'ماذا ستقول الأدلة؟',
   'ch.p.supported': 'مدعوم', 'ch.p.not_supported': 'غير مدعوم', 'ch.p.inconclusive': 'غير حاسم', 'ch.p.not_testable': 'لا يُختبر',
   'ch.p.hint.supported': 'البيانات تؤيد المثل.', 'ch.p.hint.not_supported': 'البيانات لا تؤيده.', 'ch.p.hint.inconclusive': 'البيانات لا تحسم.', 'ch.p.hint.not_testable': 'بيانات الطقس لا تختبره.',
+  'ch.numbers.tercile': '{hit} من {cn} سنة مؤهلة جاءت بالنتيجة المتوقعة ({rate}). فاصل الثقة ٩٥٪ من {lo} إلى {hi}. نسبة الصدفة {chance}.',
+  'ch.numbers.diff': 'سنوات حققت الشرط: {cn}. نسبتها: {rate}. كل السنوات: {base}. الفرق: {d} {pts}، وفاصل الثقة ٩٥٪ من {lo} إلى {hi} {pts}.',
+  'ch.numbers.share': 'سنوات المحفّز: {cn} من {n}. متوسط الحصة في سنوات المحفّز: {a}. وفي بقية السنوات: {b}. الفرق: {d} {pts}، وفاصل الثقة ٩٥٪ من {lo} إلى {hi} {pts}.',
+  'ch.pts': 'نقطة مئوية',
+  'ch.rule.rate': 'القاعدة محددة سلفًا: يُعدّ المثل مدعومًا إذا بلغت النسبة {min} على الأقل وبلغت نسبة الصدفة مضروبةً في {lift} على الأقل. وما دون {part} غير مدعوم، وما بينهما مدعوم جزئيًا.',
+  'ch.rule.tercile': 'القاعدة محددة سلفًا: مدعوم إذا وقع الفاصل كله فوق الثلث (نسبة الصدفة)، وغير مدعوم إذا وقع كله تحتها، وإلا فغير حاسم.',
+  'ch.rule.diff': 'القاعدة محددة سلفًا: مدعوم إذا وقع فاصل الفرق كله فوق الصفر، وغير مدعوم إذا وقع كله تحت الصفر، وإلا فغير حاسم.',
+  'ch.rule.share': 'القاعدة محددة سلفًا: مدعوم إذا وقع فاصل الفرق في متوسط الحصة كله فوق الصفر، وغير مدعوم إذا وقع كله تحت الصفر، وإلا فغير حاسم.',
   'ch.sealed': 'الحكم مختوم حتى تجيب.',
   'ch.yours': 'إجابتك', 'ch.verdict': 'الحكم',
   'ch.match': 'إجابتك طابقت الحكم.', 'ch.nomatch': 'إجابتك اختلفت عن الحكم.',
-  'ch.uncertain': 'البيانات لم تحسم هنا. اعتبار المثل مدعومًا أو غير مدعوم يجعل عدم اليقين إجابة.',
+  'ch.uncertain': 'البيانات لم تحسم هنا. أن تعدّ المثل مدعومًا أو غير مدعوم يعني أنك تعامل مسألة مفتوحة كأنها محسومة.',
   'ch.cautious': 'البيانات أعطت جوابًا واضحًا هنا. اختيار «غير حاسم» كان أحذر مما تحتاجه الأدلة.',
   'ch.numbers': '{hit} من {n} سنة حققت التعريف ({rate}). فاصل الثقة ٩٥٪ من {lo} إلى {hi}. نسبة الصدفة {chance}.',
   'ch.nonum': 'لا تُحسب أرقام لهذا المثل، لأنه لا يتعلق بالطقس.',
-  'ch.learn.supported': 'الدليل: النسبة أعلى من نسبة الصدفة، والفاصل كله بعيد عنها. هذا يؤيد القاعدة كما كُتبت، وليس المثل بكل معانيه.',
-  'ch.learn.not_supported': 'الدليل: النسبة ليست أعلى من نسبة الصدفة بما يكفي. قد يكون المثل محبوبًا ولا يظهر في البيانات.',
-  'ch.learn.inconclusive': 'عدم اليقين: الفاصل يشمل نسبة الصدفة، فهذه السنوات لا تفرّق بين نمط حقيقي وحظ.',
+  'ch.learn.supported': 'الدليل: النتيجة بلغت حدّ القرار في هذه القضية. هذا يؤيد القاعدة كما كُتبت، وليس المثل بكل معانيه.',
+  'ch.learn.not_supported': 'الدليل: النتيجة لم تبلغ حدّ القرار في هذه القضية. قد تكون النسبة فوق نسبة الصدفة ومع ذلك لا تبلغه. قد يكون المثل محبوبًا ولا يظهر في البيانات.',
+  'ch.learn.inconclusive': 'عدم اليقين: الفاصل يشمل قيمة المقارنة (نسبة الصدفة أو انعدام الفرق)، فهذه السنوات لا تفرّق بين نمط حقيقي ومصادفة.',
   'ch.learn.not_testable': 'الفرضية: يجب أن يصير المثل قاعدة قابلة للقياس قبل أن تختبره البيانات. هذا المثل عن الزراعة، وليس عن الطقس.',
   'ch.open': 'افتح القضية كاملة', 'ch.next': 'القضية التالية', 'ch.finish': 'شاهد الملخص',
   'ch.sum.title': 'ملخصك',
   'ch.sum.done': 'القضايا المكتملة: {n} من {total}.',
   'ch.sum.match': 'الإجابات المطابقة للحكم: {n}.',
-  'ch.sum.unc': 'قضايا أُسيء فيها فهم عدم اليقين: {n}.',
+  'ch.sum.unc': 'قضايا اختلف فيها تقديرك لعدم اليقين عن البيانات: {n}.',
   'ch.sum.none': 'لا شيء.',
   'ch.sum.unexpected': 'نتائج اختلفت عن إجابتك',
-  'ch.sum.revisit': 'ارجع إلى',
+  'ch.sum.revisit': 'راجع',
   'ch.sum.lab': 'جرّب بعد ذلك في معمل العلوم',
-  'ch.sum.labText': 'اختر مثلًا أخطأت فيه، واكتب نسختك من قاعدته، ثم توقّع وشغّل.',
+  'ch.sum.labText': 'اختر مثلًا اختلفت إجابتك فيه عن الحكم، واكتب نسختك من قاعدته، ثم توقّع وشغّل.',
   'ch.sum.lab.btn': 'افتح معمل العلوم',
   'ch.sum.note': 'هذه حصيلة للتعلم، وليست درجة على قدرتك. الإجابة المطابقة ليست دليلًا على جودة تفكيرك، والمختلفة ليست خطأ في التفكير.',
   'ch.concepts': 'الأفكار وراء التحدي',
   'ch.c.hyp': 'الفرضية: المثل يصير قاعدة تختبرها البيانات.',
-  'ch.c.evid': 'الدليل: القاعدة نفسها تُطبَّق على ٧٦ سنة من البيانات.',
+  'ch.c.evid': 'الدليل: القاعدة نفسها تُطبَّق على سجل الطقس من ١٩٥٠ إلى ٢٠٢٥.',
   'ch.c.base': 'خط الأساس: ما كانت ستعطيه الصدفة وحدها.',
-  'ch.c.ci': 'الفاصل: المدى الذي يُرجَّح أن تقع فيه النسبة الحقيقية.',
+  'ch.c.ci': 'فاصل الثقة: المدى الذي يُرجَّح أن تقع فيه النسبة الحقيقية.',
   'ch.c.cause': 'الارتباط ليس سببية: النمط لا يقول لماذا.',
   'ch.c.unc': 'عدم اليقين: «البيانات لا تحسم» إجابة حقيقية.',
-  'ch.c.bias': 'تحيّز التأكيد: نتذكر الإصابات وننسى الإخفاقات.',
+  'ch.c.bias': 'تحيّز التأكيد: نتذكر المرات التي صدق فيها المثل وننسى التي لم يصدق فيها.',
 });
 
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
@@ -191,6 +207,39 @@ function summary(root, ctx, S, cases, reset, rerender) {
   const b = el('button', 'btn btn-ghost', t('ch.reset')); b.type = 'button'; b.addEventListener('click', reset); rp.append(a, b); root.append(rp);
 }
 
+const pts1 = (x) => `\u200E${x > 0 ? '+' : (x < 0 ? '\u2212' : '')}${formatNumber(Math.abs(x * 100).toFixed(1).replace(/\.0$/, ''))}\u200E`;
+
+/** Family of decision rule, from the interpretation's metric aggregation. */
+export function ruleFamily(interp) {
+  const a = interp && interp.metric && interp.metric.aggregation;
+  if (a === 'conditional_share') return 'share';
+  if (a === 'tercile_conditional') return 'tercile';
+  if (a === 'conditional') return 'diff';
+  return 'rate';
+}
+
+/** Numbers + rule lines for a revealed case, matched to the engine's rule for that claim. */
+function numberLines(c) {
+  const v = c.v; const vk = v.verdict_key;
+  if (vk === 'not_testable' || vk === 'insufficient_data' || !v.n) return [t('ch.nonum')];
+  const fam = ruleFamily(c.interp); const pts = t('ch.pts'); const out = [];
+  if (fam === 'rate') {
+    out.push(fill(t('ch.numbers'), { hit: formatNumber(v.hitYears), n: formatNumber(v.n), rate: formatPct(v.hitRate, 0), lo: formatPct(v.lower, 0), hi: formatPct(v.upper, 0), chance: formatPct(v.chance_baseline, 1) }));
+    const r = c.interp.verdict_rules;
+    out.push(fill(t('ch.rule.rate'), { min: formatPct(r.supported_min, 0), lift: formatNumber(r.min_lift_over_chance), part: formatPct(r.partial_min, 0) }));
+  } else if (fam === 'tercile') {
+    out.push(fill(t('ch.numbers.tercile'), { hit: formatNumber(v.lion_lamb_hits), cn: formatNumber(v.cond_n), rate: formatPct(v.p_lamb_given_lion, 0), lo: formatPct(v.lower, 0), hi: formatPct(v.upper, 0), chance: formatPct(v.chance_baseline, 1) }));
+    out.push(t('ch.rule.tercile'));
+  } else if (fam === 'diff') {
+    out.push(fill(t('ch.numbers.diff'), { cn: formatNumber(v.n), rate: formatPct(v.conditional_rate, 1), base: formatPct(v.base_rate, 1), d: pts1(v.diff_estimate), lo: pts1(v.diff_lower), hi: pts1(v.diff_upper), pts }));
+    out.push(t('ch.rule.diff'));
+  } else {
+    out.push(fill(t('ch.numbers.share'), { cn: formatNumber(v.cond_n), n: formatNumber(v.n), a: formatPct(v.trigger_mean_share, 1), b: formatPct(v.nontrigger_mean_share, 1), d: pts1(v.welch_diff), lo: pts1(v.welch_lower), hi: pts1(v.welch_upper), pts }));
+    out.push(t('ch.rule.share'));
+  }
+  return out;
+}
+
 function reveal(root, ctx, S, cases, reset, rerender) {
   const a = S.answers[S.answers.length - 1];
   const c = cases.find((x) => x.claim.id === a.id);
@@ -204,7 +253,7 @@ function reveal(root, ctx, S, cases, reset, rerender) {
   box.append(stamp, el('p', null, `${t('ch.yours')}: ${t('ch.p.' + a.pred)}`), el('p', 'ch-match', t(j.match ? 'ch.match' : 'ch.nomatch')));
   if (j.note) box.append(el('p', null, t(j.note === 'uncertain' ? 'ch.uncertain' : 'ch.cautious')));
   const v = c.v;
-  box.append(el('p', 'lab-small', v.n ? fill(t('ch.numbers'), { hit: formatNumber(v.hitYears), n: formatNumber(v.n), rate: formatPct(v.hitRate, 0), lo: formatPct(v.lower, 0), hi: formatPct(v.upper, 0), chance: formatPct(v.chance_baseline, 1) }) : t('ch.nonum')));
+  for (const line of numberLines(c)) box.append(el('p', 'lab-small', line));
   box.append(el('p', 'lab-concl', t('ch.learn.' + vk)));
   const row = el('p', 'ch-actions');
   const o = el('button', 'btn', t('ch.open')); o.type = 'button'; o.addEventListener('click', () => ctx.actions.openClaim(c.claim.id));
