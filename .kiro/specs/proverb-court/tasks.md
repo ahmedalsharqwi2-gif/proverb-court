@@ -3,6 +3,13 @@
 Each task is independently verifiable. "Verify" means a command or manual check that passes.
 Requirements (R) and properties (P) are per `.kiro/specs/proverb-court/requirements.md`.
 
+> **Superseded lines (note added 2026-12-01; the original text below is left unchanged as the historical Kiro output).**
+> - T2 and its Verify line, and the T18 catalog check, say "5 proverbs / 5 claims". What shipped is **7 claims**: C1, C2, C3, C6, G1, UK1, UK2 (C6 is "not testable"). See `claims/*.json`.
+> - T4's spot-check "1950-01-01 -> Coptic 1666/5/17" is **wrong**. The correct value is **1666/4/23**. Kiro flagged this in its own plan in session 3, during the calendar-engine work (see `KIRO_USAGE_LOG.md`).
+> - T5-T9 are named "property" tests and T34 "Full PBT sweep". The shipped suites are **property-structured** (fixed, enumerated cases, some exhaustive over 27,759 dates); no random-input property-based test library was used. Seeded generative tests were added by hand later: `tests/generative.test.js`.
+> - Phase 4 describes the first UI plan. The shipped interface was rebuilt by hand after the Kiro quota ran out (00:21 Dec 1), per `KIRO_USAGE_LOG.md`.
+
+
 ## Phase 0 — data and claims
 
 ### T1. Data README and provenance

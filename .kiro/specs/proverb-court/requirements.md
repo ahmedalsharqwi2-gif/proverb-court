@@ -71,6 +71,8 @@ not blind. This is stated on the methodology page and in the README (pre-existin
 
 ## 4. Correctness properties (PBT targets)
 
+> Note (2026-12-01): these properties are implemented as property-structured tests (enumerated and exhaustive cases), plus seeded generative tests in `tests/generative.test.js`. No property-based testing library was used.
+
 | ID | Property | Maps to |
 |----|----------|---------|
 | P1 | For every Gregorian date in [1900, 2099]: `fromCoptic(toCoptic(d)) == d` | R11 |
