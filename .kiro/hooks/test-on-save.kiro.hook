@@ -1,0 +1,17 @@
+{
+  "name": "test-on-save",
+  "description": "Run the full node:test suite whenever engine, app, claims or test files are saved, so a broken invariant never survives a save.",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "engine/**/*.js",
+      "app/**/*.js",
+      "claims/**/*.json",
+      "tests/**/*.js"
+    ]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "node --test tests/*.test.js"
+  }
+}

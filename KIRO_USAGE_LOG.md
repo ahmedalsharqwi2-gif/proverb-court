@@ -84,3 +84,21 @@ Continuation of Ahmed's 15-phase brief. No Kiro session — monthly quota still 
 - Shareable verdict cards (app/sharecard.js): 1080×1080 and 1080×1920 SVG cards in EN and AR with a scannable QR back to the claim page. QR encoding uses a vendored copy of the MIT-licensed qrcode-generator (Kazuhiko Arase) at app/vendor/qrcode.js — no service, no network call. Muse P1 spec §3.
 - Fixes the verification passes caught: mini-stamp text fit in EN+AR, tick-strip label stagger near band ends (both languages, 360px), C3 claim was missing its places list so its comparison never rendered.
 - 152 tests green (was 131).
+
+## 2026-12-01 ~10:20 Cairo — Kiro surface widened, by hand, pending credits (post-quota)
+Ahmed's repo review (10:17) found the Kiro footprint thin in variety: only spec
+files under .kiro/, no steering, no hooks. Response, all hand work — monthly
+quota still exhausted, logged per the honesty rule:
+- .kiro/steering/proverb-court.md: steering file distilled from the repo's own
+  conventions (honesty architecture, language purity, design system, test gate).
+- .kiro/hooks/test-on-save.kiro.hook: agent hook that runs the full test suite
+  when engine/app/claims/tests files are saved.
+- .kiro/specs/no-js-summary/: one new feature (static no-JS summary + lang/dir
+  fix) written in Kiro's spec format (requirements/design/tasks) and shipped.
+- tests/generative.test.js: true seeded-random generative property tests
+  (calendar round-trip, Wilson bounds, Wilson monotonicity), answering the
+  review's "property-based is misnamed" point; the older suites are renamed
+  "property-structured".
+- 157 tests green (was 154).
+If Kiro credits land, these files are ready to be adopted in a real session;
+that session will be logged here the same way.

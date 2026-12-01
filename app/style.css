@@ -1096,3 +1096,9 @@ html[lang="en"] .stamp:not(.stamp-mini).v-not_testable .stamp-word { font-size: 
 /* The hidden attribute must always win over component display rules: a
    hidden home screen was rendering above an open claim (Sanad P1 #2). */
 [hidden] { display: none !important; }
+
+/* Static no-JS fallback summary (replaced by main.js on boot) */
+.static-summary { max-width: 60rem; margin: 0 auto; padding: 2rem 1rem; }
+.static-summary table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.9rem; }
+.static-summary th, .static-summary td { border: 1px solid #d8cfc0; padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+.static-summary caption { text-align: left; font-weight: 600; margin-bottom: 0.4rem; }
