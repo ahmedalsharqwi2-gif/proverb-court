@@ -77,7 +77,7 @@ test('Fisher exact and Newcombe match SciPy reference values (G1 disjoint re-ana
   // SciPy 1.15.3: fisher_exact([[0,24],[6,46]]) p = 0.16829923336011052
   assert.ok(Math.abs(fisherExact(0, 24, 6, 46) - 0.16829923336011052) < 1e-12);
   const n = newcombe95(0, 24, 6, 52);
-  assert.ok(Math.abs(n.lower - -0.2297166434490211) < 1e-4 && Math.abs(n.upper - 0.03564262012957284) < 1e-4 // z=1.96 here vs 1.959964 in SciPy-based reference);
+  assert.ok(Math.abs(n.lower - -0.2297166434490211) < 1e-4 && Math.abs(n.upper - 0.03564262012957284) < 1e-4); // z=1.96 here vs 1.959964 in the SciPy-based reference
 });
 
 test('validation rejects malformed, hostile and meaningless specs', () => {
