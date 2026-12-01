@@ -1,3 +1,4 @@
+import { LOCATIONS } from '../engine/locations.js';
 // i18n.js — bilingual strings (AR/EN) + live language switching.
 // Design §4: one translations object keyed {ar, en}; UI re-renders on switch.
 //
@@ -298,13 +299,7 @@ const translations = {
   }
 };
 
-const PLACES = {
-  cairo:       { ar: 'القاهرة',     en: 'Cairo' },
-  alexandria:  { ar: 'الإسكندرية',  en: 'Alexandria' },
-  aswan:       { ar: 'أسوان',       en: 'Aswan' },
-  winchester:  { ar: 'وينشستر',     en: 'Winchester' },
-  london:      { ar: 'لندن',        en: 'London' }
-};
+const PLACES = Object.fromEntries(LOCATIONS.filter((l) => l.status === 'validated').map((l) => [l.id, { ar: l.name.ar, en: l.name.en }]));
 
 const storage = (typeof localStorage !== 'undefined') ? localStorage : { getItem: () => null, setItem: () => {} };
 let currentLang = storage.getItem('pc-lang') || 'en';

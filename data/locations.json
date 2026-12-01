@@ -1,0 +1,120 @@
+{
+ "_note": "Single source of truth for locations. status 'validated' = the data file exists in data/ and is listed in data/MANIFEST.json. Edit this file, then run: node scripts/gen_locations.mjs (writes engine/locations.js; a test fails if they differ). lat/lon are the ERA5 grid-cell centres the data was pulled for; tz and wdir are the fetch parameters.",
+ "locations": [
+  {
+   "id": "cairo",
+   "status": "validated",
+   "name": {
+    "en": "Cairo",
+    "ar": "القاهرة"
+   },
+   "country": {
+    "en": "Egypt",
+    "ar": "مصر"
+   },
+   "countryCode": "EG",
+   "continent": "Africa",
+   "hemisphere": "N",
+   "lat": 30.0,
+   "lon": 31.25,
+   "tz": "Africa/Cairo",
+   "wdir": false,
+   "coverage": {
+    "start": "1950-01-01",
+    "end": "2025-12-31"
+   }
+  },
+  {
+   "id": "alexandria",
+   "status": "validated",
+   "name": {
+    "en": "Alexandria",
+    "ar": "الإسكندرية"
+   },
+   "country": {
+    "en": "Egypt",
+    "ar": "مصر"
+   },
+   "countryCode": "EG",
+   "continent": "Africa",
+   "hemisphere": "N",
+   "lat": 31.0,
+   "lon": 30.0,
+   "tz": "Africa/Cairo",
+   "wdir": false,
+   "coverage": {
+    "start": "1950-01-01",
+    "end": "2025-12-31"
+   }
+  },
+  {
+   "id": "aswan",
+   "status": "validated",
+   "name": {
+    "en": "Aswan",
+    "ar": "أسوان"
+   },
+   "country": {
+    "en": "Egypt",
+    "ar": "مصر"
+   },
+   "countryCode": "EG",
+   "continent": "Africa",
+   "hemisphere": "N",
+   "lat": 24.0,
+   "lon": 33.0,
+   "tz": "Africa/Cairo",
+   "wdir": false,
+   "coverage": {
+    "start": "1950-01-01",
+    "end": "2025-12-31"
+   }
+  },
+  {
+   "id": "winchester",
+   "status": "validated",
+   "name": {
+    "en": "Winchester",
+    "ar": "وينشستر"
+   },
+   "country": {
+    "en": "United Kingdom",
+    "ar": "المملكة المتحدة"
+   },
+   "countryCode": "GB",
+   "continent": "Europe",
+   "hemisphere": "N",
+   "lat": 51.0,
+   "lon": -1.25,
+   "tz": "Europe/London",
+   "wdir": false,
+   "coverage": {
+    "start": "1950-01-01",
+    "end": "2025-12-31"
+   }
+  },
+  {
+   "id": "london",
+   "status": "validated",
+   "name": {
+    "en": "London",
+    "ar": "لندن"
+   },
+   "country": {
+    "en": "United Kingdom",
+    "ar": "المملكة المتحدة"
+   },
+   "countryCode": "GB",
+   "continent": "Europe",
+   "hemisphere": "N",
+   "lat": 51.5,
+   "lon": -0.25,
+   "tz": "UTC",
+   "wdir": true,
+   "coverage": {
+    "start": "1950-01-01",
+    "end": "2025-12-31"
+   }
+  }
+ ]
+}

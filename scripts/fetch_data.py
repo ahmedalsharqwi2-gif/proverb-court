@@ -21,13 +21,13 @@ import urllib.request
 from datetime import date
 from pathlib import Path
 
-PLACES = {
-    "cairo":      {"lat": 30.00, "lon": 31.25, "tz": "Africa/Cairo", "wdir": False},
-    "alexandria": {"lat": 31.00, "lon": 30.00, "tz": "Africa/Cairo", "wdir": False},
-    "aswan":      {"lat": 24.00, "lon": 33.00, "tz": "Africa/Cairo", "wdir": False},
-    "winchester": {"lat": 51.00, "lon": -1.25, "tz": "Europe/London", "wdir": False},
-    "london":     {"lat": 51.50, "lon": -0.25, "tz": "UTC",          "wdir": True},
-}
+def _load_places():
+    reg = json.loads((Path(__file__).resolve().parent.parent / "data" / "locations.json").read_text(encoding="utf-8"))
+    return {l["id"]: {"lat": l["lat"], "lon": l["lon"], "tz": l["tz"], "wdir": l["wdir"]}
+            for l in reg["locations"]}
+
+
+PLACES = _load_places()
 
 START, END = "1950-01-01", "2025-12-31"
 

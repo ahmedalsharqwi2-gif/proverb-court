@@ -19,7 +19,8 @@ import { copticMonthWindows as _copticWindows } from './calendar.js';
 import { wilson95 } from './intervals.js';
 import { t975 } from './student_t.js';
 
-export const PLACES = ['cairo', 'alexandria', 'aswan', 'winchester', 'london'];
+import { validatedIds } from './locations.js';
+export const PLACES = validatedIds();
 export const VARIABLES = {
   tmin: { unit: 'C', min: -15, max: 50, step: 0.5 },
   tmax: { unit: 'C', min: -15, max: 55, step: 0.5 },

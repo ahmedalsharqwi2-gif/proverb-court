@@ -7,6 +7,7 @@
 //
 // compareTakeaway() is pure and unit-tested (tests/compare.test.js).
 
+import { LOCATIONS } from '../engine/locations.js';
 import { t, placeName, getLang, formatNumber, formatPct, PLACES, translations } from './i18n.js';
 
 Object.assign(translations.en, {
@@ -64,10 +65,7 @@ export function mapPoints(ids, W = 320, H = 150, pad = 28) {
 }
 
 // Grid-cell centres used for the data (data/*.json lat/lon).
-const GEO = {
-  cairo: { lat: 30.0, lon: 31.25 }, alexandria: { lat: 31.0, lon: 30.0 }, aswan: { lat: 24.0, lon: 33.0 },
-  winchester: { lat: 51.0, lon: -1.25 }, london: { lat: 51.5, lon: -0.25 },
-};
+const GEO = Object.fromEntries(LOCATIONS.filter((l) => l.status === 'validated').map((l) => [l.id, { lat: l.lat, lon: l.lon }]));
 
 function el(tag, cls, text) {
   const n = document.createElement(tag);
