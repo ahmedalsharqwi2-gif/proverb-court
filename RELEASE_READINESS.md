@@ -1,6 +1,6 @@
 # Release readiness
 
-Date: 2026-12-01 (Cairo). Branch `dev/global-expansion`, deployed to `main`. **Gate pending: the final full code review. No final demo recording until it is reported.**
+Date: 2026-12-01 (Cairo). Branch `dev/global-expansion`, deployed to `main`. **Gate: GO. The final full code review is reported (AUDIT.md; all critical and high findings fixed with regression tests, 230/230 green), the science v2 final audit is GO, and the deploy-35 recheck passed. Demo recording cleared against commit 2ad0377.**
 
 ## Hard facts
 
