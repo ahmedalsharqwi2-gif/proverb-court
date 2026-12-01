@@ -5,6 +5,7 @@ import { t, placeName, placeIds, getLang, isRTL, formatNumber, formatPct } from 
 import { buildExplorePanel } from './explore.js';
 import { buildCompareSection } from './compare.js';
 import { buildExplorerSection } from './explorer.js';
+import { buildSharePanel } from './sharecard.js';
 
 // Per-language proverb text (strict purity: one language only in main view)
 const provText = (claim) => (getLang() === 'ar' ? claim.text_ar : claim.text_en);
@@ -260,6 +261,12 @@ export function renderClaim(container, ctx) {
   if (bet && v) {
     const expl = buildExplorerSection({ claim, interp, place: effPlace, v });
     if (expl) container.append(expl);
+  }
+
+  // Shareable verdict cards (Muse P1 spec §3) — only after bet + reveal.
+  if (bet && v) {
+    const share = buildSharePanel({ claim, interp, place: effPlace, v, bet, claimIndex: ctx.claims.findIndex((x) => x.id === claim.id) + 1, t });
+    if (share) container.append(share);
   }
 
   // Exploratory thresholds playground (R8/R15) — only after the bet is
