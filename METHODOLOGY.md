@@ -166,7 +166,7 @@ Seven kinds of reference are kept apart. None is shown as predictive skill unles
 | C1 Touba, 3 cities | 1/12 reference | Touba is the climatological winner, same rate as the proverb | Neighbouring months win in other years (Cairo: Kiahk 15/75, Amshir 7/75) | Leave-one-year-out forecast equals the proverb's rate | Wilson interval, no test | Hit rate vs 8.3% | 50% and 2x lift |
 | C2-a Amshir gales, 3 cities | 1/12 reference | Baramhat is the climatological winner in Cairo (29.3% vs Amshir 17.3%) | Cairo: Baramhat 22/75, Amshir 13/75 | Leave-one-year-out forecast scores above the proverb in Cairo | Wilson interval, no test | Hit rate vs 8.3% | 50% and 2x lift |
 | C2-b Amshir mean wind | 1/12 reference | Not computed | Rank frequencies stored in the verdict file | Not computed | Wilson interval, no test | Hit rate vs 8.3% | 50% and 2x lift |
-| C3 Babah vs Thout, 3 cities | 50% reference | Does not apply: the claim compares two months, not a rank | Not computed beyond the 75/75 count | Not computed | Wilson interval, no test | Mean tmin difference | Frozen bar (supported_min 0.62) |
+| C3 Babah vs Thout, 3 cities | 50% reference | Applies, not computed. Expected to explain most or all of the 75/75, because Babah follows Thout into the cooler season. The C3 result is a seasonal fact, not evidence of forecasting skill | Not computed beyond the 75/75 count | Not computed | Wilson interval, no test | Mean tmin difference | Frozen bar (supported_min 0.62) |
 | C6 Baramhat | Does not apply | Does not apply | Does not apply | Does not apply | Does not apply | Does not apply | Does not apply: not testable with weather data |
 | G1 St Swithin | Does not apply | Not computed | Base rate over all years, and non-trigger years (disjoint check) | Not computed | Newcombe interval; Fisher exact on the disjoint check | Difference in percentage points | Newcombe interval must exclude 0 |
 | UK1 Candlemas wind | Does not apply | Not computed | Non-trigger years' mean share | Not computed | Welch interval | Difference in percentage points | Welch interval must exclude 0 |
@@ -178,9 +178,9 @@ The table groups the 15 numeric verdict entries and C6 by claim, so places share
 
 - C1 and C2 definitions were pinned after exploratory reads of the same 76-year series (2026-11-30), so they are not confirmatory. C2's primary interpretation changed from mean wind to gusts after those reads.
 - The shipped fixtures and verdicts were regenerated after the C2 change. No exploratory output was shipped as a verdict. Every stored verdict re-derives from the frozen rules by `tests/claims_consistency.test.js`.
-- The G1, C3, UK1 and UK2 definitions were committed before their first verdict run, but the commit history cannot prove the order, so the freeze is disclosed as a claim about our process.
+- Claims and first verdicts for G1, C3, UK1 and UK2 were committed together. No pre-registration exists for them. Only FR-01 and FR-03 were frozen with a hash before computation.
 - FR-01 and FR-03 were frozen with a recorded hash and timestamp before any Paris metric was computed.
-- Selection bias: we chose which sayings to test and which cities to use. A saying that failed the first sanity read might have been dropped without a record. The seven tested sayings are not a random sample of folklore, and the verdicts do not generalise to proverbs as a class.
+- Selection bias: we chose which sayings to test and which cities to use. A saying that failed the first sanity read might have been dropped without a record. The six tested sayings (C6 is not testable) are not a random sample of folklore, and the verdicts do not generalise to proverbs as a class.
 - The 1991-2020 normals used by FR-01 include tested years (see the declared limitation below).
 
 ## Declared limitation: FR-01 normals overlap the tested years

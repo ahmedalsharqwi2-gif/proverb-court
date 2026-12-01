@@ -53,7 +53,7 @@
     {
       "id": "C2-b",
       "definition_version": 2,
-      "changelog": "C2-b v2 (2026-12-01): ranking restricted to the 12 regular Coptic months; the 5-6 day intercalary month is excluded from the ranking. Alexandria hit years 12 -> 14 (1669 and 1675 added: the intercalary month outranked Amshir those years under the v1 13-month scope). Cairo and Aswan unchanged. Verdict unchanged (not_supported). Approved by main-agent coordination under the spec's autonomous-execution rules, 2026-12-01.",
+      "changelog": "C2-b v2 (2026-12-01): ranking restricted to the 12 regular Coptic months; the 5-6 day intercalary month is excluded from the ranking. Alexandria hit years 12 -> 14 (1669 and 1675 added: the intercalary month outranked Amshir those years under the v1 13-month scope). Cairo and Aswan unchanged. Verdict unchanged (not_supported). Applied on the main agent's relayed instruction, 2026-12-01.",
       "label_ar": "أمشير (الشهر الكبطي ٦) يمتلك أعلى متوسط لسرعة الرياح اليومية مقارنةً بأي شهر كبطي آخر (تعريف مختلف)",
       "label_en": "Amshir (Coptic month 6) has the highest monthly mean of daily mean wind speed of any Coptic month (different definition)",
       "calendar": "coptic",

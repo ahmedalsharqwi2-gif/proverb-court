@@ -99,3 +99,9 @@ html[lang="ar"] .ch-proverb { font-family: var(--font-display-ar); }
 
 /* Mini stamps: small bold text needs a darker green to clear 4.5:1 on the tint */
 .stamp-mini.v-supported .stamp-word, .stamp-mini.v-supported .stamp-sub { color: #0F5C37; }
+
+/* France screen */
+.fr-card { margin: 20px 0; padding: 16px; border: 1px solid var(--line, #EDDFC9); border-radius: 12px; background: #fff; }
+.fr-saying { font-size: 1.15rem; font-style: italic; margin: 6px 0; }
+.fr-sub { font-size: 0.95rem; margin: 14px 0 4px; }
+.fr-stats dd { margin: 0; }

@@ -1,0 +1,41 @@
+{
+ "dataset": {
+  "place": "paris",
+  "sha256": "051b358c41ee4a429cc2175b9d3031c4d85b914b3f752f6e00d08206ad665843"
+ },
+ "fr01": {
+  "definition": "FR-01 v1.0",
+  "freeze": {
+   "commit": "5de037c4cfc800035e3a1681b4853920d30f9fb2",
+   "at": "2026-12-01T14:14:48+02:00"
+  },
+  "candidateYears": 75,
+  "triggerYears": 30,
+  "triggerCold": 12,
+  "allCold": 34,
+  "joint": 12,
+  "triggerShare": 0.4,
+  "baselineShare": 0.4533333333333333,
+  "diff": -0.05333333333333329,
+  "diffLower": -0.24394039812576507,
+  "diffUpper": 0.15365416335637413,
+  "verdictKey": "inconclusive"
+ },
+ "fr03": {
+  "definition": "FR-03 v1.1",
+  "freeze": {
+   "commit": "7ee1c244f88de326c2f8c3b57009cd2f60d1319c",
+   "at": "2026-12-01T14:20:55+02:00"
+  },
+  "years": 76,
+  "triggerYears": 31,
+  "nonTriggerYears": 45,
+  "triggerMean": 13.838709677419354,
+  "otherMean": 13.022222222222222,
+  "diff": 0.816487455197132,
+  "diffLower": -1.4482214595500822,
+  "diffUpper": 3.081196369944346,
+  "ratio": 1.0626995486072883,
+  "verdictKey": "inconclusive"
+ }
+}

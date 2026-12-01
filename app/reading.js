@@ -23,6 +23,7 @@ function loadSeasonal() {
 
 export function seasonalLine(claimId, place, s) {
   const lang = getLang();
+  if (claimId === 'C3') return t('reading.seasonal.c3');
   if (!s) return null;
   if (claimId === 'C1') {
     const e = s[`C1-a/${place}`];

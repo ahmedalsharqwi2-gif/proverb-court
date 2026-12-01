@@ -397,6 +397,7 @@ Object.assign(translations.en, {
   'reading.inc': 'Inconclusive means the data cannot settle it. It is not evidence that the saying is false.',
   'reading.seasonal.h': 'Seasonal check',
   'reading.seasonal.c1': 'In this record {top} is also the month that is coldest most often ({rate} of years). A forecast that simply picked the usual coldest month would score the same, so the saying agrees with the seasonal cycle but adds nothing beyond it.',
+  'reading.seasonal.c3': 'Expected, not computed: Babah follows Thout into the cooler season, so a drop between the two months is expected from the seasonal cycle alone. This result is a seasonal fact, not evidence that the saying forecasts anything.',
   'reading.seasonal.c2': 'In this record the month with the most gale days is {top} ({topRate} of years), not {proverb} ({rate} of years).',
 });
 Object.assign(translations.ar, {
@@ -414,5 +415,6 @@ Object.assign(translations.ar, {
   'reading.inc': 'غير حاسم يعني أن البيانات لا تستطيع الفصل. وهذا ليس دليلًا على أن المثل خاطئ.',
   'reading.seasonal.h': 'فحص موسمي',
   'reading.seasonal.c1': 'في هذا السجل {top} هو أيضًا الشهر الأبرد في أكثر السنوات ({rate} من السنوات). وتوقّع يختار الشهر الأبرد المعتاد فقط كان سيحقق النسبة نفسها، فالمثل يوافق دورة الفصول لكنه لا يضيف عليها شيئًا.',
+  'reading.seasonal.c3': 'المتوقع، دون حساب: بابة تلي توت في اتجاه الفصل الأبرد، فانخفاض الحرارة بين الشهرين متوقع من دورة الفصول وحدها. هذه النتيجة حقيقة موسمية، وليست دليلًا على أن المثل يتنبأ بشيء.',
   'reading.seasonal.c2': 'في هذا السجل الشهر الأكثر أيام عواصف هو {top} ({topRate} من السنوات)، وليس {proverb} ({rate} من السنوات).',
 });

@@ -27,17 +27,16 @@ supports the proverb.
 
 The frozen Wilson intervals assume independent years. A circular block
 bootstrap (5-year blocks) over each annual hit series gives
-dependence-tolerant intervals for all nine Coptic entries:
+dependence-tolerant intervals for all twelve Coptic entries:
 
 - C1 (supported): bootstrap lower bounds 0.55–0.64, **still above** the
   frozen 0.50 decision bar in all three cities.
 - C3 (supported, 75/75): degenerate interval [1.000, 1.000] — no
   variability to resample. The degenerate interval reflects zero observed variability in 75 years, not certainty about the future.
-- C2 (not_supported): bootstrap intervals remain far below the 0.25
-  partial-support bar.
+- C2 (not_supported): bootstrap upper bounds stay at or near the 0.25
+  partial-support bar in two entries (C2-a Cairo and C2-b Alexandria, both 0.253) and well below it in the rest.
 
-Bootstrap intervals are equal to or narrower than Wilson throughout:
-no evidence that year-to-year dependence was hiding extra uncertainty.
+Bootstrap intervals are equal to or narrower than Wilson in almost every entry. One exception is C2-b Alexandria (bootstrap interval width 0.173 against Wilson width 0.165), so the comparison does not hold everywhere. Overall there is no clear evidence that year-to-year dependence was hiding extra uncertainty.
 
 Narrower bootstrap intervals do not prove the years are independent. A block bootstrap with a fixed block length only tolerates dependence up to that length, and 75 years is a short record. The result says the dependence we could measure did not widen the intervals, nothing more.
 
