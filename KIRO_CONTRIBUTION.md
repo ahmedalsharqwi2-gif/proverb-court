@@ -44,6 +44,6 @@ real Student-t bug in the verdict runner — see `SCIENTIFIC_VALIDATION.md`).
 
 No Kiro sessions, prompts, or contributions are fabricated or exaggerated;
 the quota-exhausted portion is explicitly labeled. Freeze status is disclosed
-per claim in `METHODOLOGY.md`: C3, G1, UK1 and UK2 were frozen blind before
-their metrics ran; C1 and C2 were pinned after exploratory reads (seen
+per claim in `METHODOLOGY.md`: C3, G1, UK1 and UK2 were committed together with
+their first verdicts and not pre-registered; C1 and C2 were pinned after exploratory reads (seen
 2026-11-30) and say so. No verdict was ever changed to a nicer result.

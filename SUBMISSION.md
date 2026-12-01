@@ -30,7 +30,7 @@ open, and a verdict you can audit.
 - Puts 7 proverbs on trial in 5 cities against ERA5 daily reanalysis,
   1950–2025 (76 years), via the free Open-Meteo archive API.
 - Every claim has a published, frozen statistical definition (C3, G1, UK1,
-  UK2 frozen blind; C1 and C2 pinned after exploratory reads — disclosed per
+  UK2 committed with their first verdicts, not pre-registered; C1 and C2 pinned after exploratory reads — disclosed per
   claim in METHODOLOGY.md); the consistency test re-derives every verdict
   from the frozen rules.
 - Predict-before-reveal: you place a belief bet, then the verdict lands.
@@ -81,9 +81,10 @@ open, and a verdict you can audit.
 
 Freezing definitions before looking is a feature, not paperwork: it is what
 makes "the data rules" mean anything, and it is what let an independent
-pipeline confirm every verdict. It was done blind for four claims (C3, G1,
-UK1, UK2) and not for C1 and C2, which is disclosed everywhere. It is not
-formal external pre-registration. Neither novelty claims nor
+pipeline confirm every verdict. Four claims (C3, G1, UK1, UK2) were committed together with their first
+verdicts, C1 and C2 were pinned after exploratory reads, and only the two France
+tests (FR-01, FR-03) were registered with a hash before computation. This is
+disclosed everywhere and is not formal external pre-registration. Neither novelty claims nor
 dialect-fidelity claims survived testing, so the story is pattern + honesty
 architecture + audience, not "never been done."
 

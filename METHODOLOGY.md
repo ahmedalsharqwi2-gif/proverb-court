@@ -3,8 +3,9 @@
 Definitions, thresholds and verdict rules are frozen and published in
 `claims/*.json`. Freeze status per claim, stated honestly:
 
-- **Frozen blind, before the metric first ran:** C3, G1, UK1, UK2.
-- **NOT blind-frozen:** C1 and C2. Exploratory runs on 2026-11-30 (inside the
+- **Committed together with their first verdicts, not pre-registered:** C3, G1, UK1, UK2. Their definitions are frozen in `claims/*.json`, but no record outside our own shows they were set before the numbers.
+- **Pre-registered (hash and timestamp recorded before any computation):** FR-01 v1.0 and FR-03 v1.1, the France tests only.
+- **Pinned after exploratory reads:** C1 and C2. Exploratory runs on 2026-11-30 (inside the
   hackathon window) showed Touba ~70% and Amshir ~8% under the mean-wind
   definition before those two definitions were pinned; C2's primary
   interpretation was then changed from mean wind to gusts. The definitions

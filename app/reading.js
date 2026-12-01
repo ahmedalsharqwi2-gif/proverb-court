@@ -10,7 +10,7 @@ const MONTHS = {
 };
 const copticMonthName = (m, lang) => MONTHS[lang][m];
 
-const BLIND = new Set(['C3', 'G1', 'UK1', 'UK2']);   // frozen before first metric run (per the record)
+const BLIND = new Set(['C3', 'G1', 'UK1', 'UK2']);   // definition committed together with its first verdict; NOT pre-registered (science ruling 2026-12-01)
 const PINNED = new Set(['C1', 'C2']);                // pinned after an exploratory look (per the record)
 
 let seasonalPromise = null;

@@ -9,7 +9,7 @@ Product rules that every change must respect.
   reanalysis caveat.
 - Frozen verdicts never change for a prettier result. Definitions,
   thresholds and verdict rules live in `claims/*.json`; the record of what
-  was frozen blind (C3, G1, UK1, UK2) and what was not (C1, C2) is in
+  was committed with its first verdict (C3, G1, UK1, UK2), pinned late (C1, C2) and pre-registered (FR-01, FR-03) is in
   `METHODOLOGY.md` and must stay accurate.
 - An alternative methodology is shipped only as a separately versioned
   interpretation, never by editing a frozen one.

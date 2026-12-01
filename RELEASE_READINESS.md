@@ -29,7 +29,7 @@ See `docs/SPEC_CHECKLIST.md` (the completion matrix). Summary of what is not ful
 ## Known limits to state publicly
 
 - ERA5 reanalysis (about 25 km grid) is not station data.
-- C1 and C2 are pinned after exploratory looks; C3, G1, UK1 and UK2 were frozen blind.
+- C1 and C2 are pinned after exploratory looks; C3, G1, UK1 and UK2 were committed with their first verdicts and not pre-registered. Only FR-01 and FR-03 were registered before computation.
 - Five Arabic renderings in the calendar are reconstructed from Latin transliterations and labelled as such. An-Nasi has no sourced saying and is shown as a gap.
 - The partially supported label exists in the engine but no shipped result uses it.
 

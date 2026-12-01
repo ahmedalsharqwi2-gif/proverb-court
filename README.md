@@ -14,8 +14,8 @@ Built for Kiroween 2026. Free tools only; no paid services.
 
 - Seven proverbs, each with a published, frozen statistical definition
   (see `claims/*.json` and `METHODOLOGY.md`). Freeze status is disclosed per
-  claim: C3, G1, UK1 and UK2 were frozen blind, before their metrics first
-  ran; C1 and C2 were pinned after exploratory reads (see the disclosure
+  claim: C3, G1, UK1 and UK2 were committed together with their first
+  verdicts and were not pre-registered; C1 and C2 were pinned after exploratory reads (see the disclosure
   below). No threshold was tuned after the frozen verdicts shipped.
 - `tests/claims_consistency.test.js` re-derives every stored verdict from
   the frozen rules and the shipped statistics. That check proves the
@@ -66,8 +66,9 @@ not station records — stated on every verdict.
   weather patterns around Coptic months with no frozen definitions and no
   verdicts.
 - Freeze status is not uniform, and it is disclosed per claim. C3, G1, UK1
-  and UK2 were frozen blind, before their metrics first ran, per the record.
-  C1 and C2 were NOT blind-frozen: exploratory numbers (Touba ~70%; Amshir
+  and UK2 were committed together with their first verdicts and were not
+  pre-registered. Only FR-01 and FR-03 (France) were registered with a hash
+  before any computation. C1 and C2 were also pinned late: exploratory numbers (Touba ~70%; Amshir
   ~8% under the mean-wind definition) were seen before those two definitions
   were pinned, and C2's primary interpretation was changed from mean wind to
   gusts after that result. For this entry, all fixtures were regenerated
