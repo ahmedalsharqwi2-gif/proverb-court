@@ -146,3 +146,7 @@ abs error 2.6e-10 over 14 degrees of freedom; Welch interval and degrees of free
 error 2e-14; Wilson intervals for the 12 rate entries max abs error 2.1e-6 (JS uses z = 1.96,
 SciPy 1.959964). Newcombe has no SciPy implementation; it is checked by hand formula in
 `validation/validate.py` and in `supplementary.py`.
+
+## Declared limitation: FR-01 normals overlap the tested years
+
+FR-01 (Noël au balcon, Pâques au tison) measures each day against the 1991-2020 normal of that calendar day. Those thirty years are also among the years being tested (1950-2025), so the baseline is not independent of the data it judges. This follows Météo-France's own convention, which is what makes the result comparable with their published count, and the frozen definition fixes it in advance. Single-day normals are also noisy. The effect is small next to the sampling uncertainty shown by the interval, but it is a stated limitation, not a solved one.

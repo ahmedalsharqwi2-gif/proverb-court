@@ -91,7 +91,8 @@ export function t975(df) {
  *
  * @param {number[]} xs  sample 1 (trigger years, UK1)
  * @param {number[]} ys  sample 2 (non-trigger years, UK1)
- * @returns {{ diff, lower, upper, se, df, n1, n2, m1, m2 } | null}
+ * @returns {{ diff, lower, upper, variance, df, n1, n2, m1, m2 } | null}
+ *   `variance` is the variance of the difference (v1/n1 + v2/n2). The standard error is its square root.
  */
 export function welchMeanDiff(xs, ys) {
   const n1 = xs.length, n2 = ys.length;
@@ -101,17 +102,17 @@ export function welchMeanDiff(xs, ys) {
   const v1 = xs.reduce((s, v) => s + (v - m1) ** 2, 0) / (n1 - 1);
   const v2 = ys.reduce((s, v) => s + (v - m2) ** 2, 0) / (n2 - 1);
   const se1 = v1 / n1, se2 = v2 / n2;
-  const se = se1 + se2;
-  if (se === 0) {
+  const variance = se1 + se2;
+  if (variance === 0) {
     return { diff: m1 - m2, lower: m1 - m2, upper: m1 - m2,
-             se: 0, df: 0, n1, n2, m1, m2 };
+             variance: 0, df: 0, n1, n2, m1, m2 };
   }
-  const df = se * se / (se1 * se1 / (n1 - 1) + se2 * se2 / (n2 - 1));
+  const df = variance * variance / (se1 * se1 / (n1 - 1) + se2 * se2 / (n2 - 1));
   const t = t975(df);
   return {
     diff: m1 - m2,
-    lower: m1 - m2 - t * Math.sqrt(se),
-    upper: m1 - m2 + t * Math.sqrt(se),
-    se, df, n1, n2, m1, m2,
+    lower: m1 - m2 - t * Math.sqrt(variance),
+    upper: m1 - m2 + t * Math.sqrt(variance),
+    variance, df, n1, n2, m1, m2,
   };
 }

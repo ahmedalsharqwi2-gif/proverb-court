@@ -36,6 +36,7 @@ export const SAYINGS = {
     { ar: 'كيهك صباحك مساك', en: 'Kiahk: your morning is your evening.', status: 'DOC', src: 'cce' },
   ],
   5: [
+    { ar: 'طوبة تخلي الشابة كركوبة', en: 'Touba makes the young woman an old crone.', status: 'DOC', src: 'cce' },
     { ar: 'طوبة أبو البرد والعنوبة', en: 'Touba, father of cold and of aches.', status: 'DOC', src: 'cce' },
     { ar: 'أبرد من مية طوبة', en: "Colder than Touba's water.", status: 'DOC', src: 'cce' },
   ],

@@ -88,3 +88,11 @@ html[lang="ar"] .ch-proverb { font-family: var(--font-display-ar); }
 .ch-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
 .ch-list { padding-inline-start: 20px; display: grid; gap: 12px; }
 .ch-concepts { margin-top: 16px; }
+
+/* Calendar quick reference */
+.cal-qr { margin: 20px 0; }
+.cal-qr-scroll { overflow-x: auto; }
+.cal-qr-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.cal-qr-table th, .cal-qr-table td { text-align: start; padding: 8px 10px; border-bottom: 1px solid var(--line, #e5dfd0); vertical-align: top; }
+.cal-qr-table thead th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted, #5a5a4f); }
+.cal-qr-ar { font-size: 1.1rem; }

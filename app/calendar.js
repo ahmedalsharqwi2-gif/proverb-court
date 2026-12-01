@@ -31,6 +31,8 @@ Object.assign(translations.en, {
   'cal.season.akhet': 'Flood season (Akhet)', 'cal.season.peret': 'Growing season (Peret)', 'cal.season.shemu': 'Harvest season (Shemu)',
   'cal.season.none': 'Five extra days at the end of the year, six in a Coptic leap year',
   'cal.caution': 'The farming calendar behind these sayings belongs to the basin-irrigation era, before the Aswan High Dam. It is history and folklore, not a planting guide and not a forecast.',
+  'cal.qr.h': 'Quick reference', 'cal.qr.cap': 'The thirteen months of Coptic year {y}, with the first recorded saying for each',
+  'cal.qr.month': 'Month', 'cal.qr.dates': 'Dates', 'cal.qr.saying': 'Saying', 'cal.qr.meaning': 'Meaning', 'cal.qr.none': 'None recorded',
   'cal.name13': 'Nasi', 'cal.sub13': 'Also called "the little month".',
 });
 Object.assign(translations.ar, {
@@ -57,6 +59,8 @@ Object.assign(translations.ar, {
   'cal.season.akhet': 'موسم الفيضان', 'cal.season.peret': 'موسم الإنبات والنمو', 'cal.season.shemu': 'موسم الحصاد',
   'cal.season.none': 'خمسة أيام إضافية في آخر السنة، وستة في السنة القبطية الكبيسة',
   'cal.caution': 'التقويم الزراعي الذي تصفه هذه الأمثال ينتمي إلى عهد الري بالحياض، قبل السد العالي. هو تاريخ وموروث شعبي، وليس دليلًا للزراعة ولا توقعًا للطقس.',
+  'cal.qr.h': 'مرجع سريع', 'cal.qr.cap': 'أشهر السنة القبطية {y} الثلاثة عشر، مع أول مثل مسجّل لكل شهر',
+  'cal.qr.month': 'الشهر', 'cal.qr.dates': 'التواريخ', 'cal.qr.saying': 'المثل', 'cal.qr.meaning': 'المعنى', 'cal.qr.none': 'لا يوجد مثل مسجّل',
   'cal.name13': 'النسيء', 'cal.sub13': 'ويسمى أيضًا «الشهر الصغير».',
 });
 
@@ -126,6 +130,26 @@ export function renderCalendar(root, ctx) {
     grid.append(b);
   }
   root.append(grid);
+
+  // Quick reference: one row per month, built only from the sourced entries in calendar_data.js.
+  const qr = el('section', 'cal-qr'); qr.setAttribute('aria-labelledby', 'cal-qr-h');
+  const qh = el('h2', 'lab-h', t('cal.qr.h')); qh.id = 'cal-qr-h'; qr.append(qh);
+  const wrap = el('div', 'cal-qr-scroll'); wrap.tabIndex = 0;
+  const tbl = el('table', 'cal-qr-table');
+  tbl.append(el('caption', 'sr-only', fill(t('cal.qr.cap'), { y: formatNumber(ST.year) })));
+  const hr = el('tr');
+  const cols = ['month', 'dates', 'saying'].concat(getLang() === 'en' ? ['meaning'] : []);
+  for (const c of cols) { const th = el('th', null, t('cal.qr.' + c)); th.scope = 'col'; hr.append(th); }
+  const thead = el('thead'); thead.append(hr); tbl.append(thead);
+  const tb = el('tbody');
+  for (let mm = 1; mm <= 13; mm++) {
+    const tr = el('tr'); const first = (SAYINGS[mm] || [])[0];
+    const th = el('th', null, mName(mm)); th.scope = 'row'; tr.append(th, el('td', null, rangeText(ST.year, mm)));
+    if (first) { const td = el('td', 'cal-qr-ar', first.ar); td.lang = 'ar'; td.dir = 'rtl'; tr.append(td); if (getLang() === 'en') tr.append(el('td', null, first.en)); }
+    else { const td = el('td', 'lab-small', t('cal.qr.none')); td.colSpan = cols.length - 2; tr.append(td); }
+    tb.append(tr);
+  }
+  tbl.append(tb); wrap.append(tbl); qr.append(wrap); root.append(qr);
 
   // Detail panel
   const m = ST.month;
