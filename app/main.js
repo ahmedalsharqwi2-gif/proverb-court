@@ -35,7 +35,7 @@ async function fetchJSON(url) {
   return res.json();
 }
 
-const CLAIM_IDS = ['C1', 'C2', 'C3', 'C6', 'G1', 'UK1', 'UK2'];
+const CLAIM_IDS = ['C3', 'C1', 'C2', 'C6', 'G1', 'UK1', 'UK2'];  // C3 first: lead case in the list, the default claim and the default share card
 
 async function loadData() {
   const [loaded, v, fr] = await Promise.all([
