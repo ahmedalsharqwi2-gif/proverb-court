@@ -177,7 +177,7 @@ export function shareCardSVG(o) {
   const bigX = rtl ? MR - 70 : ML + 70;
   g += `<text x="${bigX}" y="${spY + spH / 2 + bigSize * 0.18}" font-family="${ui}" font-weight="700" font-size="${bigSize}" fill="${vColor}" text-anchor="${aStart}">${esc(hl.big)}</text>`;
   // subs sit beside the big number, clear of the stamp zone at the panel's end
-  const subX = rtl ? MR - 320 : ML + 320;
+  const subX = rtl ? MR - 380 : ML + 380;
   g += `<text x="${subX}" y="${spY + spH / 2 - 14}" font-family="${ui}" font-size="34" fill="${C.ink}" text-anchor="${aStart}" direction="${rtl ? 'rtl' : 'ltr'}">${esc(hl.sub1)}</text>`;
   g += `<text x="${subX}" y="${spY + spH / 2 + 44}" font-family="${ui}" font-size="34" fill="${C.ink}" text-anchor="${aStart}" direction="${rtl ? 'rtl' : 'ltr'}">${esc(hl.sub2)}</text>`;
 
