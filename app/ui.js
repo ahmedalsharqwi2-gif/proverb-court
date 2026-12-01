@@ -19,9 +19,6 @@ const loc = (s) => {
   return String(s).replace(/[0-9]/g, (d) => EASTERN[+d]).replace(/A\.M\./g, 'قبطي');
 };
 
-const pct = (x, digits = 1) =>
-  (x * 100).toFixed(digits).replace(/\.0$/, '') + '%';
-
 function el(tag, cls, text) {
   const node = document.createElement(tag);
   if (cls) node.className = cls;

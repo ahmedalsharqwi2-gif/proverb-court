@@ -1,8 +1,8 @@
 # Proverb Court «محكمة الأمثال»
 
 Are weather proverbs true? Proverb Court puts seven folk sayings — Egyptian
-(Coptic-calendar) and British — on trial against 76 years of ERA5 daily
-reanalysis (1950–2025), and returns a verdict with the numbers in the open:
+(Coptic-calendar) and British — on trial against ERA5 daily reanalysis
+(1950–2025: 76 calendar years, 75 complete Coptic years), and returns a verdict with the numbers in the open:
 definition, years tested, chance baseline, 95% interval, and the reanalysis
 caveat.
 

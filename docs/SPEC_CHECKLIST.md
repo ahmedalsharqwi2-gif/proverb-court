@@ -15,7 +15,7 @@ Branch: dev/spec-final (baseline tag baseline-4bae099). Deadline verified: 2026-
 | 0.6 | Inspect deployed app in a real browser | VERIFIED COMPLETE | Chrome via Playwright against the live GitHub Pages build (e2e/audits/*.mjs); no Safari or Firefox runs |
 | 0.7 | Desktop and mobile screenshots | VERIFIED COMPLETE | 320 to 1440 px overflow audit (e2e/audits/audit.mjs); screenshots per screen, EN and AR, at 390 and 1280 px |
 | 0.8 | Test every existing interaction | PARTIALLY COMPLETE | bet gate, claim views, Lab, Explorer, compare, calendar, challenge, classroom exercised by Playwright scripts; no scripted run of every control |
-| 0.9 | Identify incomplete features and regressions | NOT STARTED | |
+| 0.9 | Identify incomplete features and regressions | PARTIALLY COMPLETE | Final read-through of app shell, i18n, verdict, reading and share code; contradiction grep across app and docs; verdict reproduction (16/16). Remaining files were checked by tests and audits, not line by line. Findings in the review report |
 | 0.10 | Dedicated branch + recoverable baseline | VERIFIED COMPLETE | tag baseline-4bae099, branch dev/spec-final pushed |
 | 1.1 | Independent validation incl. SciPy/R cross-check | PARTIALLY COMPLETE | t, Welch, Wilson vs SciPy (validation/supplementary.json). Still to list: tie handling, units, wind direction, period blocks |
 | 1.2 | Better baselines (seasonal/out-of-sample) | PARTIALLY COMPLETE | leave-one-out climatology for C1/C2 (METHODOLOGY). Not yet for C3, G1, UK1, UK2; not yet in the app UI |

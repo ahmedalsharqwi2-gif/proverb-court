@@ -11,7 +11,7 @@ import './ar_overrides.js';
 const state = {
   lang: getLang(),
   place: 'cairo',        // default place
-  screen: 'cases',       // 'cases' | 'lab' | 'calendar'
+  screen: 'cases',       // screen id (see SCREENS in readHash)
   claimId: null,         // null → home screen
   interp: null,          // interpretation id within current claim
 };
