@@ -287,7 +287,7 @@ export function buildExplorerSection({ claim, interp, place, v }) {
     const fsB = el('fieldset', 'exhibit');
     fsB.append(el('legend', 'exhibit-legend', t('explorer.exhibitB')));
     const body = el('div', 'exhibit-body');
-    body.append(renderBand(model0.band, v.interval_verdict_key || v.verdict_key));
+    body.append(renderBand(model0.band, v.verdict_key));
     fsB.append(body);
     section.append(fsB);
   }
@@ -296,7 +296,7 @@ export function buildExplorerSection({ claim, interp, place, v }) {
   fsC.append(el('legend', 'exhibit-legend', t('explorer.exhibitC')));
   const bodyC = el('div', 'exhibit-body');
   if (model0.blocks) {
-    bodyC.append(renderBlocks(model0, v.interval_verdict_key || v.verdict_key));
+    bodyC.append(renderBlocks(model0, v.verdict_key));
   } else {
     bodyC.append(el('p', 'xblocks-caption', t('explorer.noBlocks')));
   }
@@ -317,7 +317,7 @@ export function buildExplorerSection({ claim, interp, place, v }) {
     if (getLang() === 'ar') ticks = [...ticks].reverse(); // earliest at the right
     // default readout: most recent year (index 0 once AR has reversed the strip)
     let selected = getLang() === 'ar' ? 0 : ticks.length - 1;
-    const vkey = v.interval_verdict_key || v.verdict_key;
+    const vkey = v.verdict_key;
 
     const showReadout = () => {
       const tk = ticks[selected];
