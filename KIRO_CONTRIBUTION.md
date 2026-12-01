@@ -37,8 +37,11 @@ at the time.
 Kiro's monthly quota ran out at 00:21 on Dec 1 (`UsageLimitReachedError`).
 Everything after is hand work and says so in the log: the visual design
 system implementation, the i18n purity and claims-consistency test files,
-and the Dec 1 independent scientific validation (which found and fixed a
-real Student-t bug in the verdict runner — see `SCIENTIFIC_VALIDATION.md`).
+the Dec 1 independent scientific validation (which found and fixed a
+real Student-t bug in the verdict runner — see `SCIENTIFIC_VALIDATION.md`),
+the France page (FR-01/FR-03 with hash-frozen definitions), the global
+expansion (13 validated cities, the Atlas screen, dataset validation), and
+the Sanad native-Arabic and Muse design reviews applied on Dec 1.
 
 ## Honesty statement
 

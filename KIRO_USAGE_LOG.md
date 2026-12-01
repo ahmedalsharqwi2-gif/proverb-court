@@ -105,3 +105,12 @@ that session will be logged here the same way.
 
 ## 2026-12-01 Cairo — Calendar, Belief Challenge, Classroom mode, D3 re-skin, card generator, fonts, docs (hand work, no Kiro session)
 No Kiro session was run for any of this work. It was written by hand by the Instinct agents with Ahmed's direction and native-Arabic string reviews from Sanad, with the Kiro monthly quota still exhausted. Logged per the honesty rule. The only Kiro CLI sessions on record are the 14 logged above.
+
+## 2026-12-01 Cairo (afternoon) — Global expansion + France page + polish (hand work, no Kiro session)
+No Kiro session for any of this; the monthly quota stayed exhausted. Hand work by the Instinct agents with Ahmed's direction:
+- France page: FR-01 and FR-03 engines, hash-frozen definitions (FR-01 v1.0, FR-03 v1.1), engine/fr.js, validation/validate_fr.py, app/france.js.
+- Global expansion: 8 more cities fetched from Open-Meteo (Tanta, Paris, Tokyo, New Delhi, New York, Sydney, Casablanca, Cape Town), data/MANIFEST.json regenerated, validation/validate_datasets.py (all 13 cities PASS), engine/locations.js generator.
+- Atlas screen (app/atlas.js): list + schematic map + per-city climate charts, all from the committed data files.
+- Native-Arabic review by Sanad applied in full (France, Atlas, Lab, reading and compare strings); design polish review by Muse applied (P0 + most of P1); bet-first leak in the compare takeaway found via Muse's flag and fixed.
+- Browser testing widened: Firefox smoke sweep added (44/44 views clean); Safari plainly documented as untested.
+The only Kiro CLI sessions on record remain the 14 logged above.
