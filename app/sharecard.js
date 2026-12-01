@@ -155,8 +155,8 @@ export function shareCardSVG(o) {
   g += `<text x="${xEnd}" y="${headY}" font-family="${ui}" font-weight="600" font-size="26" fill="${C.ink2}" text-anchor="${aEnd}" direction="${rtl ? 'rtl' : 'ltr'}">${esc(`${s.caseW} ${num(claimNo, lang)} · ${placeLabel}`)}</text>`;
 
   // proverb
-  const provSize = story ? (rtl ? 80 : 76) : (rtl ? 68 : 64);
-  const provLh = provSize * (rtl ? 1.6 : 1.25);
+  const provSize = story ? (rtl ? 80 : 76) : (rtl ? 60 : 64);
+  const provLh = provSize * (rtl ? (story ? 1.6 : 1.45) : 1.25);
   const maxChars = Math.floor((MR - ML) / (provSize * (rtl ? 0.62 : 0.52)));
   const provLines = wrapText(rtl ? claim.text_ar : claim.text_en, maxChars, 3);
   let py = story ? 420 : 260;
@@ -167,17 +167,17 @@ export function shareCardSVG(o) {
 
   // gloss (interpretation label, one line)
   const gloss = rtl ? interp.label_ar : interp.label_en;
-  const glossLine = wrapText(gloss, Math.floor((MR - ML) / 15), 1)[0] || '';
+  const glossLine = wrapText(gloss, Math.floor((MR - ML - (story ? 0 : 230)) / 15), 1)[0] || '';
   g += `<text x="${xStart}" y="${py + 22}" font-family="${ui}" font-style="${rtl ? 'normal' : 'italic'}" font-size="30" fill="${C.ink2}" text-anchor="${aStart}" direction="${rtl ? 'rtl' : 'ltr'}">${esc(glossLine)}</text>`;
 
   // stats panel
-  const spY = story ? 1020 : 600;
-  const spH = story ? 340 : 300;
+  const spY = story ? 1020 : 580;
+  const spH = story ? 340 : 230;
   g += `<rect x="${ML}" y="${spY}" width="${MR - ML}" height="${spH}" rx="36" fill="${C.tint}"/>`;
   const hl = headline(v, lang);
   const bigSize = story ? 144 : 120;
   const bigX = rtl ? MR - 70 : ML + 70;
-  g += `<text x="${bigX}" y="${spY + spH / 2 + bigSize * 0.18}" font-family="${ui}" font-weight="700" font-size="${bigSize}" fill="${vColor}" text-anchor="${aStart}">${esc(hl.big)}</text>`;
+  g += `<text x="${bigX}" y="${spY + spH / 2 + bigSize * 0.18}" font-family="${ui}" font-weight="700" font-size="${bigSize}" fill="${vColor}" text-anchor="${aStart}" direction="${rtl ? 'rtl' : 'ltr'}">${esc(hl.big)}</text>`;
   // subs sit beside the big number, clear of the stamp zone at the panel's end
   const subX = rtl ? MR - 380 : ML + 380;
   g += `<text x="${subX}" y="${spY + spH / 2 - 14}" font-family="${ui}" font-size="34" fill="${C.ink}" text-anchor="${aStart}" direction="${rtl ? 'rtl' : 'ltr'}">${esc(hl.sub1)}</text>`;
@@ -191,7 +191,7 @@ export function shareCardSVG(o) {
     // 300px stamp on the stats panel's top-end corner, 40px up, 24px bleed
     // toward the end — kept fully inside the canvas
     const cx = rtl ? ML + 150 - 24 : MR - 150 + 24;
-    g += stampSvg(cx, spY - 40, 300, v.interval_verdict_key || v.verdict_key, lang, rtl ? 8 : -8);
+    g += stampSvg(cx, spY + 30, 300, v.interval_verdict_key || v.verdict_key, lang, rtl ? 8 : -8);
   }
 
   // footer: QR + see-the-evidence + URL
@@ -203,7 +203,7 @@ export function shareCardSVG(o) {
   const txX = rtl ? MR : qrX + 192;
   g += `<text x="${txX}" y="${fY + 58}" font-family="${ui}" font-size="24" fill="${C.ink2}" text-anchor="${aStart}" direction="${rtl ? 'rtl' : 'ltr'}">${esc(s.see)}</text>`;
   const aLatin = rtl ? 'end' : 'start';
-  g += `<text x="${txX}" y="${fY + 108}" font-family="${ui}" font-weight="600" font-size="30" fill="${C.brand}" text-anchor="${aLatin}" direction="ltr">${esc(s.site)}</text>`;
+  g += `<text x="${txX}" y="${fY + 108}" font-family="${ui}" font-weight="600" font-size="26" fill="${C.brand}" text-anchor="${aLatin}" direction="ltr">${esc(s.site)}</text>`;
   g += `<text x="${txX}" y="${fY + 148}" font-family="${ui}" font-weight="600" font-size="22" fill="${C.ink2}" text-anchor="${aLatin}" direction="ltr">${esc(`${claim.id}/${interp.id}/${place}`)}</text>`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Proverb Court verdict card">${g}</svg>`;
