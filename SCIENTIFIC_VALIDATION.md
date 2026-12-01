@@ -88,7 +88,7 @@ of bug cannot regress.
   after values.
 - Reproduce: `python3 validation/validate.py` (exit 0 = full match),
   `node scripts/compute_verdicts.mjs` (regenerates `app/verdicts.json`),
-  `node --test 'tests/*.test.js'` (131 tests).
+  `node --test 'tests/*.test.js'` (157 tests).
 
 ## Known limitations (unchanged, by design)
 
