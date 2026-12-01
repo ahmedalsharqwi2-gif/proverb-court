@@ -1,5 +1,10 @@
 {
   "id": "C3",
+  "places": [
+    "cairo",
+    "alexandria",
+    "aswan"
+  ],
   "text_ar": "بابة خش واقفل الدرابة",
   "text_en": "Baba: come in and shut the vent",
   "translit": "Baba khosh wi-ofol el-daraba",
