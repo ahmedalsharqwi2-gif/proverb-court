@@ -136,6 +136,7 @@ function listView(root, ctx) {
 function mapView(root, ctx) {
   const W = 720, H = 360, NS = 'http://www.w3.org/2000/svg';
   const box = el('div', 'atlas-map');
+  box.tabIndex = 0;  // keyboard access to the horizontal scroll (axe: scrollable-region-focusable)
   const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', t('atlas.mapLabel'));
   const x = (lon) => ((lon + 180) / 360) * W, y = (lat) => ((90 - lat) / 180) * H;
   const mk = (tag, a) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); return n; };
@@ -236,7 +237,13 @@ function cityView(root, ctx) {
     const sp = el('strong', null, txt); sp.lang = getLang(); li.append(sp);
     if (il && (c.interpretations || []).length > 1) li.append(el('div', 'lab-small', il));
     const vd = el('div', 'lab-small');
-    vd.append(t('atlas.verdict') + ': ', el('span', 'verdict-pill v-' + VERDICTS[k].verdict_key, t('stamp.' + VERDICTS[k].verdict_key)));
+    // Bet-first: the pill shows only after the user bet on this exact case key;
+    // before that the city profile shows the same Sealed wording as the compare cards.
+    if (sessionStorage.getItem('bet:' + k) != null) {
+      vd.append(t('atlas.verdict') + ': ', el('span', 'verdict-pill v-' + VERDICTS[k].verdict_key, t('stamp.' + VERDICTS[k].verdict_key)));
+    } else {
+      vd.append(t('atlas.verdict') + ': ', el('span', 'verdict-pill v-insufficient_data', t('compare.sealed')));
+    }
     li.append(vd);
     ul.append(li);
   }

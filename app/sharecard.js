@@ -230,7 +230,7 @@ export function buildCardScene(o) {
   const vColor = VERDICT_COLOR[model.key] || C.ink2;
   const url = cardUrl({ claim, interp, place, lang, baseUrl: o.baseUrl });
   const shortUrl = url.split('#')[0].replace(/^https?:\/\//, '').replace(/\/$/, '');
-  const claimNo = rtl ? toE(o.claimIndex || 1) : claim.id;
+  const claimNo = claim.id;  // same case id in both languages; docket position can drift when ordering changes
   const placeLabel = (PLACES[place] || { en: place, ar: place })[lang];
   const ops = [];
   const issues = [];

@@ -48,6 +48,11 @@ not fully recoverable; the independent validator and the test suite pin
 the frozen files, so any future regenerated dataset would be a new,
 separately versioned dataset — never a silent swap.
 
+What depends on the non-reproducible Aswan series: only the C2-b verdict at
+Aswan (2/75, not_supported) uses the mean-wind input that could not be
+re-derived; the verdict was computed from the frozen data. C1, C3 and C2-a
+use series that reproduce exactly.
+
 ## Licensing (verified 2026-12-01 against open-meteo.com/en/license)
 
 - Open-Meteo API data: **CC BY 4.0**. Obligations: appropriate credit,

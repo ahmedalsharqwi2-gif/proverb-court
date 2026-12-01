@@ -6,7 +6,7 @@ Sources used: the final spec text from Awn (Phase 11 classroom mode and Phase 12
 
 ## Where the project is today
 
-- Seven sayings, five places, ERA5 daily reanalysis (Open-Meteo, CC BY 4.0), 1950 to 2025: 76 dataset years, 75 complete Coptic years for the Egyptian claims.
+- Seven sayings plus two French sayings, 13 places with validated climate data (6 host a tested saying), ERA5 daily reanalysis (Open-Meteo, CC BY 4.0), 1950 to 2025: 76 dataset years, 75 complete Coptic years for the Egyptian claims.
 - Four verdicts appear in the published results: supported, not supported under this definition, inconclusive, not testable (6, 6, 3 and 1 of 16 stored results). A fifth label, partially supported, exists in the engine for rate rules; no shipped result uses it. Definitions are labelled frozen (locked before the first computation) or pinned (locked after an exploratory look).
 - Static hosting on GitHub Pages, free tools only, no accounts, no tracking.
 - Built and deployed (verified on the live site, 1 Dec 2026): the Science Lab (exploratory, never a verdict), "The evidence file" with a year-by-year drilldown and an Evidence Explorer view, same-saying geographic comparison with intervals and a schematic place map, "How to read this verdict", the exploratory playground, SVG and PNG share cards (1080x1080 and 1080x1920), a Coptic calendar with computed dates and sourced sayings only, a Belief Challenge, and a static classroom mode (class link, printable worksheet and answer sheet).

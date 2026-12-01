@@ -9,7 +9,7 @@ work continues on branch `dev/final-upgrade`.
 
 ## Baseline inventory (exists — do not duplicate)
 
-- 7 proverb claims, 17 verdict entries (15 numeric + C6 catalog-only),
+- 7 proverb claims, 16 verdict entries (15 numeric + C6 catalog-only),
   frozen verdicts with Wilson/Newcombe/Welch intervals and 25-year
   period blocks.
 - Predict-before-reveal bet gate (mandatory, approved), stamp verdict

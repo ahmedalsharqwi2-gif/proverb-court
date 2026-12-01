@@ -58,14 +58,14 @@ test('AR card: mirrored (right-aligned text, stamp at the start-side left), East
   assert.ok(t.includes('٧١٪'));
   assert.ok(t.some((x) => x.includes('٥٣ من ٧٥')));
   assert.ok(t.some((x) => x.includes('٦٠٪ إلى ٨٠٪')));
-  assert.ok(t.some((x) => x === 'قضية ١ · القاهرة'));
+  assert.ok(t.some((x) => x === 'قضية C١ · القاهرة'));
 });
 
-test('AR card: no stray Latin or Western digits (only attribution names, URL, n)', () => {
+test('AR card: no stray Latin or Western digits (only attribution names, URL, case id)', () => {
   for (const key of allKeys) {
     const sc = buildCardScene({ ...args(key), lang: 'ar', size: 'story' });
     const body = texts(sc).filter((x) => x !== sc.shortUrl).join(' ')
-      .replace(/ERA5|Open-Meteo|CC BY 4\.0/g, '');
+      .replace(/ERA5|Open-Meteo|CC BY 4\.0|(?:C|G|UK)[\u0660-\u0669\u06F0-\u06F9]/g, '');
     assert.ok(!/[A-Za-z0-9]/.test(body), `${key}: ${body.match(/[A-Za-z0-9]+/)}`);
   }
 });

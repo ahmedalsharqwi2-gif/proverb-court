@@ -1,3 +1,12 @@
+# Proverb Court: demo storyboard (SUPERSEDED)
+
+> Superseded 2026-12-01: the video plan and shot list are owned by the
+> publishing track outside this repo. This file is kept for history only and
+> predates the Atlas screen, the France page and the 13-city expansion. Do
+> not film from it.
+
+Original (stale) content follows.
+
 # Proverb Court: demo storyboard (final cut plan)
 
 Target runtime: about 2:55, hard limit under 3:00.

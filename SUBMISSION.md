@@ -13,7 +13,8 @@ this document.
 
 ## Tagline
 
-Seven weather proverbs on trial against 76 years of daily reanalysis. You bet
+Seven weather proverbs, plus two French sayings, on trial against 76 years of
+daily reanalysis. You bet
 before the verdict lands.
 
 ## Inspiration
@@ -27,8 +28,14 @@ open, and a verdict you can audit.
 
 ## What it does
 
-- Puts 7 proverbs on trial in 5 cities against ERA5 daily reanalysis,
-  1950–2025 (76 years), via the free Open-Meteo archive API.
+- Puts 7 proverbs on trial against ERA5 daily reanalysis,
+  1950–2025 (76 years), via the free Open-Meteo archive API. 13 places in
+  9 countries have validated climate data; 6 of them host a tested saying.
+  Each saying is tested only at the 1 to 3 places
+  its folklore belongs to (C1/C2/C3 at three Egyptian cities, G1 at
+  Winchester, UK1/UK2 at London, the two French sayings at Paris), never at
+  all 13. "Validated" means coverage, consistency, checksum and plausibility
+  checks on the file, not a comparison with local weather stations.
 - Every claim has a published, frozen statistical definition (C3, G1, UK1,
   UK2 committed with their first verdicts, not pre-registered; C1 and C2 pinned after exploratory reads — disclosed per
   claim in METHODOLOGY.md); the consistency test re-derives every verdict

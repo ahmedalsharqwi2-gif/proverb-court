@@ -8,7 +8,7 @@ Measured on the live site (https://ahmedalsharqwi2-gif.github.io/proverb-court/a
 | Claim C1, EN, mobile viewport | 46 | 532 KB | 196 ms | 360 ms |
 | Challenge, AR, mobile viewport | 34 | 479 KB | 356 ms | 653 ms |
 
-The Science Lab page was not timed (the readiness selector did not match). Lab runs load per-place daily data on demand (`data/*.json`, 4.6 MB in total for five places), so a first Lab run is heavier than the figures above.
+The Science Lab page was not timed (the readiness selector did not match). Lab runs load per-place daily data on demand (`data/*.json`, about 16 MB in total for 13 places), so a first Lab run is heavier than the figures above.
 
 ## Size
 

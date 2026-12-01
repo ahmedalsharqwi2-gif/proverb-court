@@ -4,7 +4,7 @@ Definitions, thresholds and verdict rules are frozen and published in
 `claims/*.json`. Freeze status per claim, stated honestly:
 
 - **Committed together with their first verdicts, not pre-registered:** C3, G1, UK1, UK2. Their definitions are frozen in `claims/*.json`, but no record outside our own shows they were set before the numbers.
-- **Pre-registered (hash and timestamp recorded before any computation):** FR-01 v1.0 and FR-03 v1.1, the France tests only.
+- **Pre-registered (hash and timestamp recorded before any computation):** FR-01 v1.0 and FR-03 v1.1, the France tests only. FR-03 v1.1 was frozen at 14:20:55, AFTER the Paris data file had been downloaded (14:16:22) but BEFORE any metric was computed. The change was wording, sourcing and the origin-region removal. The test (trigger, window, outcome, statistics, decision rule, minimum sample, missing-data rule) is unchanged from v1.0. FR-01 v1.0 and FR-03 v1.0 were frozen before the download.
 - **Pinned after exploratory reads:** C1 and C2. Exploratory runs on 2026-11-30 (inside the
   hackathon window) showed Touba ~70% and Amshir ~8% under the mean-wind
   definition before those two definitions were pinned; C2's primary
