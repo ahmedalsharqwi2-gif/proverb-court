@@ -3,7 +3,7 @@
 Category: **Frankenstein** (folklore text + Coptic calendar + reanalysis climate data, stitched into one app).
 Built with Kiro CLI (spec-driven). Corrections from the Nov 30 exploratory review are folded in:
 ERA5 has `wind_gusts_10m_max` (verified live), R9 blocks are defined in Coptic years, fixture numbers corrected,
-scope cut to 5 proverbs, and predict-before-reveal is a mandatory gate before every verdict.
+scope set to 7 proverbs (4 Egyptian, 3 British), and predict-before-reveal is a mandatory gate before every verdict.
 
 ## 0. Product in one paragraph
 Pick a weather saying, a place, and a definition of what the saying means. First you place a bet: do you believe it?

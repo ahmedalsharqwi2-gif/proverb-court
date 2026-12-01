@@ -14,10 +14,11 @@ Source: Sanad's draft script (30 Nov), corrected against the shipped app
 - Amshir's screen shows its two definition tabs: "Gale days" and "Mean wind".
 - Added shots: place comparison, the explorer (Exhibits A/B/C), share cards,
   and the St Swithin's INCONCLUSIVE verdict.
-- Closing disclosure matches README.md: every definition, threshold and
-  verdict rule was re-frozen before any metric ran, and no exploratory result
-  was reused. Do NOT say "run once before we fixed thresholds" — that wording
-  is stale and no longer true.
+- Closing disclosure matches the corrected README/METHODOLOGY record:
+  verdicts are recomputed from frozen, published rules, and where earlier
+  exploration informed a definition (C1, C2), the methodology says so. Do
+  NOT say "every definition was frozen before any metric ran" (not true for
+  C1/C2) or "run once before we fixed thresholds" (stale).
 - No mention of Kiro property-based tests anywhere.
 - Real Kiro footage only if it exists; otherwise the "Built with Kiro" end
   card carries it.
@@ -119,10 +120,10 @@ Visual: St Swithin's for Winchester, stamped INCONCLUSIVE with its year
 ticks. Then the methodology page: reanalysis data (Open-Meteo / ERA5), the
 disclosure line. End card: title, URL, "Built with Kiro".
 VO: "And sometimes the honest answer is: we can't tell. England's St Swithin
-comes out inconclusive, and the app says so. Every definition and threshold
-was frozen before any metric ran, and no earlier exploratory result was
-reused. The data is reanalysis, not station records. Built with Kiro.
-Proverb Court."
+comes out inconclusive, and the app says so. Every verdict is recomputed
+from frozen, published rules, and where earlier exploration informed a
+definition, the methodology says so. The data is reanalysis, not station
+records. Built with Kiro. Proverb Court."
 
 ## Reference stills (pinned build 5e188fa, captured 1 Dec)
 

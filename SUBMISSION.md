@@ -1,8 +1,8 @@
 # Kiroween 2026 submission — Proverb Court
 
 Source material for the Devpost entry. Ahmed reviews wording sources and the
-final demo video before anything is submitted; Sanad's Telegram OK is also
-required. Nothing here is submitted from this document.
+final demo video before anything is submitted. Nothing here is submitted from
+this document.
 
 ## Links
 
@@ -29,9 +29,10 @@ open, and a verdict you can audit.
 
 - Puts 7 proverbs on trial in 5 cities against ERA5 daily reanalysis,
   1950–2025 (76 years), via the free Open-Meteo archive API.
-- Every claim has a pre-registered statistical definition, frozen before the
-  metric first ran; the freeze log is in METHODOLOGY.md and the consistency
-  test re-derives every verdict from the frozen rules.
+- Every claim has a published, frozen statistical definition (C3, G1, UK1,
+  UK2 frozen blind; C1 and C2 pinned after exploratory reads — disclosed per
+  claim in METHODOLOGY.md); the consistency test re-derives every verdict
+  from the frozen rules.
 - Predict-before-reveal: you place a belief bet, then the verdict lands.
 - Every verdict shows its numbers: definition, years tested, chance baseline,
   95% interval, and the reanalysis caveat.
@@ -51,9 +52,12 @@ open, and a verdict you can audit.
   KIRO_USAGE_LOG.md, including the point where the monthly quota ran out
   (Dec 1, 00:21 Cairo) and the remaining work was completed by hand and
   logged as such.
-- Muse: design direction and critique rounds (verdict vocabulary, interval
-  visualization, bet gate, the light "friendly case file" system).
-- Sanad: wording, design and demo-script review.
+- Muse (Meta's AI assistant): design direction and critique rounds (verdict
+  vocabulary, interval visualization, bet gate, the light "friendly case
+  file" system). Used as advice only; the design was implemented by hand in
+  this repo, no Muse-generated assets ship.
+- Sanad (a colleague's AI assistant, independent reviewer): wording, design
+  and demo-script review.
 - Independent validation: a from-scratch Python reimplementation of the whole
   verdict pipeline (validation/validate.py) reproduces all 16 frozen verdicts
   exactly; it also caught a real bug in the JS Student-t helpers (found,

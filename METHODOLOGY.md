@@ -1,13 +1,26 @@
 # METHODOLOGY — frozen definitions and thresholds
 
-Every threshold below was **frozen before the corresponding metric was first run**
-(freeze commit: 1a38ab9 and earlier; see git history and KIRO_USAGE_LOG.md).
-No threshold was tuned after seeing results. Data: ERA5 reanalysis via Open-Meteo,
+Definitions, thresholds and verdict rules are frozen and published in
+`claims/*.json`. Freeze status per claim, stated honestly:
+
+- **Frozen blind, before the metric first ran:** C3, G1, UK1, UK2.
+- **NOT blind-frozen:** C1 and C2. Exploratory runs on 2026-11-30 (inside the
+  hackathon window) showed Touba ~70% and Amshir ~8% under the mean-wind
+  definition before those two definitions were pinned; C2's primary
+  interpretation was then changed from mean wind to gusts. The definitions
+  below are the pinned ones the shipped verdicts use, and no exploratory
+  output was shipped as a verdict.
+
+What the CI check proves: `tests/claims_consistency.test.js` re-derives every
+stored verdict from the frozen rules and the shipped statistics — the verdicts
+reproduce exactly from the published rules. It does not prove the order in
+which the rules were frozen, and the git history cannot prove it either
+(claims and verdicts were committed together, e.g. 802ce15 / 1a38ab9).
+
+Data: ERA5 reanalysis via Open-Meteo,
 daily series 1950–2025 (76 years) per city; reanalysis, not station records; ~25 km grid.
 
 Verdict rules are frozen per interpretation in `claims/*.json` (`verdict_rules`).
-Recompute check: `tests/claims_consistency.test.js` re-derives every stored verdict
-from the frozen rules and the shipped statistics.
 
 The 50% bar used for rank claims is a **declared decision threshold we froze** for
 testing a most-years/dominance wording — it is our judging criterion, not a number

@@ -12,12 +12,16 @@ Built for Kiroween 2026. Free tools only; no paid services.
 
 ## What it does
 
-- Seven proverbs, each with a frozen, pre-registered statistical definition
-  (see `claims/*.json` and `METHODOLOGY.md`).
-- Every threshold was frozen before the corresponding metric was first run;
-  no threshold was tuned after seeing results. `tests/claims_consistency.test.js`
-  re-derives every stored verdict from the frozen rules and the shipped
-  statistics.
+- Seven proverbs, each with a published, frozen statistical definition
+  (see `claims/*.json` and `METHODOLOGY.md`). Freeze status is disclosed per
+  claim: C3, G1, UK1 and UK2 were frozen blind, before their metrics first
+  ran; C1 and C2 were pinned after exploratory reads (see the disclosure
+  below). No threshold was tuned after the frozen verdicts shipped.
+- `tests/claims_consistency.test.js` re-derives every stored verdict from
+  the frozen rules and the shipped statistics. That check proves the
+  verdicts reproduce from the published rules; it does not prove the order
+  in which they were frozen, and neither does the git history (claims and
+  verdicts were committed together, e.g. 802ce15 / 1a38ab9).
 - Verdict vocabulary: SUPPORTED / NOT SUPPORTED / INCONCLUSIVE / NOT TESTABLE
   «مدعوم / غير مدعوم / غير حاسم / لا يُختبر».
 - A belief bet before the reveal: you predict whether the proverb will hold,
@@ -42,14 +46,21 @@ not station records — stated on every verdict.
 
 ## Provenance and prior work (disclosure)
 
-- The Egyptian proverbs and the Coptic-calendar framing come from an earlier
-  exploratory analysis by the same author (pre-hackathon). That exploration
-  looked at raw weather patterns around Coptic months with no frozen
-  definitions and no verdicts. For this entry, every claim definition,
-  threshold and verdict rule was re-frozen from scratch before any metric was
-  run (see the freeze log in `METHODOLOGY.md`), the Amshir interpretation was
-  corrected to gusts after review, and all fixtures were regenerated from the
-  raw ERA5 pulls. No exploratory result was reused as a verdict.
+- The Egyptian proverbs and the Coptic-calendar framing come from an
+  exploratory analysis by the same author, run on 2026-11-30, inside the
+  hackathon window. Its scripts and the first Coptic-calendar code were
+  written by Claude (Anthropic), not Kiro. That exploration looked at raw
+  weather patterns around Coptic months with no frozen definitions and no
+  verdicts.
+- Freeze status is not uniform, and it is disclosed per claim. C3, G1, UK1
+  and UK2 were frozen blind, before their metrics first ran, per the record.
+  C1 and C2 were NOT blind-frozen: exploratory numbers (Touba ~70%; Amshir
+  ~8% under the mean-wind definition) were seen before those two definitions
+  were pinned, and C2's primary interpretation was changed from mean wind to
+  gusts after that result. For this entry, all fixtures were regenerated
+  from the raw ERA5 pulls, and every stored verdict is re-derived from the
+  frozen rules by the consistency test above. No exploratory output was
+  shipped as a verdict.
 - Wording sources for each proverb are cited in `claims/*.json` (press usage
   attestations for the Egyptian sayings; Inwards, *Weather Lore*, 1893 via
   Project Gutenberg #46338 for Candlemas; Met Office and BBC for St Swithin's;
@@ -61,15 +72,19 @@ not station records — stated on every verdict.
   design (14 genuine sessions; see `KIRO_USAGE_LOG.md` for the honest log,
   including where the monthly quota ran out and remaining work was completed
   by hand).
-- **Muse** contributed design direction and two rounds of critique (verdict
-  vocabulary, interval visualization, the predict-before-reveal bet).
-- **Sanad** reviewed wording, design, and the demo script.
+- **Muse** (an AI design-consultation tool) contributed design direction
+  and two rounds of critique (verdict vocabulary, interval visualization,
+  the predict-before-reveal bet). The final design was implemented in this
+  repo by the author; Muse's output is used as advice, not copied assets.
+- **Sanad** (a colleague's AI assistant, acting as an independent reviewer)
+  reviewed wording, design, and the demo script. All final decisions and all
+  shipped code and copy are the author's.
 - Root `.kiro/` directory contains the specs and steering used.
 
 ## Development
 
 ```sh
-node --test tests/*.test.js   # 152 tests
+node --test tests/*.test.js   # 157 tests
 node scripts/compute_verdicts.mjs   # recompute app/verdicts.json from data/
 ```
 

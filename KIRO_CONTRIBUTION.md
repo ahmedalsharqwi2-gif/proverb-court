@@ -26,9 +26,11 @@ at the time.
   storminess composite.
 - **Verdict runner** (`scripts/compute_verdicts.mjs`): Kiro wrote it and
   found a real claim-schema bug (C1 needed `rank_direction: 'lowest'`).
-- **Test design**: the property-based suites (P1–P13) — calendar anchors,
+- **Test design**: the property-structured suites (P1–P13) — calendar anchors,
   strict tie handling, threshold boundaries, delta sign, interval
-  monotonicity, bilingual completeness.
+  monotonicity, bilingual completeness. (Post-quota, hand work added true
+  generative, seeded-random property tests: `tests/generative.test.js` —
+  calendar round-trip, Wilson bounds, Wilson monotonicity.)
 
 ## What was done by hand (disclosed, no Kiro)
 
@@ -41,6 +43,7 @@ real Student-t bug in the verdict runner — see `SCIENTIFIC_VALIDATION.md`).
 ## Honesty statement
 
 No Kiro sessions, prompts, or contributions are fabricated or exaggerated;
-the quota-exhausted portion is explicitly labeled. The frozen methodology
-(`METHODOLOGY.md` freeze log) was written before any metric ran, and no
-verdict was ever changed to a nicer result.
+the quota-exhausted portion is explicitly labeled. Freeze status is disclosed
+per claim in `METHODOLOGY.md`: C3, G1, UK1 and UK2 were frozen blind before
+their metrics ran; C1 and C2 were pinned after exploratory reads (seen
+2026-11-30) and say so. No verdict was ever changed to a nicer result.
