@@ -1,0 +1,12 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const ctx = await b.newContext({viewport:{width:390,height:900}});
+const p = await ctx.newPage();
+await p.goto('http://localhost:8123/app/index.html?noanim#lang=en&claim=C3'); await p.waitForTimeout(1800);
+await p.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(x=>/Bet — it holds/.test(x.innerText)); if(b) b.click();});
+await p.waitForTimeout(900);
+await p.goto('http://localhost:8123/app/index.html?noanim#lang=en&screen=atlas&city=cairo'); await p.reload(); await p.waitForTimeout(2000);
+console.log('post-C3-bet pills:', await p.evaluate(()=>[...document.querySelectorAll('.verdict-pill')].map(e=>e.innerText).join('|')||'(none)'));
+await p.goto('http://localhost:8123/app/index.html?noanim#lang=en&screen=france'); await p.reload(); await p.waitForTimeout(1600);
+console.log('france pills:', await p.evaluate(()=>[...document.querySelectorAll('.verdict-pill')].map(e=>e.innerText).join('|')||'(none)'));
+await b.close();

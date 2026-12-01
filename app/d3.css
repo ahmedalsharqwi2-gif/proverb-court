@@ -119,3 +119,7 @@ html[lang="ar"] .ch-proverb { font-family: var(--font-display-ar); }
 .atlas-chart { margin: 16px 0; }
 .atlas-chart svg { width: 100%; max-width: 560px; height: auto; }
 .atlas-key { display: inline-block; width: 10px; height: 10px; background: var(--k); margin-inline-end: 2px; }
+
+/* Muse D1: atlas map label collisions (desktop + AR) */
+.atlas-city-label { font-size: 12px; paint-order: stroke; stroke: #FFFBF2; stroke-width: 2.5px; }
+[dir="rtl"] .atlas-city-label { text-anchor: end; translate: -20px 0; }

@@ -143,12 +143,23 @@ function mapView(root, ctx) {
   svg.append(mk('rect', { x: 0, y: 0, width: W, height: H, fill: '#E6F3EE' }));
   for (let lon = -180; lon <= 180; lon += 30) svg.append(mk('line', { x1: x(lon), y1: 0, x2: x(lon), y2: H, stroke: '#CDE8DF', 'stroke-width': 1 }));
   for (let lat = -90; lat <= 90; lat += 30) svg.append(mk('line', { x1: 0, y1: y(lat), x2: W, y2: y(lat), stroke: '#CDE8DF', 'stroke-width': 1 }));
+  const placed = [];
   for (const L of LOCATIONS) {
     const on = L.status === 'validated';
-    const c = mk('circle', { cx: x(L.lon), cy: y(L.lat), r: on ? 6 : 6, fill: on ? '#0B6B57' : '#fff', stroke: '#0B6B57', 'stroke-width': 2 });
+    const c = mk('circle', { cx: x(L.lon), cy: y(L.lat), r: 5, fill: on ? '#0B6B57' : '#fff', stroke: '#0B6B57', 'stroke-width': 2 });
     if (!on) c.setAttribute('stroke-dasharray', '3 2');
     const tt = document.createElementNS(NS, 'title'); tt.textContent = nm(L); c.append(tt); svg.append(c);
-    const lab = mk('text', { x: x(L.lon) + 9, y: y(L.lat) + 5, 'font-size': 15, fill: '#1c1c1c' }); lab.textContent = nm(L); svg.append(lab);
+    // Clustered places (Egyptian delta, UK/France) collide at 12px; stagger labels vertically.
+    const name = nm(L);
+    const lx = x(L.lon) + 9, wEst = name.length * 7 + 4;
+    let dy = 0;
+    for (const cand of [0, 16, -16, 32, -32, 48]) {
+      const clash = placed.some((p) => Math.abs(lx - p.lx) < (wEst + p.w) / 2 + 6 && Math.abs(y(L.lat) + 5 + cand - p.ly) < 14);
+      if (!clash) { dy = cand; break; }
+      dy = cand;
+    }
+    placed.push({ lx, ly: y(L.lat) + 5 + dy, w: wEst });
+    const lab = mk('text', { x: lx, y: y(L.lat) + 5 + dy, 'font-size': 12, fill: '#1c1c1c', class: 'atlas-city-label' }); lab.textContent = name; svg.append(lab);
   }
   box.append(svg, el('p', 'lab-small', t('atlas.mapNote')));
   return box;

@@ -10,6 +10,7 @@ Object.assign(translations.en, {
   'fr.title': 'France: two sayings tested on Paris',
   'fr.intro': 'Two French sayings, tested on one place, Paris. Each definition was frozen and recorded before any Paris number was computed. Each card shows the definition, the sample, the baseline, the interval and the verdict.',
   'fr.scope': 'One place only. This says nothing about other regions of France or about other countries.',
+  'fr.noBet': 'These two cases have no bet step; their verdicts are shown directly.',
   'fr.verdictLabel': 'Verdict',
   'fr.def': 'Definition',
   'fr.rule': 'Verdict rule',
@@ -50,6 +51,7 @@ Object.assign(translations.ar, {
   'fr.title': 'فرنسا: مثلان فرنسيان اختُبرا على باريس',
   'fr.intro': 'مثلان فرنسيان اختُبرا في مكان واحد هو باريس. جُمِّد كل تعريف وسُجِّل قبل حساب أي رقم لباريس. تعرض كل بطاقة التعريف والعيّنة والمقارنة المرجعية والفاصل والحكم.',
   'fr.scope': 'مكان واحد فقط. لا يقول هذا شيئًا عن مناطق أخرى من فرنسا ولا عن بلدان أخرى.',
+  'fr.noBet': 'لا توجد هنا خطوة رهان؛ يظهر الحكمان مباشرة.',
   'fr.verdictLabel': 'الحكم',
   'fr.def': 'التعريف',
   'fr.rule': 'القاعدة المنشورة للحكم',
@@ -118,7 +120,7 @@ function card(id, rows, meansArgs, defFile) {
 export function renderFrance(root) {
   root.textContent = '';
   if (!FR) return;
-  root.append(el('h1', 'lab-title', t('fr.title')), el('p', null, t('fr.intro')), el('p', 'lab-small', t('fr.scope')));
+  root.append(el('h1', 'lab-title', t('fr.title')), el('p', null, t('fr.intro')), el('p', 'lab-small', t('fr.scope')), el('p', 'lab-small', t('fr.noBet')));
   const a = FR.fr01, b = FR.fr03;
   const pct0 = (x) => formatPct(x, 0);
   root.append(card('01', [
