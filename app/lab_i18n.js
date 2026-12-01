@@ -5,7 +5,7 @@ import { translations, getLang, formatNumber, placeName } from './i18n.js';
 Object.assign(translations.en, {
   'nav.cases': 'Cases', 'nav.lab': 'Science Lab', 'nav.label': 'Main navigation',
   'lab.title': 'Science Lab',
-  'lab.intro': 'Test your own weather hypothesis against the same 76 years of ERA5 data and the same engine as the published verdicts. Results here are exploratory and never change a frozen verdict.',
+  'lab.intro': 'Test your own weather hypothesis against the same 76 years of ERA5 data and the same engine as the published verdicts. Results here are exploratory and never change a published verdict.',
   'lab.step1': '1. Formulate', 'lab.step2': '2. Predict', 'lab.step3': '3. Lock (optional)', 'lab.step4': '4. Run and inspect',
   'lab.template': 'Question type',
   'lab.tpl.rank': 'Is this month the lowest or highest?',

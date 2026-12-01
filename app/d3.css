@@ -1,0 +1,48 @@
+/* Direction 3 "Data Dashboard" thin re-skin (Muse board, confirmed by Ahmed).
+   Tokens only; no markup changes. Remove the <link> to revert. */
+
+/* Full-bleed dark-green header bar (the 1152px content width is kept) */
+.site-header {
+  background: var(--brand);
+  color: #fff;
+  box-shadow: 0 0 0 100vmax var(--brand);
+  clip-path: inset(0 -100vmax);
+  margin-block-end: 8px;
+}
+.site-header .brand-mark, html .site-header .brand-en, html[lang="ar"] .site-header .brand-ar { color: #fff; }
+.site-header .nav-link { color: #E2F3EE; }
+.site-header .nav-link:hover { color: #fff; background: rgb(255 255 255 / .12); }
+.site-header .nav-link[aria-current="page"] { color: #fff; border-bottom-color: #fff; }
+.site-header .nav-link:focus-visible, .site-header #lang-toggle:focus-visible, .site-header .brand:focus-visible { outline-color: #fff; }
+.site-header #lang-toggle.btn { background: rgb(255 255 255 / .16); color: #fff; border-color: rgb(255 255 255 / .45); }
+.site-header #lang-toggle.btn:hover { background: rgb(255 255 255 / .26); }
+
+/* Section titles read as small green eyebrows over the content (no tracking in Arabic) */
+.lab-legend, .lab-sublegend { text-transform: uppercase; }
+html[lang="ar"] .lab-legend, html[lang="ar"] .lab-sublegend { text-transform: none; }
+.lab-legend { letter-spacing: .06em; }
+html[lang="ar"] .lab-legend { letter-spacing: 0; }
+
+/* KPI tiles: denser tile, brand-coloured value, first tile highlighted */
+.lab-kpi { background: var(--tint); border: 1px solid var(--line); border-radius: 16px; text-align: start; padding: 12px 14px; }
+.lab-kpi:first-child { background: var(--ok-tint); border-color: transparent; }
+.lab-kpi-v { color: var(--brand); font-variant-numeric: tabular-nums; }
+.lab-kpi:first-child .lab-kpi-v { color: var(--ok-ink); }
+
+/* Chips / segmented selectors: selected = tinted with brand border */
+.lab-chip, .drill-chip, .lab-radio {
+  border-radius: 12px;
+}
+.lab-chip[aria-pressed="true"], .drill-chip[aria-pressed="true"], .lab-radio:has(input:checked) {
+  background: var(--brand-tint);
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+/* Cards and panels: calmer, flatter surfaces */
+.city-card, .lab-set, .lab-result { border-radius: 16px; box-shadow: none; }
+.city-card.current { background: var(--brand-tint); }
+.compare-section .city-stats dd { font-variant-numeric: tabular-nums; }
+
+/* Era interval bars use the same green as the Lab bars */
+.cmp-band.bg-ok { background: #2f9e5c; }

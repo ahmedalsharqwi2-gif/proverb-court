@@ -38,7 +38,7 @@ Object.assign(translations.ar, {
   'compare.nav': 'انتقل إلى',
   'compare.nav.case': 'هذه القضية',
   'compare.nav.explorer': 'مستكشف الأدلة',
-  'compare.nav.lab': 'المختبر العلمي',
+  'compare.nav.lab': 'معمل العلوم',
   'compare.nav.explorerNeeds': 'مستكشف الأدلة (راهن أولًا)',
 });
 
