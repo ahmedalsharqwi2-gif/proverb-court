@@ -959,3 +959,106 @@ html[lang="en"] .stamp-mini .stamp-sub { letter-spacing: .06em; }
   .city-card .sealed-label { grid-area: name; }
   .city-card .sealed-blocks { grid-area: bar; }
 }
+
+/* ── Evidence Explorer (Muse P1 §2) ─────────────────────────────── */
+.explorer-section { margin-top: 28px; }
+.exhibit {
+  border: 1.5px dashed var(--line);
+  border-radius: 18px;
+  padding: 18px 18px 14px;
+  margin: 18px 0 0;
+  background: var(--surface);
+}
+.exhibit-legend {
+  font-family: var(--font-display-en);
+  font-weight: 700;
+  font-size: .95rem;
+  color: var(--ink-2);
+  padding: 0 8px;
+}
+html[lang="ar"] .exhibit-legend { font-family: var(--font-display-ar); }
+.exhibit-skeleton { height: 46px; background: var(--tint); border-radius: 12px; }
+.tick-strip { width: 100%; height: auto; display: block; }
+.tick-grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+.tick-baseline { stroke: var(--line); stroke-width: 1; }
+.tick-label { font-size: 11px; fill: var(--ink-2); font-family: var(--font-ui); }
+html[lang="ar"] .tick-label { font-family: var(--font-ui-ar); }
+.tick { cursor: pointer; rx: 1px; }
+.tick-miss { fill: var(--tint-dark); stroke: var(--line); stroke-width: 1; }
+.tick-hit.v-supported, .tick-hit.v-partially_supported { fill: var(--ok-ink); }
+.tick-hit.v-not_supported { fill: var(--no-ink); }
+.tick-hit.v-inconclusive { fill: var(--warn-ink); }
+.tick-hit.v-insufficient_data, .tick-hit.v-not_testable { fill: var(--ink-2); }
+.tick-sel { stroke: var(--ink); stroke-width: 1.5; }
+.exhibit-readout {
+  margin: 10px 0 0;
+  display: inline-block;
+  background: var(--tint);
+  border-radius: 14px;
+  padding: 6px 14px;
+  font-weight: 600;
+  font-size: .875rem;
+  color: var(--ink);
+}
+.xband { position: relative; padding-top: 20px; margin-bottom: 30px; }
+.xband-track {
+  position: relative; height: 16px; background: var(--tint-dark);
+  border-radius: 999px;
+}
+.xband-fill {
+  position: absolute; top: 0; height: 100%;
+  background: currentColor; opacity: .55;
+  border: 2px solid currentColor; border-radius: 999px; box-sizing: border-box;
+}
+.xband-est {
+  position: absolute; top: 50%; width: 14px; height: 14px;
+  background: currentColor; transform: translate(-50%, -50%) rotate(45deg);
+  border-radius: 3px;
+}
+html[dir="rtl"] .xband-est { transform: translate(50%, -50%) rotate(45deg); }
+.xband.v-supported, .xband.v-partially_supported, .xblock-row.v-supported, .xblock-row.v-partially_supported { color: var(--ok-ink); }
+.xband.v-not_supported, .xblock-row.v-not_supported { color: var(--no-ink); }
+.xband.v-inconclusive, .xblock-row.v-inconclusive { color: var(--warn-ink); }
+.xband.v-insufficient_data, .xblock-row.v-insufficient_data { color: var(--ink-2); }
+.xband-tick {
+  position: absolute; top: -5px; height: 26px; width: 2px; background: var(--ink-2);
+}
+.xband-tick-label {
+  position: absolute; top: 0; transform: translateX(-50%);
+  font-size: .75rem; color: var(--ink-2); white-space: nowrap;
+}
+html[dir="rtl"] .xband-tick-label { transform: translateX(50%); }
+.xband-end, .xband-est-label {
+  position: absolute; top: 26px; transform: translateX(-50%);
+  font-size: .8125rem; font-weight: 600; color: var(--ink); white-space: nowrap;
+}
+html[dir="rtl"] .xband-end, html[dir="rtl"] .xband-est-label { transform: translateX(50%); }
+.xband-est-label { top: -20px; color: currentColor; }
+.xblocks { display: flex; flex-direction: column; gap: 10px; }
+.xblock-row {
+  display: grid; grid-template-columns: 92px 1fr auto;
+  align-items: center; gap: 12px;
+}
+.xblock-label { font-weight: 600; font-size: .875rem; color: var(--ink); }
+.xblock-track {
+  position: relative; height: 14px; background: var(--tint-dark); border-radius: 999px;
+}
+.xblock-fill {
+  position: absolute; top: 0; height: 100%;
+  background: currentColor; opacity: .55;
+  border: 2px solid currentColor; border-radius: 999px; box-sizing: border-box;
+}
+.xblock-est {
+  position: absolute; top: 50%; width: 10px; height: 10px;
+  background: currentColor; transform: translate(-50%, -50%) rotate(45deg); border-radius: 2px;
+}
+html[dir="rtl"] .xblock-est { transform: translate(50%, -50%) rotate(45deg); }
+.xblock-chance {
+  position: absolute; top: -4px; height: 22px; width: 0;
+  border-inline-start: 2px dashed var(--ink-2);
+}
+.xblock-val { font-weight: 700; font-size: .9375rem; color: currentColor; }
+.xblocks-caption { margin: 12px 0 0; font-size: .8125rem; color: var(--ink-2); }
+@media (max-width: 719px) {
+  .xblock-row { grid-template-columns: 76px 1fr auto; gap: 8px; }
+}

@@ -1,0 +1,283 @@
+// explorer.js — Evidence Explorer (Muse P1 spec §2).
+//
+// Three fieldset "exhibit" panels under the comparison section, shown only
+// after the belief bet is placed (same no-leak rule as the playground):
+//   A — every year: one tick per evaluated year, hit vs miss
+//   B — the rate:   the verdict's interval, promoted and labeled
+//   C — three eras: period blocks on a shared scale (rate claims only)
+// Geometry is exact; the case-file feel comes from labels and strokes only.
+
+import { t, getLang, formatNumber, formatPct } from './i18n.js';
+
+const YEARLY_URL = 'yearly.json';
+let yearlyCache = null;
+function getYearly() {
+  if (!yearlyCache) {
+    yearlyCache = fetch(YEARLY_URL).then((r) => {
+      if (!r.ok) throw new Error(`yearly.json → ${r.status}`);
+      return r.json();
+    });
+  }
+  return yearlyCache;
+}
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+// ---------- Pure model (unit-tested without the DOM) ----------
+
+/**
+ * Build the explorer's display model from the frozen verdict and its
+ * per-year record (app/yearly.json). Pure: no DOM, no fetches.
+ * @param {object} v  frozen verdict entry from verdicts.json
+ * @param {object} y  yearly record for the same claim/interp/place
+ */
+export function buildExplorerModel(v, y) {
+  const model = { ticks: null, band: null, blocks: null, blocksOverlap: false };
+
+  if (y) {
+    if (y.kind === 'rate') {
+      const hits = new Set(y.hits);
+      model.ticks = y.years.map((yr) => ({ year: yr, hit: hits.has(yr) }));
+    } else if (y.kind === 'conditional') {
+      const hits = new Set(y.hits);
+      model.ticks = y.years.map((yr) => ({ year: yr, hit: hits.has(yr) }));
+    } else if (y.kind === 'share') {
+      model.ticks = y.years.map(([yr, h, tg, s]) => ({ year: yr, hit: h === 1, trigger: tg === 1, share: s }));
+    } else if (y.kind === 'tercile') {
+      model.ticks = y.years.map(([yr, c, o]) => ({ year: yr, hit: o === 1, condition: c === 1 }));
+    }
+  }
+
+  if (v.lower != null && v.upper != null && v.hitRate != null && v.chance_baseline != null
+      && v.kind !== 'conditional_share' && v.kind !== 'tercile_conditional'
+      && v.welch_diff == null && v.diff_estimate == null) {
+    model.band = { mode: 'rate', lo: v.lower, hi: v.upper, est: v.hitRate, tick: v.chance_baseline };
+  } else if (v.p_lamb_given_lion != null) {
+    model.band = { mode: 'rate', lo: v.lamb_lion_lower, hi: v.lamb_lion_upper, est: v.p_lamb_given_lion, tick: v.chance_baseline };
+  } else if (v.welch_diff != null) {
+    model.band = { mode: 'diff', lo: v.welch_lower, hi: v.welch_upper, est: v.welch_diff, tick: 0 };
+  } else if (v.diff_estimate != null) {
+    model.band = { mode: 'diff', lo: v.diff_lower, hi: v.diff_upper, est: v.diff_estimate, tick: 0 };
+  }
+
+  if (Array.isArray(v.blocks) && v.blocks.length) {
+    model.blocks = v.blocks.map((b) => ({
+      startYear: b.startYear, endYear: b.endYear,
+      lo: b.lower, hi: b.upper, rate: b.hitRate,
+    }));
+    model.blocksOverlap = v.blocks.every((b) => b.overlap);
+    model.blocksTick = v.chance_baseline ?? null;
+  }
+  return model;
+}
+
+// ---------- SVG helpers ----------
+
+const SVGNS = 'http://www.w3.org/2000/svg';
+function svgEl(tag, attrs) {
+  const n = document.createElementNS(SVGNS, tag);
+  for (const [k, val] of Object.entries(attrs)) n.setAttribute(k, val);
+  return n;
+}
+
+const TICK_W = 4, TICK_GAP = 2, STRIP_H = 30, LABEL_H = 16, PAD_X = 4;
+
+function renderStrip(ticks, verdictKey, onPick, selectedIdx) {
+  const w = PAD_X * 2 + ticks.length * (TICK_W + TICK_GAP);
+  const h = STRIP_H + LABEL_H + 4;
+  const svg = svgEl('svg', {
+    viewBox: `0 0 ${w} ${h}`, class: 'tick-strip',
+    role: 'img', 'aria-label': t('explorer.exhibitA'),
+  });
+  // decade gridlines + sparse year labels (first, quarter, half, last)
+  const labelIdx = new Set([0, Math.floor(ticks.length / 3), Math.floor((2 * ticks.length) / 3), ticks.length - 1]);
+  ticks.forEach((tk, i) => {
+    const x = PAD_X + i * (TICK_W + TICK_GAP);
+    if (tk.year % 10 === 0) {
+      svg.append(svgEl('line', { x1: x, y1: 0, x2: x, y2: STRIP_H, class: 'tick-grid' }));
+    }
+    const rect = svgEl('rect', {
+      x, width: TICK_W,
+      y: tk.hit ? 0 : STRIP_H - 10,
+      height: tk.hit ? STRIP_H : 10,
+      class: `tick ${tk.hit ? 'tick-hit v-' + verdictKey : 'tick-miss'}${i === selectedIdx ? ' tick-sel' : ''}`,
+      tabindex: '0', role: 'button',
+      'aria-label': `${tk.year}`,
+    });
+    rect.addEventListener('click', () => onPick(i));
+    rect.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); onPick(i); } });
+    svg.append(rect);
+    if (labelIdx.has(i)) {
+      const label = svgEl('text', {
+        x: x + TICK_W / 2, y: STRIP_H + 12, 'text-anchor': 'middle', class: 'tick-label',
+      });
+      label.textContent = formatNumber(tk.year);
+      svg.append(label);
+    }
+  });
+  svg.append(svgEl('line', { x1: 0, y1: STRIP_H + 0.5, x2: w, y2: STRIP_H + 0.5, class: 'tick-baseline' }));
+  return svg;
+}
+
+function pctOf(x, lo, span) { return ((x - lo) / span) * 100; }
+
+/** Promoted interval band (Exhibit B). mode 'rate': 0–100% scale, chance tick;
+ *  mode 'diff': symmetric scale around 0, "no difference" tick. */
+function renderBand(band, verdictKey) {
+  const wrap = el('div', 'xband');
+  let lo, hi, tickLabel;
+  if (band.mode === 'rate') {
+    lo = 0; hi = 1;
+    tickLabel = `${t('explorer.chance')} · ${formatPct(band.tick, 1)}`;
+  } else {
+    const m = Math.max(Math.abs(band.lo), Math.abs(band.hi), 0.01) * 1.2;
+    lo = -m; hi = m;
+    tickLabel = t('explorer.noDiff');
+  }
+  const span = hi - lo;
+  const track = el('div', 'xband-track v-' + verdictKey);
+  const bandEl = el('div', 'xband-fill');
+  bandEl.style.insetInlineStart = pctOf(band.lo, lo, span) + '%';
+  bandEl.style.width = Math.max(0.5, pctOf(band.hi, lo, span) - pctOf(band.lo, lo, span)) + '%';
+  const diamond = el('div', 'xband-est');
+  diamond.style.insetInlineStart = pctOf(band.est, lo, span) + '%';
+  diamond.title = formatPct(band.est, 1);
+  const tick = el('div', 'xband-tick');
+  tick.style.insetInlineStart = pctOf(band.tick, lo, span) + '%';
+  const tickLab = el('div', 'xband-tick-label', tickLabel);
+  tickLab.style.insetInlineStart = pctOf(band.tick, lo, span) + '%';
+  const loLab = el('span', 'xband-end xband-end-lo', formatPct(band.lo, 1));
+  loLab.style.insetInlineStart = pctOf(band.lo, lo, span) + '%';
+  const hiLab = el('span', 'xband-end xband-end-hi', formatPct(band.hi, 1));
+  hiLab.style.insetInlineStart = pctOf(band.hi, lo, span) + '%';
+  const estLab = el('span', 'xband-est-label', formatPct(band.est, 1));
+  estLab.style.insetInlineStart = pctOf(band.est, lo, span) + '%';
+  track.append(bandEl, diamond, tick);
+  wrap.append(tickLab, track, loLab, hiLab, estLab);
+  return wrap;
+}
+
+function renderBlocks(model, verdictKey) {
+  const wrap = el('div', 'xblocks');
+  const tickPct = model.blocksTick != null ? model.blocksTick * 100 : null;
+  for (const b of model.blocks) {
+    const row = el('div', 'xblock-row v-' + verdictKey);
+    const lab = el('span', 'xblock-label', `${formatNumber(b.startYear)}–${formatNumber(b.endYear)}`);
+    const track = el('div', 'xblock-track');
+    const fill = el('div', 'xblock-fill');
+    fill.style.insetInlineStart = (b.lo * 100) + '%';
+    fill.style.width = Math.max(0.5, (b.hi - b.lo) * 100) + '%';
+    const est = el('div', 'xblock-est');
+    est.style.insetInlineStart = (b.rate * 100) + '%';
+    track.append(fill, est);
+    if (tickPct != null) {
+      const tline = el('div', 'xblock-chance');
+      tline.style.insetInlineStart = tickPct + '%';
+      track.append(tline);
+    }
+    const val = el('span', 'xblock-val', formatPct(b.rate, 0));
+    row.append(lab, track, val);
+    wrap.append(row);
+  }
+  const captionKey = model.blocksOverlap ? 'verdict.blocksNote' : 'explorer.erasNoOverlap';
+  wrap.append(el('p', 'xblocks-caption', t(captionKey)));
+  return wrap;
+}
+
+// ---------- Section ----------
+
+/**
+ * Evidence Explorer for one claim page. Returns null when the claim has no
+ * numeric verdict to exhibit (not testable / insufficient data).
+ * Rendered only after the bet — same no-leak rule as the playground.
+ */
+export function buildExplorerSection({ claim, interp, place, v }) {
+  if (!v || v.verdict_key === 'not_testable' || v.verdict_key == null) return null;
+
+  const section = el('section', 'explorer-section');
+  section.id = 'evidence';
+  section.append(el('h3', 'box-title', t('explorer.title')));
+
+  const fsA = el('fieldset', 'exhibit');
+  fsA.append(el('legend', 'exhibit-legend', t('explorer.exhibitA')));
+  const stripBox = el('div', 'exhibit-body');
+  stripBox.append(el('div', 'exhibit-skeleton'));
+  fsA.append(stripBox);
+  const readout = el('p', 'exhibit-readout');
+  readout.setAttribute('aria-live', 'polite');
+  fsA.append(readout);
+  section.append(fsA);
+
+  const model0 = buildExplorerModel(v, null);
+
+  if (model0.band) {
+    const fsB = el('fieldset', 'exhibit');
+    fsB.append(el('legend', 'exhibit-legend', t('explorer.exhibitB')));
+    const body = el('div', 'exhibit-body');
+    body.append(renderBand(model0.band, v.interval_verdict_key || v.verdict_key));
+    fsB.append(body);
+    section.append(fsB);
+  }
+
+  const fsC = el('fieldset', 'exhibit');
+  fsC.append(el('legend', 'exhibit-legend', t('explorer.exhibitC')));
+  const bodyC = el('div', 'exhibit-body');
+  if (model0.blocks) {
+    bodyC.append(renderBlocks(model0, v.interval_verdict_key || v.verdict_key));
+  } else {
+    bodyC.append(el('p', 'xblocks-caption', t('explorer.noBlocks')));
+  }
+  fsC.append(bodyC);
+  section.append(fsC);
+
+  // Exhibit A needs the per-year record — fill it in async.
+  const key = `${claim.id}/${interp.id}/${place}`;
+  getYearly().then((all) => {
+    const y = all[key];
+    const model = buildExplorerModel(v, y);
+    stripBox.textContent = '';
+    if (!model.ticks || !model.ticks.length) {
+      stripBox.append(el('p', 'xblocks-caption', t('explorer.noYearly')));
+      return;
+    }
+    let ticks = model.ticks;
+    if (getLang() === 'ar') ticks = [...ticks].reverse(); // earliest at the right
+    let selected = ticks.length - 1; // default readout: most recent year
+    const vkey = v.interval_verdict_key || v.verdict_key;
+
+    const showReadout = () => {
+      const tk = ticks[selected];
+      let txt = `${formatNumber(tk.year)} · ${t(tk.hit ? 'explorer.hit' : 'explorer.miss')}`;
+      if (tk.share != null) txt += ` · ${formatPct(tk.share, 0)}`;
+      readout.textContent = txt;
+    };
+    const repaint = () => {
+      stripBox.textContent = '';
+      const narrow = section.clientWidth > 0 && section.clientWidth < 620;
+      if (narrow && ticks.length > 40) {
+        const half = Math.ceil(ticks.length / 2);
+        const parts = [ticks.slice(0, half), ticks.slice(half)];
+        let offset = 0;
+        for (const part of parts) {
+          const off = offset;
+          stripBox.append(renderStrip(part, vkey, (i) => { selected = off + i; repaint(); }, selected - off));
+          offset += part.length;
+        }
+      } else {
+        stripBox.append(renderStrip(ticks, vkey, (i) => { selected = i; repaint(); }, selected));
+      }
+      showReadout();
+    };
+    repaint();
+  }).catch(() => {
+    stripBox.textContent = '';
+    stripBox.append(el('p', 'xblocks-caption', t('explorer.noYearly')));
+  });
+
+  return section;
+}

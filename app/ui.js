@@ -4,6 +4,7 @@
 import { t, placeName, placeIds, getLang, isRTL, formatNumber, formatPct } from './i18n.js';
 import { buildExplorePanel } from './explore.js';
 import { buildCompareSection } from './compare.js';
+import { buildExplorerSection } from './explorer.js';
 
 // Per-language proverb text (strict purity: one language only in main view)
 const provText = (claim) => (getLang() === 'ar' ? claim.text_ar : claim.text_en);
@@ -253,6 +254,13 @@ export function renderClaim(container, ctx) {
   // city verdicts reveal together. Bet state is never re-asked on switch.
   const cmp = buildCompareSection(claim, interp, effPlace, verdicts, bet);
   if (cmp) container.append(cmp);
+
+  // Evidence Explorer (Muse P1 spec §2) — only after the bet, same no-leak
+  // rule as the playground: the exhibits reveal the verdict's numbers.
+  if (bet && v) {
+    const expl = buildExplorerSection({ claim, interp, place: effPlace, v });
+    if (expl) container.append(expl);
+  }
 
   // Exploratory thresholds playground (R8/R15) — only after the bet is
   // placed, so it never leaks the verdict direction; never touches the
