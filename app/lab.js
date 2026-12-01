@@ -29,13 +29,13 @@ Object.assign(translations.ar, {
 
 Object.assign(translations.en, {
   'lab.hint.1': 'State exactly what the saying means: which place, which measure and which threshold, so it can be checked against the weather record.',
-  'lab.hint.2': 'Before any result is shown, record what you expect, so you can compare your guess with the outcome instead of explaining it away afterwards.',
+  'lab.hint.2': 'Before you can run anything, say whether you expect the event more often than not, less often than not, or that you are not sure, so you can compare your guess with the result instead of explaining it away afterwards.',
   'lab.hint.3': 'Locking records on this device the definition you chose before you see a number. It is a local record, not formal pre-registration.',
   'lab.hint.4': 'This runs your definition against the daily weather record and shows the hit rate, a reference rate and a 95% interval.',
 });
 Object.assign(translations.ar, {
   'lab.hint.1': 'حدّد بدقة ماذا يعني المثل: أي مدينة وأي مقياس وأي حد، ليمكن فحصه على سجل الطقس.',
-  'lab.hint.2': 'قبل ظهور أي نتيجة، سجّل ما تتوقعه، لتقارن توقعك بالنتيجة بدل أن تبرّره لنفسك بعد ظهورها.',
+  'lab.hint.2': 'قبل أن تتمكن من التشغيل، قل هل تتوقع وقوع الحدث في أغلب السنوات أم في أقل من نصفها أم لست متأكدًا، لتقارن توقعك بالنتيجة بدل أن تبرّره لنفسك بعد ظهورها.',
   'lab.hint.3': 'القفل يسجّل على هذا الجهاز التعريف الذي اخترته قبل أن ترى أي رقم. وهو سجل محلي وليس تسجيلًا مسبقًا رسميًا.',
   'lab.hint.4': 'يشغّل تعريفك على سجل الطقس اليومي ويعرض نسبة الإصابة ومعدلًا مرجعيًا وفاصل ثقة ٩٥٪.',
 });
