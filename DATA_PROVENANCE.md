@@ -65,3 +65,7 @@ separately versioned dataset — never a silent swap.
 ERA5 grid cells are ~25 km: values represent grid-cell averages, not a
 point station. Alexandria's cell includes marine influence; Aswan's
 precipitation is near zero year-round, which the C2 verdicts reflect.
+
+## Checksums and manifest (added 2026-12-01)
+
+`data/MANIFEST.json` (written by `scripts/make_manifest.py`) lists the SHA-256, size, metadata and missing-value counts of every frozen data file. `tests/phase1_integrity.test.js` fails if any data file changes. All five files have 27,759 daily values per variable and zero missing values. The manifest identifies what the verdicts were computed from. It does not close the Aswan refetch gap above: the original pull parameters are still not fully recoverable.

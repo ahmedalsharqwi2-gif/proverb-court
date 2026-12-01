@@ -94,3 +94,52 @@ and report results against that declared bar.
 Egyptian verdicts are additionally reported in three 25-Coptic-year blocks
 (1667-1691 / 1692-1716 / 1717-1741 A.M.) with overlapping intervals; no trend
 over time is claimed when the block intervals overlap (they do, everywhere).
+
+## Supplementary baselines and dependence checks (added 2026-12-01, after the frozen verdicts)
+
+These checks were added after the verdicts were frozen. They do not change any published
+verdict. Scripts: `scripts/seasonal_baseline.mjs`, `validation/supplementary.py`. Outputs:
+`validation/seasonal_baseline.json`, `validation/supplementary.json`. Pinned by
+`tests/phase1_integrity.test.js`.
+
+**Which baseline answers which question.**
+- Uniform random reference (1/12 = 8.3%): "is the proverb's month picked more often than a month
+  drawn at random?" It is a reference, not evidence of predictive skill.
+- Seasonal climatological forecast (new): "does the proverb tell us more than the historical
+  record of which month usually wins?" Computed leave-one-year-out: for each year, the forecast
+  is the month that won most often in the other 74 years.
+
+**C1 (Touba coldest month).** The climatological forecast is Touba itself in all three
+cities, and it scores exactly the proverb's rate (Cairo 53/75 = 70.7%, Alexandria 50/75,
+Aswan 47/75). So the proverb names the climatologically coldest month. That is a correct
+statement of the seasonal cycle, not a prediction that beats climatology. Neighbouring
+months do win: in Cairo Kiahk wins in 15 of 75 years and Amshir in 7; in Aswan Kiahk wins in 22.
+
+**C2-a (Amshir most gale days).** Amshir tops the gale-day ranking in 13/75 (Cairo), 11/75
+(Alexandria) and 2/75 (Aswan) years. Ties for first are not hits (the frozen strict rule).
+In Cairo the month that wins most often is Baramhat (22/75); Amshir is second at 13. The
+climatological forecast (Baramhat) scores 29.3% in Cairo, above Amshir's 17.3%.
+
+**G1 overlap.** The frozen G1 comparison sets the 24 trigger years (0 hits) against the base
+rate over all 76 years (6 hits), so the trigger years sit inside the reference. A disjoint
+comparison, trigger years vs the 52 non-trigger years, gives 0/24 vs 6/52 (11.5%): difference
+-11.5 points, Newcombe 95% interval [-23.0, +3.6], Fisher exact p = 0.17. The interval still
+includes zero, so the verdict stays INCONCLUSIVE. Inconclusive means the data cannot settle
+the saying, not that it is false.
+
+**Temporal dependence.** Lag-1 autocorrelation of the yearly hit series is small (C1 Cairo
+-0.21, Alexandria -0.01, Aswan -0.24; C2 Cairo -0.12). A moving-block bootstrap (block length
+5, 4000 resamples, fixed seed) gives intervals close to the Wilson intervals (C1 Cairo
+[62.7, 78.7] vs Wilson [59.6, 79.8]). The iid assumption is not obviously harmful here, but 75
+years is a short record and trends (for example warming) are not modelled.
+
+**Multiple comparisons.** The release reports 15 numeric verdict entries. Verdicts use fixed
+decision rules on 95% intervals rather than p-value thresholds. At a 5% per-entry error rate
+about 0.8 entries could be mis-flagged by chance; a Bonferroni-equivalent per-entry level
+would be 0.0033. Readers should treat single entries as descriptive.
+
+**Reference implementation cross-check.** Against SciPy 1.15.3: Student-t 0.975 quantile max
+abs error 2.6e-10 over 14 degrees of freedom; Welch interval and degrees of freedom max abs
+error 2e-14; Wilson intervals for the 12 rate entries max abs error 2.1e-6 (JS uses z = 1.96,
+SciPy 1.959964). Newcombe has no SciPy implementation; it is checked by hand formula in
+`validation/validate.py` and in `supplementary.py`.

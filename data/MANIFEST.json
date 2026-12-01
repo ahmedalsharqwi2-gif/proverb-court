@@ -1,0 +1,321 @@
+{
+ "generated_by": "scripts/make_manifest.py",
+ "note": "Checksums of the FROZEN committed data files. They identify exactly what every verdict was computed from. The original pull parameters are not fully recoverable (see DATA_PROVENANCE.md, \"Known provenance gap\"); this manifest does not claim they are.",
+ "source": "ERA5 reanalysis via Open-Meteo Historical Weather API (archive-api.open-meteo.com/v1/archive), CC BY 4.0 attribution",
+ "files": {
+  "alexandria.json": {
+   "sha256": "f66bb208397de135ac68658291c3c19abb074db150be58fdf8e8bfabe6427605",
+   "bytes": 815425,
+   "meta": {
+    "place": "alexandria",
+    "lat": 31.0,
+    "lon": 30.0,
+    "tz": "Africa/Cairo",
+    "model": "era5",
+    "grid": "0.25deg",
+    "start": "1950-01-01",
+    "n": 27759,
+    "units": {
+     "tmin": "C",
+     "tmax": "C",
+     "gust": "km/h",
+     "wind": "km/h",
+     "precip": "mm",
+     "sun": "h"
+    }
+   },
+   "variables": {
+    "tmin": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.9,
+     "max": 26.8
+    },
+    "tmax": {
+     "length": 27759,
+     "missing": 0,
+     "min": 8.8,
+     "max": 44.3
+    },
+    "gust": {
+     "length": 27759,
+     "missing": 0,
+     "min": 12.6,
+     "max": 105.8
+    },
+    "wind": {
+     "length": 27759,
+     "missing": 0,
+     "min": 6.2,
+     "max": 51.1
+    },
+    "precip": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.0,
+     "max": 32.2
+    },
+    "sun": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.0,
+     "max": 14.0
+    }
+   }
+  },
+  "aswan.json": {
+   "sha256": "b61fa4104076abc4bf80dd4051295383095e5d468f30b93cf4b3b7b2f3edaeb1",
+   "bytes": 823379,
+   "meta": {
+    "place": "aswan",
+    "lat": 24.0,
+    "lon": 33.0,
+    "tz": "Africa/Cairo",
+    "model": "era5",
+    "grid": "0.25deg",
+    "start": "1950-01-01",
+    "n": 27759,
+    "units": {
+     "tmin": "C",
+     "tmax": "C",
+     "gust": "km/h",
+     "wind": "km/h",
+     "precip": "mm",
+     "sun": "h"
+    }
+   },
+   "variables": {
+    "tmin": {
+     "length": 27759,
+     "missing": 0,
+     "min": 2.7,
+     "max": 35.6
+    },
+    "tmax": {
+     "length": 27759,
+     "missing": 0,
+     "min": 13.5,
+     "max": 48.7
+    },
+    "gust": {
+     "length": 27759,
+     "missing": 0,
+     "min": 14.4,
+     "max": 73.8
+    },
+    "wind": {
+     "length": 27759,
+     "missing": 0,
+     "min": 6.9,
+     "max": 49.1
+    },
+    "precip": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.0,
+     "max": 68.9
+    },
+    "sun": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.0,
+     "max": 12.97
+    }
+   }
+  },
+  "cairo.json": {
+   "sha256": "86d26e813a53e1c2249e99fb65814d7dd9b6d2e1ccc32dc3096b225cfb773e24",
+   "bytes": 814574,
+   "meta": {
+    "place": "cairo",
+    "lat": 30.0,
+    "lon": 31.25,
+    "tz": "Africa/Cairo",
+    "model": "era5",
+    "grid": "0.25deg",
+    "start": "1950-01-01",
+    "n": 27759,
+    "units": {
+     "tmin": "C",
+     "tmax": "C",
+     "gust": "km/h",
+     "wind": "km/h",
+     "precip": "mm",
+     "sun": "h"
+    }
+   },
+   "variables": {
+    "tmin": {
+     "length": 27759,
+     "missing": 0,
+     "min": -0.9,
+     "max": 29.4
+    },
+    "tmax": {
+     "length": 27759,
+     "missing": 0,
+     "min": 8.7,
+     "max": 47.1
+    },
+    "gust": {
+     "length": 27759,
+     "missing": 0,
+     "min": 12.2,
+     "max": 93.2
+    },
+    "wind": {
+     "length": 27759,
+     "missing": 0,
+     "min": 5.5,
+     "max": 47.2
+    },
+    "precip": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.0,
+     "max": 44.0
+    },
+    "sun": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.0,
+     "max": 13.93
+    }
+   }
+  },
+  "london.json": {
+   "sha256": "31b8d13b53e71fb07791b1c3dc94405c768b74a58374223aed5f875c0e5c0bcf",
+   "bytes": 1559344,
+   "meta": {
+    "place": "london",
+    "lat": 51.5,
+    "lon": -0.25,
+    "tz": "UTC",
+    "model": "era5",
+    "grid": [
+     51.5,
+     -0.25
+    ],
+    "start": "1950-01-01",
+    "n": 27759,
+    "units": {
+     "tmin": "C",
+     "tmax": "C",
+     "gust": "km/h",
+     "wind": "km/h",
+     "wdir": "deg",
+     "precip": "mm",
+     "sun": "s"
+    }
+   },
+   "variables": {
+    "date": {
+     "length": 27759,
+     "missing": 0
+    },
+    "tmin": {
+     "length": 27759,
+     "missing": 0,
+     "min": -15.3,
+     "max": 20.6
+    },
+    "tmax": {
+     "length": 27759,
+     "missing": 0,
+     "min": -6.2,
+     "max": 37.7
+    },
+    "gust": {
+     "length": 27759,
+     "missing": 0,
+     "min": 8.6,
+     "max": 131.0
+    },
+    "wind": {
+     "length": 27759,
+     "missing": 0,
+     "min": 3.6,
+     "max": 65.1
+    },
+    "wdir": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0,
+     "max": 360
+    },
+    "precip": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.0,
+     "max": 39.9
+    },
+    "sun": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.0,
+     "max": 57600.0
+    }
+   }
+  },
+  "winchester.json": {
+   "sha256": "b2bd78c85c77b29f1c1a90be82510f40b2fe16c700f3c64dbb2b9c866e2ac3c0",
+   "bytes": 785193,
+   "meta": {
+    "place": "winchester",
+    "lat": 51.0,
+    "lon": -1.25,
+    "tz": "Europe/London",
+    "model": "era5",
+    "grid": "0.25deg",
+    "start": "1950-01-01",
+    "n": 27759,
+    "units": {
+     "tmin": "C",
+     "tmax": "C",
+     "gust": "km/h",
+     "wind": "km/h",
+     "precip": "mm",
+     "sun": "h"
+    }
+   },
+   "variables": {
+    "tmin": {
+     "length": 27759,
+     "missing": 0,
+     "min": -14.7,
+     "max": 20.4
+    },
+    "tmax": {
+     "length": 27759,
+     "missing": 0,
+     "min": -6.8,
+     "max": 33.9
+    },
+    "gust": {
+     "length": 27759,
+     "missing": 0,
+     "min": 10.1,
+     "max": 137.9
+    },
+    "wind": {
+     "length": 27759,
+     "missing": 0,
+     "min": 3.8,
+     "max": 68.5
+    },
+    "precip": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.0,
+     "max": 70.6
+    },
+    "sun": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.0,
+     "max": 16.0
+    }
+   }
+  }
+ }
+}

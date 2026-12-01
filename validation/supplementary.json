@@ -1,0 +1,163 @@
+{
+ "t_quantile_max_abs_err": 2.5852742169263365e-10,
+ "welch": {
+  "js": [
+   0.37455380473855043,
+   1.2621128619281181,
+   19.45647466273474
+  ],
+  "scipy": [
+   0.37455380473857064,
+   1.262112861928098,
+   19.45647466273474
+  ]
+ },
+ "welch_max_abs_err": 2.020605904817785e-14,
+ "wilson_entries_checked": 12,
+ "wilson_max_abs_err": 2.1351185004458983e-06,
+ "G1_disjoint": {
+  "trigger": [
+   0,
+   24
+  ],
+  "non_trigger": [
+   6,
+   52
+  ],
+  "diff": -0.11538461538461539,
+  "newcombe95": [
+   -0.2297166434490211,
+   0.03564262012957284
+  ],
+  "fisher_two_sided_p": 0.16829923336011052,
+  "frozen_vs_all_years_base": [
+   -0.1617293519363121,
+   0.06536088987795002
+  ],
+  "note": "Frozen verdict compares the trigger years with the base rate over ALL 76 years, which includes the trigger years themselves. The disjoint comparison removes that overlap."
+ },
+ "dependence": {
+  "C1/C1-a/cairo": {
+   "n": 75,
+   "hit_rate": 0.7066666666666667,
+   "lag1_autocorr": -0.21269175133708787,
+   "block_bootstrap_L5_95": [
+    0.6266666666666667,
+    0.7866666666666666
+   ],
+   "wilson95": [
+    0.5955955483261394,
+    0.7975985967809675
+   ]
+  },
+  "C1/C1-a/alexandria": {
+   "n": 75,
+   "hit_rate": 0.6666666666666666,
+   "lag1_autocorr": -0.006598288790738674,
+   "block_bootstrap_L5_95": [
+    0.5733333333333334,
+    0.7733333333333333
+   ],
+   "wilson95": [
+    0.5541742611414866,
+    0.7629177913642449
+   ]
+  },
+  "C1/C1-a/aswan": {
+   "n": 75,
+   "hit_rate": 0.6266666666666667,
+   "lag1_autocorr": -0.24404271699020172,
+   "block_bootstrap_L5_95": [
+    0.5333333333333333,
+    0.72
+   ],
+   "wilson95": [
+    0.513549651144567,
+    0.7274403087597889
+   ]
+  },
+  "C2/C2-a/cairo": {
+   "n": 75,
+   "hit_rate": 0.17333333333333334,
+   "lag1_autocorr": -0.11979823455233299,
+   "block_bootstrap_L5_95": [
+    0.09333333333333334,
+    0.2536666666666679
+   ],
+   "wilson95": [
+    0.10419146268357259,
+    0.27430811440519387
+   ]
+  },
+  "C2/C2-a/alexandria": {
+   "n": 75,
+   "hit_rate": 0.14666666666666667,
+   "lag1_autocorr": -0.17460317460317465,
+   "block_bootstrap_L5_95": [
+    0.08,
+    0.21333333333333335
+   ],
+   "wilson95": [
+    0.08391717009472585,
+    0.2438476785931236
+   ]
+  },
+  "C2/C2-a/aswan": {
+   "n": 75,
+   "hit_rate": 0.02666666666666667,
+   "lag1_autocorr": -0.02777777777777776,
+   "block_bootstrap_L5_95": [
+    0.0,
+    0.05333333333333334
+   ],
+   "wilson95": [
+    0.0073436890061313945,
+    0.09211488187759148
+   ]
+  },
+  "C3/C3-a/cairo": {
+   "n": 75,
+   "hit_rate": 1.0,
+   "lag1_autocorr": null,
+   "block_bootstrap_L5_95": [
+    1.0,
+    1.0
+   ],
+   "wilson95": [
+    0.9512761575171942,
+    1.0
+   ]
+  },
+  "C3/C3-a/alexandria": {
+   "n": 75,
+   "hit_rate": 1.0,
+   "lag1_autocorr": null,
+   "block_bootstrap_L5_95": [
+    1.0,
+    1.0
+   ],
+   "wilson95": [
+    0.9512761575171942,
+    1.0
+   ]
+  },
+  "C3/C3-a/aswan": {
+   "n": 75,
+   "hit_rate": 1.0,
+   "lag1_autocorr": null,
+   "block_bootstrap_L5_95": [
+    1.0,
+    1.0
+   ],
+   "wilson95": [
+    0.9512761575171942,
+    1.0
+   ]
+  }
+ },
+ "multiple_comparisons": {
+  "numeric_verdict_entries": 15,
+  "bonferroni_alpha_per_entry": 0.0033333333333333335,
+  "note": "Verdicts use fixed decision rules on 95% intervals, not p-value thresholds. Reading all entries together, a 5% per-entry error rate would be expected to mis-flag roughly 0.8 entries by chance alone; the Bonferroni-equivalent per-entry level would be 0.0033."
+ }
+}
