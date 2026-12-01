@@ -3,6 +3,7 @@
 import { t, setLang, getLang, applyDocumentLang, onLangChange, placeIds } from './i18n.js';
 import { renderHome, renderClaim } from './ui.js';
 import { renderLab, setLabFromParams, labParams } from './lab.js';
+import { renderChallenge } from './challenge.js';
 import { renderCalendar, calendarParams, setCalendarFromParams } from './calendar.js';
 import './ar_overrides.js';
 
@@ -54,6 +55,7 @@ function readHash() {
   const lg = h.get('lang');
   if (lg === 'en' || lg === 'ar') setLang(lg);
   if (h.get('screen') === 'lab') { state.screen = 'lab'; setLabFromParams(h); }
+  if (h.get('screen') === 'challenge') state.screen = 'challenge';
   if (h.get('screen') === 'calendar') { state.screen = 'calendar'; setCalendarFromParams(h); }
   const cid = h.get('claim');
   if (cid && CLAIM_IDS.includes(cid)) {
@@ -79,6 +81,8 @@ function writeHash() {
   if (state.screen === 'lab') {
     p.set('screen', 'lab');
     for (const [k, v] of labParams()) p.set(k, v);
+  } else if (state.screen === 'challenge') {
+    p.set('screen', 'challenge');
   } else if (state.screen === 'calendar') {
     p.set('screen', 'calendar');
     for (const [k, v] of calendarParams()) p.set(k, v);
@@ -97,13 +101,16 @@ function homeEl()   { return document.getElementById('screen-home'); }
 function claimEl()  { return document.getElementById('screen-claim'); }
 function labEl()    { return document.getElementById('screen-lab'); }
 function calEl()    { return document.getElementById('screen-calendar'); }
+function chEl()     { return document.getElementById('screen-challenge'); }
 
 function rerender() {
-  const other = state.screen === 'lab' || state.screen === 'calendar';
+  const other = state.screen === 'lab' || state.screen === 'calendar' || state.screen === 'challenge';
   const claim = other ? null : claims.find(c => c.id === state.claimId);
-  document.body.dataset.screen = state.screen === 'lab' ? 'lab' : (state.screen === 'calendar' ? 'calendar' : (claim ? 'claim' : 'home'));
+  document.body.dataset.screen = state.screen === 'lab' ? 'lab' : (state.screen === 'calendar' ? 'calendar' : (state.screen === 'challenge' ? 'challenge' : (claim ? 'claim' : 'home')));
   labEl().hidden = state.screen !== 'lab';
   calEl().hidden = state.screen !== 'calendar';
+  chEl().hidden = state.screen !== 'challenge';
+  if (state.screen === 'challenge') renderChallenge(chEl(), ctx());
   if (state.screen === 'lab') renderLab(labEl());
   if (state.screen === 'calendar') renderCalendar(calEl(), ctx());
   refreshNav();
@@ -136,6 +143,7 @@ function ctx() {
     },
     actions: {
       refreshCalendar() { rerender(); },
+      refreshChallenge() { rerender(); },
       openClaim(id) {
         state.screen = 'cases';
         state.claimId = id;
@@ -198,11 +206,11 @@ function renderFooter() {
 // ---------- navigation ----------
 
 function refreshNav() {
-  const cur = state.screen === 'lab' ? 'lab' : (state.screen === 'calendar' ? 'calendar' : 'home');
+  const cur = state.screen === 'lab' ? 'lab' : (state.screen === 'calendar' ? 'calendar' : (state.screen === 'challenge' ? 'challenge' : 'home'));
   document.getElementById('site-nav').setAttribute('aria-label', t('nav.label'));
   for (const b of document.querySelectorAll('.nav-link')) {
     const k = b.dataset.nav;
-    b.textContent = k === 'lab' ? t('nav.lab') : (k === 'calendar' ? t('nav.calendar') : t('nav.cases'));
+    b.textContent = k === 'lab' ? t('nav.lab') : (k === 'calendar' ? t('nav.calendar') : (k === 'challenge' ? t('nav.challenge') : t('nav.cases')));
     if (k === cur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   }
 }
@@ -210,6 +218,7 @@ function wireNav() {
   document.getElementById('nav-home').addEventListener('click', () => { state.screen = 'cases'; state.claimId = null; rerender(); window.scrollTo({ top: 0 }); });
   document.getElementById('nav-lab').addEventListener('click', () => { state.screen = 'lab'; rerender(); window.scrollTo({ top: 0 }); });
   document.getElementById('nav-calendar').addEventListener('click', () => { state.screen = 'calendar'; rerender(); window.scrollTo({ top: 0 }); });
+  document.getElementById('nav-challenge').addEventListener('click', () => { state.screen = 'challenge'; rerender(); window.scrollTo({ top: 0 }); });
   window.addEventListener('lab-changed', writeHash);
 }
 

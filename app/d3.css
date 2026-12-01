@@ -70,3 +70,21 @@ html[lang="ar"] .lab-legend { letter-spacing: 0; }
 .cal-saying-en { margin: 0 0 2px; }
 .cal-badge { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--ok-tint); color: var(--ok-ink); }
 .cal-badge-press { background: var(--warn-tint); color: var(--warn-ink); }
+
+/* Belief Challenge */
+.ch-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin: 12px 0; }
+.ch-proverb { font-size: 22px; font-weight: 700; margin: 6px 0 10px; font-family: var(--font-display-en); }
+html[lang="ar"] .ch-proverb { font-family: var(--font-display-ar); }
+.ch-preds { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin: 8px 0; }
+.ch-pred { font: inherit; text-align: start; background: var(--tint); border: 1px solid var(--line); border-radius: 14px; padding: 12px; min-block-size: 64px; cursor: pointer; color: var(--ink); display: flex; flex-direction: column; gap: 2px; }
+.ch-pred:hover { border-color: var(--brand); background: var(--brand-tint); }
+.ch-pred:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ch-pred-name { font-weight: 700; }
+.ch-pred-hint { font-size: 13px; color: var(--ink-2); }
+.ch-sealed { font-size: 13px; color: var(--ink-2); border: 1px dashed var(--line); border-radius: 12px; padding: 8px 12px; }
+.ch-verdict { font-size: 20px; font-weight: 700; margin: 4px 0; }
+.ch-verdict-supported { color: var(--ok-ink); } .ch-verdict-not_supported { color: var(--no-ink); } .ch-verdict-inconclusive, .ch-verdict-not_testable { color: var(--warn-ink); }
+.ch-match { font-weight: 600; }
+.ch-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.ch-list { padding-inline-start: 20px; display: grid; gap: 12px; }
+.ch-concepts { margin-top: 16px; }
