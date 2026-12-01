@@ -16,8 +16,8 @@ test('EN: mixed verdicts name both groups', () => {
 
 test('AR: mixed verdicts name both groups in Arabic only', () => {
   const s = compareTakeaway(ROWS3, 'ar');
-  assert.ok(s.includes('بيثبت في القاهرة'), s);
-  assert.ok(s.includes('مش بيثبت في أسوان'), s);
+  assert.ok(s.includes('مدعوم في القاهرة'), s);
+  assert.ok(s.includes('وغير مدعوم في أسوان'), s);
   assert.ok(!/[A-Za-z]/.test(s), 'no Latin letters');
   assert.ok(!/[0-9]/.test(s), 'no ASCII digits');
 });
@@ -44,13 +44,13 @@ test('AR: no-data city is named', () => {
   ];
   const s = compareTakeaway(rows, 'ar');
   assert.ok(s.includes('أسوان'), s);
-  assert.ok(s.includes('مفيش بيانات'), s);
+  assert.ok(s.includes('لا توجد بيانات كافية'), s);
 });
 
 test('AR: all-fail starts without a conjunction', () => {
   const rows = ROWS3.map(r => ({ ...r, verdictKey: 'not_supported' }));
   const s = compareTakeaway(rows, 'ar');
-  assert.ok(s.startsWith('مش بيثبت في'), s);
+  assert.ok(s.startsWith('غير مدعوم في'), s);
 });
 
 import { cmpStats, mapPoints } from '../app/compare.js';

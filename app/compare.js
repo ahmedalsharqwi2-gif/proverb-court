@@ -97,11 +97,13 @@ export function compareTakeaway(rows, lang) {
 
   const parts = [];
   if (lang === 'ar') {
-    if (holds.length) parts.push(`بيثبت في ${join(holds)}`);
-    if (fails.length) parts.push(`${parts.length ? 'و' : ''}مش بيثبت في ${join(fails)}`);
-    if (undecided.length) parts.push(`${parts.length ? 'و' : ''}البيانات مش حاسمة في ${join(undecided)}`);
-    if (nodata.length) parts.push(`— ${join(nodata)}: مفيش بيانات كفاية`);
-    return parts.length ? parts.join(' ') + '.' : '';
+    const w = () => (parts.length ? 'و' : '');
+    if (holds.length) parts.push(`${w()}مدعوم في ${join(holds)}`);
+    if (fails.length) parts.push(`${w()}غير مدعوم في ${join(fails)}`);
+    if (undecided.length) parts.push(`${w()}الحكم غير حاسم في ${join(undecided)}`);
+    let out = parts.join(' ');
+    if (nodata.length) out += (out ? '. ' : '') + `${join(nodata)}: لا توجد بيانات كافية`;
+    return out ? out + '.' : '';
   }
   if (holds.length) parts.push(`Holds in ${join(holds)}`);
   if (fails.length) parts.push(`doesn't hold in ${join(fails)}`);

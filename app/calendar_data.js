@@ -24,7 +24,7 @@ export const SAYINGS = {
     { ar: 'توت يقول للحر موت', en: 'Tout says to the heat: die.', status: 'PRESS', src: 'nma' },
   ],
   2: [
-    { ar: 'بابة خُشّ واقفل البوابة', en: 'In Baba, go inside and pull the latch.', status: 'DOC', src: 'cce' },
+    { ar: 'بابة خُشّ واقفل الدرابة', en: 'In Baba, go inside and close up against the cold.', status: 'DOC', src: 'cce' },
     { ar: 'إن صحّ زرع بابة يبقى رزق الغلابة', en: "If Baba's sowing comes good, it is the poor man's living.", status: 'PRESS', src: 'ahram', variantOf: 'baba' },
     { ar: 'إن شحّ زرع بابة غلب القوم النهابة', en: "If Baba's sowing is scarce, the marauders overcome the people.", status: 'DOC', src: 'cce', recon: true, variantOf: 'baba' },
   ],
