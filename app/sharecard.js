@@ -140,7 +140,7 @@ export function shareCardSVG(o) {
   const xStart = rtl ? MR : ML;
   const xEnd = rtl ? ML : MR;
   const aStart = rtl ? 'end' : 'start';
-  const aEnd = rtl ? 'end' : 'start';
+  const aEnd = rtl ? 'start' : 'end';
 
   // header
   const headY = story ? 268 : 148;
@@ -176,16 +176,19 @@ export function shareCardSVG(o) {
   const bigSize = story ? 144 : 120;
   const bigX = rtl ? MR - 70 : ML + 70;
   g += `<text x="${bigX}" y="${spY + spH / 2 + bigSize * 0.18}" font-family="${ui}" font-weight="700" font-size="${bigSize}" fill="${vColor}" text-anchor="${aStart}">${esc(hl.big)}</text>`;
-  const subX = rtl ? ML + 70 : MR - 70;
-  g += `<text x="${subX}" y="${spY + spH / 2 - 14}" font-family="${ui}" font-size="34" fill="${C.ink}" text-anchor="${aEnd}">${esc(hl.sub1)}</text>`;
-  g += `<text x="${subX}" y="${spY + spH / 2 + 44}" font-family="${ui}" font-size="34" fill="${C.ink}" text-anchor="${aEnd}">${esc(hl.sub2)}</text>`;
+  // subs sit beside the big number, clear of the stamp zone at the panel's end
+  const subX = rtl ? MR - 320 : ML + 320;
+  g += `<text x="${subX}" y="${spY + spH / 2 - 14}" font-family="${ui}" font-size="34" fill="${C.ink}" text-anchor="${aStart}" direction="${rtl ? 'rtl' : 'ltr'}">${esc(hl.sub1)}</text>`;
+  g += `<text x="${subX}" y="${spY + spH / 2 + 44}" font-family="${ui}" font-size="34" fill="${C.ink}" text-anchor="${aStart}" direction="${rtl ? 'rtl' : 'ltr'}">${esc(hl.sub2)}</text>`;
 
   // stamp
   if (story) {
     // 360px stamp, centered, overlapping the stats panel's top edge by 60px
     g += stampSvg(W / 2, spY - 120, 360, v.interval_verdict_key || v.verdict_key, lang, rtl ? 8 : -8);
   } else {
-    const cx = rtl ? ML + 84 : MR - 84;
+    // 300px stamp on the stats panel's top-end corner, 40px up, 24px bleed
+    // toward the end — kept fully inside the canvas
+    const cx = rtl ? ML + 150 - 24 : MR - 150 + 24;
     g += stampSvg(cx, spY - 40, 300, v.interval_verdict_key || v.verdict_key, lang, rtl ? 8 : -8);
   }
 
