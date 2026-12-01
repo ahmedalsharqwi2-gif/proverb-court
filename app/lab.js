@@ -27,6 +27,19 @@ Object.assign(translations.ar, {
   'lab.era.a': '{a}–{b}',
 });
 
+Object.assign(translations.en, {
+  'lab.hint.1': 'State exactly what the saying means: which place, which measure and which threshold, so it can be checked against the weather record.',
+  'lab.hint.2': 'Before any result is shown, record what you expect, so you can compare your guess with the outcome instead of explaining it away afterwards.',
+  'lab.hint.3': 'Locking records on this device the definition you chose before you see a number. It is a local record, not formal pre-registration.',
+  'lab.hint.4': 'This runs your definition against the daily weather record and shows the hit rate, a reference rate and a 95% interval.',
+});
+Object.assign(translations.ar, {
+  'lab.hint.1': 'حدّد بدقة ماذا يعني المثل: أي مدينة وأي مقياس وأي حد، ليمكن فحصه على سجل الطقس.',
+  'lab.hint.2': 'قبل أن تظهر أي نتيجة، سجّل ما تتوقعه، لتقارن توقعك بالنتيجة بدل أن تبرّره بعد ظهورها.',
+  'lab.hint.3': 'القفل يسجّل على هذا الجهاز التعريف الذي اخترته قبل أن ترى أي رقم. وهو سجل محلي وليس تسجيلًا مسبقًا رسميًا.',
+  'lab.hint.4': 'يشغّل هذا تعريفك على سجل الطقس اليومي ويعرض نسبة الإصابة ومعدلًا مرجعيًا وفاصل ثقة ٩٥٪.',
+});
+
 const STORE_KEY = 'pc.lab.saved.v1';
 const seriesCache = new Map();
 function getSeries(place) {
@@ -195,6 +208,7 @@ export function renderLab(container) {
   // 1 formulate
   const f1 = el('fieldset', 'lab-set');
   f1.appendChild(el('legend', 'lab-legend', t('lab.step1')));
+  f1.appendChild(el('p', 'lab-hint', t('lab.hint.1')));
   const grid = el('div', 'lab-grid');
   grid.appendChild(field(t('lab.template'), select('lab-template', ['rank', 'vs_prev', 'frequency', 'conditional'].map((k) => [k, t('lab.tpl.' + k)]), draft.template, (v, id) => edit((d) => { d.template = v; if (v === 'vs_prev') d.stat = 'mean'; }, id)), 'lab-template'));
   grid.appendChild(field(t('lab.place'), select('lab-place', PLACES.map((p) => [p, placeName(p)]), draft.place, (v, id) => edit((d) => { d.place = v; }, id)), 'lab-place'));
@@ -254,6 +268,7 @@ export function renderLab(container) {
   // 2 predict
   const f2 = el('fieldset', 'lab-set');
   f2.appendChild(el('legend', 'lab-legend', t('lab.step2')));
+  f2.appendChild(el('p', 'lab-hint', t('lab.hint.2')));
   f2.appendChild(el('p', 'lab-small', t('lab.predict.q')));
   const pr = el('div', 'lab-radios', null, { role: 'radiogroup', 'aria-label': t('lab.predict.q') });
   for (const k of ['yes', 'no', 'unsure']) {
@@ -270,6 +285,7 @@ export function renderLab(container) {
   // 3 lock
   const f3 = el('fieldset', 'lab-set');
   f3.appendChild(el('legend', 'lab-legend', t('lab.step3')));
+  f3.appendChild(el('p', 'lab-hint', t('lab.hint.3')));
   const canon = v.ok ? canonicalSpec(v.spec) : null;
   const lockBtn = el('button', 'btn lab-btn-secondary', t('lab.lock'), { type: 'button', id: 'lab-lock' });
   lockBtn.disabled = !v.ok || (canon && ST.seen.has(canon)) || (ST.lock && ST.lock.canon === canon);
@@ -286,6 +302,7 @@ export function renderLab(container) {
   // 4 run
   const f4 = el('fieldset', 'lab-set');
   f4.appendChild(el('legend', 'lab-legend', t('lab.step4')));
+  f4.appendChild(el('p', 'lab-hint', t('lab.hint.4')));
   const run = el('button', 'btn btn-gold lab-run', ST.busy ? t('lab.running') : t('lab.run'), { type: 'button', id: 'lab-run' });
   run.disabled = !v.ok || ST.busy;
   run.addEventListener('click', async () => {
