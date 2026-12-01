@@ -31,7 +31,7 @@ Object.assign(translations.ar, {
   'compare.nlabel': 'العدد: ',
   'compare.interval': 'فاصل الثقة ٩٥٪',
   'compare.chance': 'نسبة الصدفة',
-  'compare.diff': 'المرصود ناقص المتوقع بالصدفة (وصفي، دون اختبار دلالة)',
+  'compare.diff': 'المرصود مطروحًا منه المتوقع بالصدفة (وصفي، دون اختبار للدلالة الإحصائية)',
   'compare.pts': 'نقطة مئوية',
   'compare.caveat': 'كل مدينة تُختبر على حدة بالتعريف نفسه. هذه نتائج متجاورة، وليست اختبارًا لوجود فرق بين المدن: فالفجوة بين مدينتين قد تكون صدفة، ولا يُجرى هنا أي اختبار دلالة بين المدن. البيانات إعادة تحليل على شبكة خشنة، وليست سجلات محطات.',
   'compare.why': 'لا يفسّر التطبيق لماذا تختلف الأحكام بين الأماكن. المدن تختلف في الساحل والصحراء وخط العرض، لكن هذه المقارنة لا تقول أيّها يؤثر، إن كان أيٌّ منها يؤثر.',
@@ -167,10 +167,11 @@ export function buildCompareSection(claim, interp, currentPlace, verdicts, bet) 
     if (map) section.append(map);
   }
 
-  const tone = takeawayTone(rows);
-  const takeaway = el('p', 'takeaway takeaway-' + tone, compareTakeaway(rows, lang));
-  section.append(takeaway);
+  // The takeaway names verdicts, so it stays sealed until the bet, like the city cards.
   if (bet) {
+    const tone = takeawayTone(rows);
+    const takeaway = el('p', 'takeaway takeaway-' + tone, compareTakeaway(rows, lang));
+    section.append(takeaway);
     section.append(el('p', 'compare-caveat', t('compare.caveat')));
     section.append(el('p', 'compare-caveat', t('compare.why')));
   }
@@ -224,7 +225,7 @@ function cityCard(row, bet, index, active) {
   const add = (k, val) => { dl.append(el('dt', null, t(k)), el('dd', null, val)); };
   add('compare.interval', `${formatPct(st.lo, 0)}–${formatPct(st.hi, 0)}`);
   add('compare.chance', formatPct(st.chance, 1));
-  add('compare.diff', `\u200E${st.diffPts > 0 ? '+' : (st.diffPts < 0 ? '−' : '')}${formatNumber(Math.abs(st.diffPts))}\u200E ${t('compare.pts')}`);
+  add('compare.diff', `\u2066${st.diffPts > 0 ? '+' : (st.diffPts < 0 ? '−' : '')}${formatNumber(Math.abs(st.diffPts))}\u2069 ${t('compare.pts')}`);
   card.append(dl);
   card.append(el('p', 'city-n', t('compare.nlabel') + formatNumber(v.n) + ' ' + t('compare.years')));
   return card;

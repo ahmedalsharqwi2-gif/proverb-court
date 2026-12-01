@@ -42,7 +42,7 @@ Object.assign(translations.en, {
 Object.assign(translations.ar, {
   'atlas.title': 'الأطلس',
   'atlas.intro': 'كل مكان لدى التطبيق بيانات عنه. لا يصبح المكان فعّالًا إلا بعد أن تجتاز بياناته فحوص التغطية والأيام الناقصة. وتُدرج الأماكن الأخرى بوصفها مخططًا لها دون أي أرقام.',
-  'atlas.summary': '{c} أماكن فعّالة في {k} بلدان. و{v} دعاوى لها حكم منشور، و{p} أماكن أخرى مخطط لها.',
+  'atlas.summary': 'الأماكن الفعّالة: {c} في {k} من البلدان. الدعاوى التي لها حكم منشور: {v}. أماكن أخرى مخطط لها: {p}.',
   'atlas.view': 'العرض', 'atlas.list': 'قائمة', 'atlas.map': 'خريطة',
   'atlas.live': 'فعّال', 'atlas.planned': 'مخطط له',
   'atlas.group.live': 'الأماكن الفعّالة', 'atlas.group.planned': 'الأماكن المخطط لها',
@@ -50,25 +50,25 @@ Object.assign(translations.ar, {
   'atlas.row.cases': 'الدعاوى التي لها حكم هنا: {n}',
   'atlas.row.none': 'لا تُختبر أي دعوى هنا بعد',
   'atlas.row.planned': 'مخطط له. لم تُعتمد بياناته بعد، فلا تُعرض أرقام.',
-  'atlas.open': 'افتح الملف',
+  'atlas.open': 'افتح صفحة المكان',
   'atlas.back': 'العودة إلى كل الأماكن',
-  'atlas.mapNote': 'مواضع الأماكن (رسم تخطيطي بخط العرض والطول للشبكة، وليس خريطة أساس). العلامات المصمتة أماكن فعّالة، والعلامات المجوفة المتقطعة مخطط لها.',
+  'atlas.mapNote': 'مواضع الأماكن (رسم تخطيطي بحسب خطي العرض والطول لخلايا الشبكة، وليس خريطة أساس). العلامات الممتلئة أماكن فعّالة، والعلامات المفرغة بخط متقطع أماكن مخطط لها.',
   'atlas.mapLabel': 'خريطة الأماكن الفعّالة والمخطط لها',
-  'atlas.coords': 'مركز خلية الشبكة {lat}، {lon}',
+  'atlas.coords': 'مركز خلية الشبكة: خط العرض {lat}، وخط الطول {lon}',
   'atlas.loading': 'جارٍ تحميل بيانات هذا المكان…',
   'atlas.loadFail': 'تعذّر تحميل بيانات هذا المكان.',
-  'atlas.temp.h': 'الحرارة حسب الشهر',
+  'atlas.temp.h': 'درجة الحرارة حسب الشهر',
   'atlas.temp.cap': 'متوسط العظمى والصغرى اليومية لكل شهر، من {a} إلى {b}.',
   'atlas.temp.sum': 'أدفأ شهر: {wm}، بمتوسط عظمى {wv} درجة مئوية. وأبرد شهر: {cm}، بمتوسط صغرى {cv} درجة مئوية.',
   'atlas.pre.h': 'الأمطار حسب الشهر',
   'atlas.pre.cap': 'متوسط مجموع الأمطار لكل شهر بالملّيمتر، من {a} إلى {b}.',
-  'atlas.pre.sum': 'أكثر الشهور مطرًا: {wm}، بمتوسط {wv} ملم. وأقلها: {dm}، بمتوسط {dv} ملم. ومتوسط المجموع السنوي {yv} ملم.',
-  'atlas.high': 'متوسط العظمى', 'atlas.low': 'متوسط الصغرى', 'atlas.mm': 'ملم',
+  'atlas.pre.sum': 'أكثر الأشهر مطرًا: {wm}، بمتوسط {wv} مم. وأقلها مطرًا: {dm}، بمتوسط {dv} مم. ومتوسط المجموع السنوي {yv} مم.',
+  'atlas.high': 'متوسط العظمى', 'atlas.low': 'متوسط الصغرى', 'atlas.mm': 'مم',
   'atlas.cases.h': 'الدعاوى المختبرة هنا',
   'atlas.cases.none': 'لا تُختبر أي دعوى في هذا المكان بعد.',
   'atlas.cases.fr': 'المثلان الفرنسيان: انظر صفحة فرنسا.',
   'atlas.limits.h': 'حدود البيانات والمصدر',
-  'atlas.limits.b': 'إعادة التحليل ERA5 عبر Open-Meteo، بخلية شبكية نحو ٢٥ كم، وليست سجل محطة. تصف القيم الخلية لا شارعًا بعينه. التغطية من ١٩٥٠ إلى ٢٠٢٥.',
+  'atlas.limits.b': 'إعادة التحليل ERA5 عبر Open-Meteo، بخلية شبكية نحو ٢٥ كم، وليست سجل محطة. القيم تصف خلية الشبكة كلها، لا شارعًا بعينه. التغطية من ١٩٥٠ إلى ٢٠٢٥.',
   'atlas.verdict': 'الحكم',
 });
 
@@ -209,7 +209,7 @@ function cityView(root, ctx) {
   const back = el('button', 'btn', t('atlas.back')); back.type = 'button';
   back.addEventListener('click', () => { ST.city = null; renderAtlas(root, ctx); window.dispatchEvent(new Event('atlas-changed')); });
   box.append(back, el('h2', 'lab-h', `${nm(L)}، ${L.country[getLang()]}`.replace('،', getLang() === 'ar' ? '،' : ',')));
-  box.append(el('p', 'lab-small', fill(t('atlas.coords'), { lat: formatNumber(L.lat), lon: formatNumber(L.lon) }) + '. ' + fill(t('atlas.row.cov'), { a: yr(L.coverage.start), b: yr(L.coverage.end) })));
+  box.append(el('p', 'lab-small', fill(t('atlas.coords'), { lat: '\u2066' + formatNumber(L.lat) + '\u2069', lon: '\u2066' + formatNumber(L.lon) + '\u2069' }) + '. ' + fill(t('atlas.row.cov'), { a: yr(L.coverage.start), b: yr(L.coverage.end) })));
   const slot = el('div'); slot.append(el('p', 'lab-small', t('atlas.loading'))); box.append(slot);
   const lang = getLang();
   loadMonthly(L.id).then((d) => {
