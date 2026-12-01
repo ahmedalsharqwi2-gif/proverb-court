@@ -102,3 +102,6 @@ quota still exhausted, logged per the honesty rule:
 - 157 tests green (was 154).
 If Kiro credits land, these files are ready to be adopted in a real session;
 that session will be logged here the same way.
+
+## 2026-12-01 Cairo — Calendar, Belief Challenge, Classroom mode, D3 re-skin, card generator, fonts, docs (hand work, no Kiro session)
+No Kiro session was run for any of this work. It was written by hand by the Instinct agents with Ahmed's direction and native-Arabic string reviews from Sanad, with the Kiro monthly quota still exhausted. Logged per the honesty rule. The only Kiro CLI sessions on record are the 14 logged above.
