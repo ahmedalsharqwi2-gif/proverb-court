@@ -883,7 +883,7 @@ html[lang="en"] .blocks-title { text-transform: uppercase; letter-spacing: 0.12e
 }
 .city-card.current { border-color: var(--brand); }
 .city-name { margin: 0; font: 700 .9375rem var(--font-ui); color: var(--ink); }
-.stamp-mini { width: 76px; height: 76px; }
+.stamp-mini { position: static; rotate: -6deg; width: 76px; height: 76px; margin: 2px auto 6px; }
 .stamp-mini .stamp-word { font-size: .6rem; letter-spacing: .04em; }
 .stamp-mini .stamp-sub { font-size: .42rem; }
 .city-rate { margin: 0; font: 700 1.625rem var(--font-ui); }
