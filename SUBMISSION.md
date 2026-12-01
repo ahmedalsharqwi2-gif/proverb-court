@@ -79,9 +79,11 @@ open, and a verdict you can audit.
 
 ## What we learned
 
-Pre-registration is a feature, not paperwork: freezing the definitions first
-is what makes "the data rules" mean anything, and it is what let an
-independent pipeline confirm every verdict. Neither novelty claims nor
+Freezing definitions before looking is a feature, not paperwork: it is what
+makes "the data rules" mean anything, and it is what let an independent
+pipeline confirm every verdict. It was done blind for four claims (C3, G1,
+UK1, UK2) and not for C1 and C2, which is disclosed everywhere. It is not
+formal external pre-registration. Neither novelty claims nor
 dialect-fidelity claims survived testing, so the story is pattern + honesty
 architecture + audience, not "never been done."
 
