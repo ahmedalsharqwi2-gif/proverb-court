@@ -1,11 +1,11 @@
 # Test report
 
-Date: 2026-12-01. Branch `dev/spec-final`, deployed to `main`.
+Date: 2026-12-01. Branch `dev/global-expansion`, deployed to `main`.
 
 ## Unit and consistency tests
 
 Command: `node --test tests/*.test.js`
-Result: **215 tests, 23 suites, 215 pass, 0 fail, 0 skipped** (about 3.7 s).
+Result: **230 tests, 23 suites, 230 pass, 0 fail, 0 skipped** (about 2.6 s).
 
 | Area | File | What it checks |
 |---|---|---|
@@ -20,6 +20,10 @@ Result: **215 tests, 23 suites, 215 pass, 0 fail, 0 skipped** (about 3.7 s).
 | Challenge | challenge.test.js | match and uncertainty notes, rule family, class case subset |
 | Cards | sharecard.test.js | card scenes, copy and layout |
 | Language | i18n_purity.test.js | EN has no Arabic, AR has no Latin except ERA5, Open-Meteo, CC BY 4.0 |
+| Bet gate | betgate.test.js | regression: no verdict text, takeaway or Atlas pill renders before the bet |
+| France | fr.test.js, france.test.js | FR-01/FR-03 engine (computus, thresholds) against the frozen definitions; the France screen equals a fresh engine run |
+| Science Lab edge cases | lab_edge.test.js | impossible or ambiguous configurations rejected before running |
+| Places | locations.test.js | location registry in sync with the data files, coordinates and manifest |
 | Android layout | android_review.test.js | small-screen layout rules |
 
 Independent check: `python3 validation/validate.py` reproduces 16 of 16 stored entries without importing the JavaScript engine.

@@ -3,13 +3,13 @@
 Source: Ahmed's "Final Excellence, Innovation & Competition Release" spec (received 2026-12-01).
 Statuses: VERIFIED COMPLETE / IMPLEMENTED BUT NOT VERIFIED / PARTIALLY COMPLETE / BLOCKED / NOT STARTED.
 Nothing is VERIFIED COMPLETE without evidence named in the Evidence column. Updated at each commit.
-Branch: dev/spec-final (baseline tag baseline-4bae099). Deadline verified: 2026-12-04 14:00 PT = 2026-12-05 00:00 Cairo.
+Branch: baseline cut on dev/spec-final (tag baseline-4bae099); current work on dev/global-expansion, deployed to main. Deadline verified: 2026-12-04 14:00 PT = 2026-12-05 00:00 Cairo.
 
 | # | Item | Status | Evidence / note |
 |---|------|--------|-----------------|
 | 0.1 | Inspect recent commits and branches | VERIFIED COMPLETE | main and dev/final-upgrade at 4bae099, 60 commits |
 | 0.2 | Read existing specs, methodology, validation, provenance, submission, design docs | PARTIALLY COMPLETE | METHODOLOGY, DATA_PROVENANCE read; others re-read in Phase 18 pass |
-| 0.3 | Run complete test suite | VERIFIED COMPLETE | 157/157 on baseline; 215/215 at 2026-12-01 15:10 (`node --test tests/*.test.js`) |
+| 0.3 | Run complete test suite | VERIFIED COMPLETE | 157/157 on baseline; 230/230 at 2026-12-01 15:57 (`node --test tests/*.test.js`) |
 | 0.4 | Run independent Python validation | VERIFIED COMPLETE | 16/16 entries reproduced |
 | 0.5 | Recompute all verdicts | VERIFIED COMPLETE | tests/claims_consistency.test.js re-derives every stored verdict from the published rules; independent Python validation 16/16 |
 | 0.6 | Inspect deployed app in a real browser | VERIFIED COMPLETE | Chrome via Playwright against the live GitHub Pages build (e2e/audits/*.mjs); no Safari or Firefox runs |
@@ -36,7 +36,7 @@ Branch: dev/spec-final (baseline tag baseline-4bae099). Deadline verified: 2026-
 | 12 | COMPETITIVE_ANALYSIS.md, PRODUCT_ROADMAP.md | PARTIALLY COMPLETE | both drafted by Sanad; QA against the live app and the roadmap placeholders are in the docs pass |
 | 13 | Performance, reliability, security | IMPLEMENTED, MEASURED | see PERFORMANCE_REPORT.md. Fonts self-hosted: the live app makes requests to one host only, GET only, no cookies, no analytics. GitHub Pages server logs are outside the app |
 | 14 | Kiro integration and evidence, hook check | PARTIALLY COMPLETE | hook file read: runs node --test on save of engine/app/claims/tests files. Not yet verified to fire in Kiro (no Kiro IDE here) |
-| 15 | Comprehensive release testing + Playwright e2e | PARTIALLY COMPLETE | 215 unit tests; Playwright audit scripts in e2e/audits. They are not wired into CI |
+| 15 | Comprehensive release testing + Playwright e2e | PARTIALLY COMPLETE | 230 unit tests; Playwright audit scripts in e2e/audits. They are not wired into CI |
 | 16 | Competition compliance | PARTIALLY COMPLETE | rules read live 2026-12-01: deadline, license, /.kiro, public repo, video <3 min, new-project window OK. Kiro-use write-up and Frankenstein statement still to write |
 | 17 | Demo video v4 | NOT STARTED | v3 (2:16.6) is the fallback |
 | 18 | Submission package (16 documents) | NOT STARTED | |

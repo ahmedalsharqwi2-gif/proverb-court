@@ -1,13 +1,13 @@
 # Release readiness
 
-Date: 2026-12-01 (Cairo). Branch `dev/spec-final`, deployed to `main`. **Gate pending: the final full code review. No final demo recording until it is reported.**
+Date: 2026-12-01 (Cairo). Branch `dev/global-expansion`, deployed to `main`. **Gate pending: the final full code review. No final demo recording until it is reported.**
 
 ## Hard facts
 
 | Item | State |
 |---|---|
 | Deadline | Dec 4 2026, 2:00 PM Pacific = Dec 5, 00:00 Cairo (rules page read live). Internal freeze about Dec 4, 12:00 Cairo |
-| Tests | 190/190, independent Python validation 16/16 |
+| Tests | 230/230, independent Python validation 16/16 |
 | Live app | https://ahmedalsharqwi2-gif.github.io/proverb-court/app/ |
 | Repo and license | public, MIT; `.kiro` is not gitignored |
 | Third-party requests | none (fonts self-hosted) |

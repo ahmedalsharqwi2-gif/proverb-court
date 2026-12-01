@@ -9,7 +9,7 @@ import { monthName } from './lab_i18n.js';
 
 Object.assign(translations.en, {
   'atlas.title': 'Atlas',
-  'atlas.intro': 'Every place the app has data for. A place is live only after its data passes the coverage and missing-day checks. Other places are listed as planned and carry no numbers.',
+  'atlas.intro': 'Every place the app has data for. A place is live only after its data passes the coverage and missing-day checks.',
   'atlas.summary': '{c} places live in {k} countries. {v} cases have a published verdict, and {p} more places are planned.',
   'atlas.view': 'View', 'atlas.list': 'List', 'atlas.map': 'Map',
   'atlas.live': 'Live', 'atlas.planned': 'Planned',
@@ -41,7 +41,7 @@ Object.assign(translations.en, {
 });
 Object.assign(translations.ar, {
   'atlas.title': 'الأطلس',
-  'atlas.intro': 'كل مكان لدى التطبيق بيانات عنه. لا يصبح المكان فعّالًا إلا بعد أن تجتاز بياناته فحوص التغطية والأيام الناقصة. وتُدرج الأماكن الأخرى بوصفها مخططًا لها دون أي أرقام.',
+  'atlas.intro': 'كل مكان لدى التطبيق بيانات عنه. لا يصبح المكان فعّالًا إلا بعد أن تجتاز بياناته فحوص التغطية والأيام الناقصة.',
   'atlas.summary': 'الأماكن الفعّالة: {c} في {k} من البلدان. الدعاوى التي لها حكم منشور: {v}. أماكن أخرى مخطط لها: {p}.',
   'atlas.view': 'العرض', 'atlas.list': 'قائمة', 'atlas.map': 'خريطة',
   'atlas.live': 'فعّال', 'atlas.planned': 'مخطط له',
