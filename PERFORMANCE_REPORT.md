@@ -19,10 +19,10 @@ The Science Lab page was not timed (the readiness selector did not match). Lab r
 
 - Every request goes to ahmedalsharqwi2-gif.github.io. Since the font change on 2026-12-01 the app makes **no third-party requests** (fonts were previously fetched from Google Fonts).
 - Only GET requests. No analytics, no error reporting, no cookies.
-- Storage: localStorage only (Challenge progress, Lab saves). Nothing is sent anywhere.
+- Storage: localStorage only (Challenge progress is one key per case set). Nothing is sent anywhere.
 - The classroom class link keeps its case list in the URL hash, which browsers do not send to servers.
 - GitHub Pages may keep ordinary server logs. That is outside the app's control.
 
 ## Reliability
 
-Static hosting, free tools only, no backend and no accounts. If a data file fails to load, the app shows a message instead of a result. The independent Python validation and the verdict consistency test guard the published numbers.
+Static hosting, free tools only, no backend and no accounts. Failure handling for a missing data file has not been tested. The independent Python validation and the verdict consistency test guard the published numbers.

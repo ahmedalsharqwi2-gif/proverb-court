@@ -18,7 +18,7 @@ Target: WCAG 2.2 AA. **This is not a claim of certified compliance.** Evidence i
 
 ## Manual checks done
 
-Keyboard reach of the main controls in the challenge and classroom flows, by script. Visual inspection of screenshots at 390 and 1280 px in both languages.
+Visual inspection of screenshots at 390 and 1280 px in both languages.
 
 ## Not done
 
