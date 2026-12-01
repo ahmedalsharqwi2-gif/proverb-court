@@ -1,1 +1,19 @@
-/* Share card panel styles. Owned by the cards agent (branch dev/cards). */
+/* Share card panel styles (Direction 2 cards). Owned by the cards branch. Logical properties only. */
+.share-section { margin-top: 28px; }
+.share-bar { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 12px; }
+.share-main { min-height: 44px; }
+.share-bar .btn, .share-actions .btn, .share-locked { min-height: 44px; }   /* touch target */
+.share-locked { color: var(--ink-2); cursor: not-allowed; }
+.share-status { min-height: 1.4em; margin: 0 0 8px; font-size: .875rem; color: var(--ink-2); }
+.share-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.share-cell {
+  margin: 0; border: 1px solid var(--line); border-radius: 18px;
+  background: var(--surface); padding: 12px; display: flex;
+  flex-direction: column; gap: 8px; align-items: flex-start;
+}
+.share-preview { width: 100%; }
+.share-preview svg { width: 100%; height: auto; display: block; border-radius: 6px; }
+.share-cap { font-size: .8125rem; color: var(--ink-2); }
+.share-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.share-section button[disabled] { opacity: .7; }
+@media (max-width: 719px) { .share-grid { grid-template-columns: 1fr; } }
