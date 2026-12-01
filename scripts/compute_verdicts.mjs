@@ -501,7 +501,7 @@ for (const r of rows) {
   }
   out += fmtCell(r.claim, 6) + fmtCell(r.interp, 7) + fmtCell(r.place, 12)
     + fmtCell(`${r.hitYears}/${r.n}`, 10) + fmtCell(rate, 7) + fmtCell(ci, 26)
-    + `${r.verdict_key} / ${r.interval_verdict_key}\n`;
+    + `published: ${r.verdict_key} | interval-only (NOT the verdict): ${r.interval_verdict_key}\n`;
 }
 
 out += '\nPeriod blocks (25 Coptic years each, own Wilson 95% intervals):\n';
@@ -551,7 +551,7 @@ for (const r of rows.filter(r => r.claim === 'C3' || r.claim === 'G1')) {
     console.log(
       `${r.claim}/${r.interp}/${r.place}  ` +
       `hits=${r.hitYears}  n=${r.n}  rate=${rate}  CI=${ci}  ` +
-      `verdict=${r.verdict_key} / ${r.interval_verdict_key}`
+      `published verdict=${r.verdict_key} | interval-only (NOT the verdict)=${r.interval_verdict_key}`
     );
   }
 }

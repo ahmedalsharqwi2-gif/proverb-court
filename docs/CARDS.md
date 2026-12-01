@@ -58,8 +58,7 @@ SVG with embedded fonts, download, native share), `app/share.css`, `app/fonts/` 
 ## Requests to integrator
 1. `docs/CARD_DATA_CONTRACT.md` lists `claim.proverb.ar/en` and `interp.name/definition`; the real fields are
    `text_ar`, `text_en`, `label_ar`, `label_en`. The generator uses the real ones.
-2. `app/explorer.js` colours the band and eras with `interval_verdict_key || verdict_key`, so on C2/Cairo the explorer
-   can show green while the verdict (and now the card) says NOT SUPPORTED. Decide whether that is intended.
+2. RESOLVED 2026-12-01: `app/explorer.js` colours the band and blocks with `verdict_key` (the published verdict), so the Explorer, the stamp and the cards agree. `interval_verdict_key` is stored in verdicts.json only and is not shown anywhere.
 3. Arabic card strings (`CARD_STR.ar` in `app/sharecard.js`) need Sanad's review. Short list: التعريف المُختبَر, شوف الأدلة,
    السنوات المصيبة, احتمال الصدفة, فاصل ٩٥٪, سنوات الشرط المصيبة, البيانات لا تحسم, the attribution line, and the
    "Bet first" label.

@@ -114,6 +114,190 @@ export const LOCATIONS = [
    "start": "1950-01-01",
    "end": "2025-12-31"
   }
+ },
+ {
+  "id": "tanta",
+  "status": "planned",
+  "name": {
+   "en": "Tanta",
+   "ar": "طنطا"
+  },
+  "country": {
+   "en": "Egypt",
+   "ar": "مصر"
+  },
+  "countryCode": "EG",
+  "continent": "Africa",
+  "hemisphere": "N",
+  "lat": 30.75,
+  "lon": 31,
+  "tz": "Africa/Cairo",
+  "wdir": false,
+  "coverage": {
+   "start": "1950-01-01",
+   "end": "2025-12-31"
+  }
+ },
+ {
+  "id": "paris",
+  "status": "planned",
+  "name": {
+   "en": "Paris",
+   "ar": "باريس"
+  },
+  "country": {
+   "en": "France",
+   "ar": "فرنسا"
+  },
+  "countryCode": "FR",
+  "continent": "Europe",
+  "hemisphere": "N",
+  "lat": 48.75,
+  "lon": 2.25,
+  "tz": "Europe/Paris",
+  "wdir": false,
+  "coverage": {
+   "start": "1950-01-01",
+   "end": "2025-12-31"
+  }
+ },
+ {
+  "id": "tokyo",
+  "status": "planned",
+  "name": {
+   "en": "Tokyo",
+   "ar": "طوكيو"
+  },
+  "country": {
+   "en": "Japan",
+   "ar": "اليابان"
+  },
+  "countryCode": "JP",
+  "continent": "Asia",
+  "hemisphere": "N",
+  "lat": 35.75,
+  "lon": 139.75,
+  "tz": "Asia/Tokyo",
+  "wdir": false,
+  "coverage": {
+   "start": "1950-01-01",
+   "end": "2025-12-31"
+  }
+ },
+ {
+  "id": "new_delhi",
+  "status": "planned",
+  "name": {
+   "en": "New Delhi",
+   "ar": "نيودلهي"
+  },
+  "country": {
+   "en": "India",
+   "ar": "الهند"
+  },
+  "countryCode": "IN",
+  "continent": "Asia",
+  "hemisphere": "N",
+  "lat": 28.5,
+  "lon": 77.25,
+  "tz": "Asia/Kolkata",
+  "wdir": false,
+  "coverage": {
+   "start": "1950-01-01",
+   "end": "2025-12-31"
+  }
+ },
+ {
+  "id": "new_york",
+  "status": "planned",
+  "name": {
+   "en": "New York",
+   "ar": "نيويورك"
+  },
+  "country": {
+   "en": "United States",
+   "ar": "الولايات المتحدة"
+  },
+  "countryCode": "US",
+  "continent": "North America",
+  "hemisphere": "N",
+  "lat": 40.75,
+  "lon": -74,
+  "tz": "America/New_York",
+  "wdir": false,
+  "coverage": {
+   "start": "1950-01-01",
+   "end": "2025-12-31"
+  }
+ },
+ {
+  "id": "sydney",
+  "status": "planned",
+  "name": {
+   "en": "Sydney",
+   "ar": "سيدني"
+  },
+  "country": {
+   "en": "Australia",
+   "ar": "أستراليا"
+  },
+  "countryCode": "AU",
+  "continent": "Oceania",
+  "hemisphere": "S",
+  "lat": -33.75,
+  "lon": 151.25,
+  "tz": "Australia/Sydney",
+  "wdir": false,
+  "coverage": {
+   "start": "1950-01-01",
+   "end": "2025-12-31"
+  }
+ },
+ {
+  "id": "casablanca",
+  "status": "planned",
+  "name": {
+   "en": "Casablanca",
+   "ar": "الدار البيضاء"
+  },
+  "country": {
+   "en": "Morocco",
+   "ar": "المغرب"
+  },
+  "countryCode": "MA",
+  "continent": "Africa",
+  "hemisphere": "N",
+  "lat": 33.5,
+  "lon": -7.5,
+  "tz": "Africa/Casablanca",
+  "wdir": false,
+  "coverage": {
+   "start": "1950-01-01",
+   "end": "2025-12-31"
+  }
+ },
+ {
+  "id": "cape_town",
+  "status": "planned",
+  "name": {
+   "en": "Cape Town",
+   "ar": "كيب تاون"
+  },
+  "country": {
+   "en": "South Africa",
+   "ar": "جنوب أفريقيا"
+  },
+  "countryCode": "ZA",
+  "continent": "Africa",
+  "hemisphere": "S",
+  "lat": -34,
+  "lon": 18.5,
+  "tz": "Africa/Johannesburg",
+  "wdir": false,
+  "coverage": {
+   "start": "1950-01-01",
+   "end": "2025-12-31"
+  }
  }
 ];
 

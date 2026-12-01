@@ -2,7 +2,7 @@
 // supplementary SciPy cross-check results. These pin the published numbers; they do not define them.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 const R = (p) => new URL('../' + p, import.meta.url);
@@ -10,7 +10,9 @@ const J = (p) => JSON.parse(readFileSync(R(p)));
 
 test('data files match the SHA-256 manifest (frozen data never silently swapped)', () => {
   const m = J('data/MANIFEST.json');
-  assert.equal(Object.keys(m.files).length, 5);
+  for (const f of ['cairo', 'alexandria', 'aswan', 'winchester', 'london']) assert.ok(m.files[f + '.json'], f + ' (the original five stay pinned)');
+  const onDisk = readdirSync(R('data')).filter((f) => f.endsWith('.json') && f !== 'MANIFEST.json' && f !== 'locations.json').sort();
+  assert.deepEqual(Object.keys(m.files).sort(), onDisk, 'every data file is in the manifest and vice versa');
   for (const [f, e] of Object.entries(m.files)) {
     assert.equal(createHash('sha256').update(readFileSync(R('data/' + f))).digest('hex'), e.sha256, f);
     assert.equal(e.meta.n, 27759, f);

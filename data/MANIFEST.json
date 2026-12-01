@@ -257,6 +257,282 @@
     }
    }
   },
+  "new_delhi.json": {
+   "sha256": "a520b02dc5c75ed809fdf6bacc0ded870ee6687e7e89ef29219bda86182d0373",
+   "bytes": 1442915,
+   "meta": {
+    "place": "new_delhi",
+    "lat": 28.5,
+    "lon": 77.25,
+    "tz": "Asia/Kolkata",
+    "model": "era5",
+    "grid": "0.25deg",
+    "start": "1950-01-01",
+    "n": 27759,
+    "units": {
+     "tmin": "C",
+     "tmax": "C",
+     "gust": "km/h",
+     "wind": "km/h",
+     "precip": "mm",
+     "sun": "s"
+    },
+    "provenance": {
+     "url": "https://archive-api.open-meteo.com/v1/archive?latitude=28.5&longitude=77.25&start_date=1950-01-01&end_date=2025-12-31&daily=temperature_2m_min,temperature_2m_max,wind_speed_10m_mean,wind_gusts_10m_max,precipitation_sum,sunshine_duration&wind_speed_unit=kmh&models=era5&cell_selection=nearest&timezone=Asia/Kolkata",
+     "retrieved_at": "2026-12-01T12:21:38Z",
+     "source": "Open-Meteo Historical Weather API (ERA5), CC BY 4.0"
+    }
+   },
+   "variables": {
+    "tmin": {
+     "length": 27759,
+     "missing": 0,
+     "min": 1.2,
+     "max": 35.2
+    },
+    "tmax": {
+     "length": 27759,
+     "missing": 0,
+     "min": 10.1,
+     "max": 46.9
+    },
+    "gust": {
+     "length": 27759,
+     "missing": 0,
+     "min": 11.5,
+     "max": 86.4
+    },
+    "wind": {
+     "length": 27759,
+     "missing": 0,
+     "min": 2.1,
+     "max": 29.9
+    },
+    "precip": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.0,
+     "max": 376.5
+    },
+    "sun": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.0,
+     "max": 48245.97
+    },
+    "date": {
+     "length": 27759,
+     "missing": 0
+    }
+   }
+  },
+  "paris.json": {
+   "sha256": "051b358c41ee4a429cc2175b9d3031c4d85b914b3f752f6e00d08206ad665843",
+   "bytes": 1422025,
+   "meta": {
+    "place": "paris",
+    "lat": 48.75,
+    "lon": 2.25,
+    "tz": "Europe/Paris",
+    "model": "era5",
+    "grid": "0.25deg",
+    "start": "1950-01-01",
+    "n": 27759,
+    "units": {
+     "tmin": "C",
+     "tmax": "C",
+     "gust": "km/h",
+     "wind": "km/h",
+     "precip": "mm",
+     "sun": "s"
+    },
+    "provenance": {
+     "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.75&longitude=2.25&start_date=1950-01-01&end_date=2025-12-31&daily=temperature_2m_min,temperature_2m_max,wind_speed_10m_mean,wind_gusts_10m_max,precipitation_sum,sunshine_duration&wind_speed_unit=kmh&models=era5&cell_selection=nearest&timezone=Europe/Paris",
+     "retrieved_at": "2026-12-01T12:16:22Z",
+     "source": "Open-Meteo Historical Weather API (ERA5), CC BY 4.0"
+    }
+   },
+   "variables": {
+    "tmin": {
+     "length": 27759,
+     "missing": 0,
+     "min": -19.7,
+     "max": 21.8
+    },
+    "tmax": {
+     "length": 27759,
+     "missing": 0,
+     "min": -11.0,
+     "max": 40.6
+    },
+    "gust": {
+     "length": 27759,
+     "missing": 0,
+     "min": 9.4,
+     "max": 136.1
+    },
+    "wind": {
+     "length": 27759,
+     "missing": 0,
+     "min": 2.3,
+     "max": 37.4
+    },
+    "precip": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.0,
+     "max": 63.5
+    },
+    "sun": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.0,
+     "max": 57105.22
+    },
+    "date": {
+     "length": 27759,
+     "missing": 0
+    }
+   }
+  },
+  "tanta.json": {
+   "sha256": "c7be9c41611cdcd310f6aa52148f360aa6880702a1c6a061a2e38d298f0f04bd",
+   "bytes": 1446347,
+   "meta": {
+    "place": "tanta",
+    "lat": 30.75,
+    "lon": 31.0,
+    "tz": "Africa/Cairo",
+    "model": "era5",
+    "grid": "0.25deg",
+    "start": "1950-01-01",
+    "n": 27759,
+    "units": {
+     "tmin": "C",
+     "tmax": "C",
+     "gust": "km/h",
+     "wind": "km/h",
+     "precip": "mm",
+     "sun": "s"
+    },
+    "provenance": {
+     "url": "https://archive-api.open-meteo.com/v1/archive?latitude=30.75&longitude=31.0&start_date=1950-01-01&end_date=2025-12-31&daily=temperature_2m_min,temperature_2m_max,wind_speed_10m_mean,wind_gusts_10m_max,precipitation_sum,sunshine_duration&wind_speed_unit=kmh&models=era5&cell_selection=nearest&timezone=Africa/Cairo",
+     "retrieved_at": "2026-12-01T12:18:21Z",
+     "source": "Open-Meteo Historical Weather API (ERA5), CC BY 4.0"
+    }
+   },
+   "variables": {
+    "tmin": {
+     "length": 27759,
+     "missing": 0,
+     "min": -0.5,
+     "max": 27.7
+    },
+    "tmax": {
+     "length": 27759,
+     "missing": 0,
+     "min": 8.0,
+     "max": 46.5
+    },
+    "gust": {
+     "length": 27759,
+     "missing": 0,
+     "min": 13.0,
+     "max": 99.4
+    },
+    "wind": {
+     "length": 27759,
+     "missing": 0,
+     "min": 3.0,
+     "max": 29.8
+    },
+    "precip": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.0,
+     "max": 28.0
+    },
+    "sun": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.0,
+     "max": 50314.04
+    },
+    "date": {
+     "length": 27759,
+     "missing": 0
+    }
+   }
+  },
+  "tokyo.json": {
+   "sha256": "d0c9070e4c494858b53fe389022039c6394ff59e911c46754cb1e92ac64403b0",
+   "bytes": 1431091,
+   "meta": {
+    "place": "tokyo",
+    "lat": 35.75,
+    "lon": 139.75,
+    "tz": "Asia/Tokyo",
+    "model": "era5",
+    "grid": "0.25deg",
+    "start": "1950-01-01",
+    "n": 27759,
+    "units": {
+     "tmin": "C",
+     "tmax": "C",
+     "gust": "km/h",
+     "wind": "km/h",
+     "precip": "mm",
+     "sun": "s"
+    },
+    "provenance": {
+     "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.75&longitude=139.75&start_date=1950-01-01&end_date=2025-12-31&daily=temperature_2m_min,temperature_2m_max,wind_speed_10m_mean,wind_gusts_10m_max,precipitation_sum,sunshine_duration&wind_speed_unit=kmh&models=era5&cell_selection=nearest&timezone=Asia/Tokyo",
+     "retrieved_at": "2026-12-01T12:19:20Z",
+     "source": "Open-Meteo Historical Weather API (ERA5), CC BY 4.0"
+    }
+   },
+   "variables": {
+    "tmin": {
+     "length": 27759,
+     "missing": 0,
+     "min": -13.7,
+     "max": 29.3
+    },
+    "tmax": {
+     "length": 27759,
+     "missing": 0,
+     "min": -2.1,
+     "max": 39.2
+    },
+    "gust": {
+     "length": 27759,
+     "missing": 0,
+     "min": 10.4,
+     "max": 148.3
+    },
+    "wind": {
+     "length": 27759,
+     "missing": 0,
+     "min": 3.0,
+     "max": 50.8
+    },
+    "precip": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.0,
+     "max": 238.2
+    },
+    "sun": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.0,
+     "max": 50188.04
+    },
+    "date": {
+     "length": 27759,
+     "missing": 0
+    }
+   }
+  },
   "winchester.json": {
    "sha256": "b2bd78c85c77b29f1c1a90be82510f40b2fe16c700f3c64dbb2b9c866e2ac3c0",
    "bytes": 785193,
