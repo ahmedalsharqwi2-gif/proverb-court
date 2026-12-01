@@ -56,6 +56,7 @@ function validPeriod(p, cal, errs, tag) {
   }
   if (p.kind === 'range') {
     const { m1, d1, m2, d2 } = p;
+    if ([m1, d1, m2, d2].every(isInt) && m1 >= 1 && m2 <= 12 && m1 > m2) { errs.push(`${tag}: cross-year ranges are not supported; split into two single-year experiments`); return null; }
     if (![m1, d1, m2, d2].every(isInt) || m1 < 1 || m2 > 12 || m1 > m2 || d1 < 1 || d2 < 1 || d1 > daysIn(cal, m1) || d2 > daysIn(cal, m2)) {
       errs.push(`${tag}: invalid date range (dates must fit their months and cannot run across the year boundary)`); return null;
     }
@@ -232,6 +233,7 @@ export function runExperiment(specRaw, series) {
   else if (spec.template === 'vs_prev') runVsPrev(spec, series, years, out);
   else runConditional(spec, series, years, out);
   out.years.used = out.rows.length;
+  if (spec.template !== 'conditional' && out.rows.length < MIN_YEARS) out.insufficient = true; // too few usable years after exclusions
   return out;
 }
 
@@ -280,6 +282,9 @@ function runRank(spec, series, years, out) {
   if (perDay(cal, stat)) out.limits.push('perDay');
 }
 
+/** Why a year was left out: an empty period (no matching days that year) is not a missing-data problem. */
+function exclusionReason(dates) { return dates.length === 0 ? 'no matching days in this year' : 'more than 1% missing days'; }
+
 function periodEvent(cal, y, period, ev, series) {
   const s = summarize(periodDates(cal, y, period), series, ev.variable, ev.stat, ev.threshold);
   return { ...s, hit: s.completeOk ? s.value >= ev.k : null };
@@ -289,7 +294,7 @@ function runFrequency(spec, series, years, out) {
   const { calendar: cal, period, event } = spec;
   for (const y of years) {
     const r = periodEvent(cal, y, period, event, series);
-    if (!r.completeOk) { out.excluded.push({ year: y, reason: 'more than 1% missing days' }); continue; }
+    if (!r.completeOk) { out.excluded.push({ year: y, reason: exclusionReason(periodDates(cal, y, period)) }); continue; }
     out.rows.push({ year: y, value: r.value, hit: r.hit });
   }
   const n = out.rows.length, hits = out.rows.filter((r) => r.hit).length;
@@ -307,6 +312,7 @@ function runFrequency(spec, series, years, out) {
     if (others.length) out.refs.push({ id: 'otherMonths', others, rate: others.reduce((s, o) => s + o.rate, 0) / others.length });
   }
   out.limits.push('reanalysis', 'short', 'definition');
+  if (cal === 'gregorian' && period.kind === 'month') out.limits.push('monthLength');
 }
 
 function runVsPrev(spec, series, years, out) {

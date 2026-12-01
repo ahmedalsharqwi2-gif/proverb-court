@@ -36,7 +36,7 @@ test('29 February cannot be a range end in the Gregorian calendar', () => {
 test('empty, reversed, out-of-month and cross-year ranges are rejected', () => {
   bad(freq({ kind: 'range', m1: 3, d1: 10, m2: 3, d2: 5 }), /ends before it starts/);
   bad(freq({ kind: 'range', m1: 4, d1: 31, m2: 5, d2: 2 }), /invalid date range/);
-  bad(freq({ kind: 'range', m1: 12, d1: 1, m2: 1, d2: 31 }), /cannot run across the year boundary/);
+  bad(freq({ kind: 'range', m1: 12, d1: 1, m2: 1, d2: 31 }), /cross-year ranges are not supported; split into two single-year experiments/);
   bad(freq({ kind: 'range', m1: 0, d1: 1, m2: 1, d2: 5 }), /invalid date range/);
   bad(freq({ kind: 'range', m1: 1, d1: 1, m2: 13, d2: 5 }), /invalid date range/);
   bad(freq({ kind: 'month', month: 13 }), /month must be 1-12/);
@@ -105,4 +105,33 @@ test('a degenerate rank where every year ties does not crash and has no seasonal
 
 test('runExperiment refuses an invalid spec instead of computing', () => {
   assert.throws(() => runExperiment(freq({ kind: 'month', month: 2 }, { k: 30 }), series('cairo')), /invalid experiment/);
+});
+
+test('fewer than 10 usable years after exclusions marks rank, frequency and vs_prev insufficient', () => {
+  const real = series('cairo');
+  const gappy = { get: (d, v) => (Number(d.slice(0, 4)) < 2020 ? null : real.get(d, v)) }; // only 2020-2025 usable
+  const specs = [
+    { template: 'rank', ...G, period: { kind: 'month', month: 7 }, variable: 'tmax', stat: 'mean', direction: 'highest' },
+    freq({ kind: 'month', month: 7 }),
+    { template: 'vs_prev', ...G, period: { kind: 'month', month: 7 }, variable: 'tmax', stat: 'mean', direction: 'higher' },
+  ];
+  for (const s of specs) {
+    const r = runExperiment(s, gappy);
+    assert.equal(r.insufficient, true, s.template);
+    assert.equal(r.n, 6, s.template);
+  }
+  const full = runExperiment(specs[1], real);
+  assert.notEqual(full.insufficient, true);
+});
+
+test('a period with no days in a year is excluded as "no matching days", not as missing data', () => {
+  const real = series('cairo');
+  const r = runExperiment(freq({ kind: 'month', month: 7 }), { get: (d, v) => real.get(d, v) });
+  assert.ok(r.excluded.every((e) => e.reason !== 'no matching days in this year'));
+});
+
+test('Gregorian frequency over a month carries the month-length limitation', () => {
+  const real = series('cairo');
+  assert.ok(runExperiment(freq({ kind: 'month', month: 7 }), real).limits.includes('monthLength'));
+  assert.ok(!runExperiment({ ...freq({ kind: 'month', month: 7 }), calendar: 'coptic', years: { from: 1667, to: 1741 }, period: { kind: 'month', month: 7 } }, real).limits.includes('monthLength'));
 });

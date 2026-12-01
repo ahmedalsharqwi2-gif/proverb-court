@@ -340,6 +340,7 @@ const ERR_RULES = [
   [/k \((\d+)\) is more than the (\d+) days/, 'lab.err.k', (m) => ({ k: m[1], n: m[2] })],
   [/29 February/, 'lab.err.feb29'],
   [/range ends before it starts/, 'lab.err.rangeOrder'],
+  [/cross-year ranges/, 'lab.err.crossYear'],
   [/invalid date range/, 'lab.err.range'],
   [/outcome period must start after/, 'lab.err.order'],
   [/years must lie in (\d+)-(\d+) and span at least (\d+)/, 'lab.err.years', (m) => ({ a: m[1], b: m[2], n: m[3] })],
@@ -395,7 +396,7 @@ function renderResult(container, res, rerender) {
   const tpl = res.spec.template;
   const kp = el('div', 'lab-kpis');
   if (res.insufficient || !res.n) {
-    sec.appendChild(el('p', 'lab-warn', t('lab.c.insufficient'), { role: 'status' }));
+    sec.appendChild(el('p', 'lab-warn', t(tpl === 'conditional' ? 'lab.c.insufficient' : 'lab.c.insufficientYears'), { role: 'status' }));
   } else {
     const main = tpl === 'conditional' ? res.rate : res.rate;
     const ref = res.refs.find((r) => r.id === 'uniform') || res.refs.find((r) => r.id === 'nonTrigger');
