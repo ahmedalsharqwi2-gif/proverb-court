@@ -93,6 +93,8 @@ function renderStrip(ticks, verdictKey, onPick, selectedIdx) {
   const svg = svgEl('svg', {
     viewBox: `0 0 ${w} ${h}`, class: 'tick-strip',
     role: 'img', 'aria-label': t('explorer.exhibitA'),
+    // year digits are data, not UI direction: keep LTR anchoring even in RTL
+    style: 'direction:ltr',
   });
   // decade gridlines + sparse year labels (first, quarter, half, last)
   const labelIdx = new Set([0, Math.floor(ticks.length / 3), Math.floor((2 * ticks.length) / 3), ticks.length - 1]);
@@ -252,7 +254,8 @@ export function buildExplorerSection({ claim, interp, place, v }) {
     }
     let ticks = model.ticks;
     if (getLang() === 'ar') ticks = [...ticks].reverse(); // earliest at the right
-    let selected = ticks.length - 1; // default readout: most recent year
+    // default readout: most recent year (index 0 once AR has reversed the strip)
+    let selected = getLang() === 'ar' ? 0 : ticks.length - 1;
     const vkey = v.interval_verdict_key || v.verdict_key;
 
     const showReadout = () => {
