@@ -42,6 +42,8 @@ const MIN_GROUP = 5;
 
 const isInt = (x) => Number.isInteger(x);
 const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
+const hasOwn = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
+const varDef = (name) => (hasOwn(VARIABLES, name) ? VARIABLES[name] : null);
 
 function daysIn(cal, m) { return cal === 'coptic' ? 30 : [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]; }
 
@@ -54,17 +56,27 @@ function validPeriod(p, cal, errs, tag) {
   if (p.kind === 'range') {
     const { m1, d1, m2, d2 } = p;
     if (![m1, d1, m2, d2].every(isInt) || m1 < 1 || m2 > 12 || m1 > m2 || d1 < 1 || d2 < 1 || d1 > daysIn(cal, m1) || d2 > daysIn(cal, m2)) {
-      errs.push(`${tag}: invalid date range`); return null;
+      errs.push(`${tag}: invalid date range (dates must fit their months and cannot run across the year boundary)`); return null;
     }
     if (m1 === m2 && d1 > d2) { errs.push(`${tag}: range ends before it starts`); return null; }
+    if (cal === 'gregorian' && ((m1 === 2 && d1 === 29) || (m2 === 2 && d2 === 29))) { errs.push(`${tag}: 29 February is not a valid range end, it exists only in leap years`); return null; }
     return { kind: 'range', m1, d1, m2, d2 };
   }
   errs.push(`${tag}: unknown period kind`); return null;
 }
 
+/** Fewest days the period can have in any year (Gregorian February counts as 28). */
+export function minPeriodDays(p, cal) {
+  const len = (m) => (cal === 'gregorian' && m === 2 ? 28 : daysIn(cal, m));
+  if (p.kind === 'month') return len(p.month);
+  let n = 0;
+  for (let m = p.m1; m <= p.m2; m++) n += (m === p.m2 ? Math.min(p.d2, len(m)) : len(m)) - (m === p.m1 ? p.d1 - 1 : 0);
+  return n;
+}
+
 function validEvent(e, tag, errs) {
   if (!e || typeof e !== 'object') { errs.push(`${tag}: missing`); return null; }
-  const v = VARIABLES[e.variable];
+  const v = varDef(e.variable);
   if (!v) { errs.push(`${tag}: unknown variable`); return null; }
   if (!['days_ge', 'days_le'].includes(e.stat)) { errs.push(`${tag}: event stat must be days_ge or days_le`); return null; }
   if (!isNum(e.threshold) || e.threshold < v.min || e.threshold > v.max) { errs.push(`${tag}: threshold out of range ${v.min}-${v.max}`); return null; }
@@ -72,27 +84,36 @@ function validEvent(e, tag, errs) {
   return { variable: e.variable, stat: e.stat, threshold: e.threshold, k: e.k };
 }
 
+function checkK(per, ev, cal, tag, errs) {
+  if (!per || !ev) return;
+  const n = minPeriodDays(per, cal);
+  if (ev.k > n) errs.push(`${tag}: k (${ev.k}) is more than the ${n} days in the period, so the event could never happen`);
+}
+
 /** @returns {{ok:boolean, errors:string[], spec?:object}} normalized spec only when ok */
 export function validateSpec(raw) {
   const errors = [];
   if (!raw || typeof raw !== 'object') return { ok: false, errors: ['spec must be an object'] };
-  if (!TEMPLATES.includes(raw.template)) errors.push('unknown template');
-  if (!PLACES.includes(raw.place)) errors.push('unknown place');
+  if (typeof raw.template !== 'string' || !TEMPLATES.includes(raw.template)) errors.push('unknown template');
+  if (typeof raw.place !== 'string' || !PLACES.includes(raw.place)) errors.push('unknown place');
   if (!['coptic', 'gregorian'].includes(raw.calendar)) errors.push('unknown calendar');
   if (errors.length) return { ok: false, errors };
   const cal = raw.calendar;
   const [lo, hi] = YEAR_RANGE[cal];
-  const y1 = raw.years && isInt(raw.years.from) ? raw.years.from : lo;
-  const y2 = raw.years && isInt(raw.years.to) ? raw.years.to : hi;
-  if (y1 < lo || y2 > hi || y2 - y1 + 1 < MIN_YEARS) errors.push(`years must lie in ${lo}-${hi} and span at least ${MIN_YEARS}`);
+  const given = (k) => raw.years && typeof raw.years === 'object' && raw.years[k] !== undefined && raw.years[k] !== null;
+  if ((given('from') && !isInt(raw.years.from)) || (given('to') && !isInt(raw.years.to))) errors.push('years must be whole numbers');
+  const y1 = given('from') && isInt(raw.years.from) ? raw.years.from : lo;
+  const y2 = given('to') && isInt(raw.years.to) ? raw.years.to : hi;
+  if (y1 > y2) errors.push('the first year must not come after the last year');
+  else if (y1 < lo || y2 > hi || y2 - y1 + 1 < MIN_YEARS) errors.push(`years must lie in ${lo}-${hi} and span at least ${MIN_YEARS}`);
   const spec = { template: raw.template, place: raw.place, calendar: cal, years: { from: y1, to: y2 } };
   if (raw.template === 'rank' || raw.template === 'vs_prev') {
     spec.period = validPeriod(raw.period, cal, errors, 'period');
     if (spec.period && spec.period.kind !== 'month') errors.push('period: this template needs a single month');
-    if (!VARIABLES[raw.variable]) errors.push('unknown variable'); else spec.variable = raw.variable;
+    if (!varDef(raw.variable)) errors.push('unknown variable'); else spec.variable = raw.variable;
     if (!STATS_BY_TEMPLATE[raw.template].includes(raw.stat)) errors.push('stat not available for this template'); else spec.stat = raw.stat;
     if (spec.stat === 'days_ge' || spec.stat === 'days_le') {
-      const v = VARIABLES[spec.variable];
+      const v = varDef(spec.variable);
       if (!isNum(raw.threshold) || !v || raw.threshold < v.min || raw.threshold > v.max) errors.push('threshold out of range'); else spec.threshold = raw.threshold;
     }
     if (spec.stat === 'total' && spec.variable !== 'precip') errors.push('total is only available for precipitation');
@@ -106,9 +127,12 @@ export function validateSpec(raw) {
   } else if (raw.template === 'frequency') {
     spec.period = validPeriod(raw.period, cal, errors, 'period');
     spec.event = validEvent(raw.event, 'event', errors);
+    checkK(spec.period, spec.event, cal, 'event', errors);
   } else {
     spec.trigger = { period: validPeriod(raw.trigger && raw.trigger.period, cal, errors, 'trigger period'), event: validEvent(raw.trigger && raw.trigger.event, 'trigger event', errors) };
     spec.outcome = { period: validPeriod(raw.outcome && raw.outcome.period, cal, errors, 'outcome period'), event: validEvent(raw.outcome && raw.outcome.event, 'outcome event', errors) };
+    checkK(spec.trigger.period, spec.trigger.event, cal, 'trigger event', errors);
+    checkK(spec.outcome.period, spec.outcome.event, cal, 'outcome event', errors);
     if (spec.trigger.period && spec.outcome.period) {
       const endA = endKey(spec.trigger.period, cal), startB = startKey(spec.outcome.period);
       if (startB <= endA) errors.push('outcome period must start after the trigger period ends');
@@ -149,6 +173,9 @@ export function periodDates(cal, y, p) {
 }
 
 // ─── Statistics ───────────────────────────────────────────────────────────────
+
+/** Months differ in length in the Gregorian calendar, so counts and totals are compared per day there. */
+const perDay = (cal, stat) => cal === 'gregorian' && (stat === 'days_ge' || stat === 'days_le' || stat === 'total');
 
 function summarize(dates, series, variable, stat, threshold) {
   let n = 0, miss = 0, sum = 0, cnt = 0;
@@ -214,9 +241,10 @@ function runRank(spec, series, years, out) {
   for (const y of years) {
     const vals = []; let bad = null;
     for (let m = 1; m <= 12; m++) {
-      const s = summarize(monthDates(cal, y, m), series, variable, stat, threshold);
+      const md = monthDates(cal, y, m);
+      const s = summarize(md, series, variable, stat, threshold);
       if (!s.completeOk) { bad = `month ${m} has more than 1% missing days`; break; }
-      vals.push(s.value);
+      vals.push(perDay(cal, stat) ? s.value / md.length : s.value);
     }
     if (bad) { out.excluded.push({ year: y, reason: bad }); continue; }
     const best = direction === 'lowest' ? Math.min(...vals) : Math.max(...vals);
@@ -233,8 +261,8 @@ function runRank(spec, series, years, out) {
   Object.assign(out, { n, hits, rate: n ? hits / n : null, ci });
   out.refs.push({ id: 'uniform', rate: 1 / 12, relation: ci ? relation(ci.lower, ci.upper, 1 / 12) : null });
   // Seasonal climatology: forecast = month that won most often in the OTHER years (leave-one-year-out).
-  if (n >= 10) {
-    const cnt = {}; winners.forEach((w) => { if (w) cnt[w] = (cnt[w] || 0) + 1; });
+  const cnt = {}; winners.forEach((w) => { if (w) cnt[w] = (cnt[w] || 0) + 1; });
+  if (n >= 10 && Object.keys(cnt).length) { // no seasonal reference when every year is a tie for first
     let loo = 0;
     for (const w of winners) {
       const c = { ...cnt }; if (w) c[w]--;
@@ -248,6 +276,7 @@ function runRank(spec, series, years, out) {
   }
   out.ties = out.rows.filter((r) => r.winner === 0).length;
   out.limits.push('reanalysis', 'ties', 'short', 'definition');
+  if (perDay(cal, stat)) out.limits.push('perDay');
 }
 
 function periodEvent(cal, y, period, ev, series) {
@@ -284,9 +313,11 @@ function runVsPrev(spec, series, years, out) {
   const m = spec.period.month;
   const diffs = [];
   for (const y of years) {
-    const a = summarize(monthDates(cal, y, m), series, variable, stat, threshold);
-    const b = summarize(monthDates(cal, y, m - 1), series, variable, stat, threshold);
+    const da = monthDates(cal, y, m), db = monthDates(cal, y, m - 1);
+    const a = summarize(da, series, variable, stat, threshold);
+    const b = summarize(db, series, variable, stat, threshold);
     if (!a.completeOk || !b.completeOk) { out.excluded.push({ year: y, reason: 'more than 1% missing days' }); continue; }
+    if (perDay(cal, stat)) { a.value /= da.length; b.value /= db.length; }
     const d = a.value - b.value;
     const hit = direction === 'higher' ? d > 0 : d < 0;
     out.rows.push({ year: y, value: a.value, prev: b.value, diff: d, hit, tie: d === 0 });
@@ -303,6 +334,7 @@ function runVsPrev(spec, series, years, out) {
   }
   out.refs.push({ id: 'uniform', rate: 0.5, relation: ci ? relation(ci.lower, ci.upper, 0.5) : null });
   out.limits.push('reanalysis', 'short', 'definition', 'seasonalTrend');
+  if (perDay(cal, stat)) out.limits.push('perDay');
 }
 
 function runConditional(spec, series, years, out) {

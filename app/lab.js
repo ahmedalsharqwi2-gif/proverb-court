@@ -334,8 +334,28 @@ export function renderLab(container) {
   if (ST.focusId) { const n = container.querySelector('#' + ST.focusId); if (n) n.focus({ preventScroll: ST.focusId === 'lab-result' }); if (ST.focusId === 'lab-result') { const r = container.querySelector('#lab-result'); if (r) r.scrollIntoView({ block: 'start' }); } ST.focusId = null; }
 }
 
+// Engine messages are English; the interface shows a translated line for each known rule
+// (never raw English in Arabic), with the numbers filled in from the message itself.
+const ERR_RULES = [
+  [/k \((\d+)\) is more than the (\d+) days/, 'lab.err.k', (m) => ({ k: m[1], n: m[2] })],
+  [/29 February/, 'lab.err.feb29'],
+  [/range ends before it starts/, 'lab.err.rangeOrder'],
+  [/invalid date range/, 'lab.err.range'],
+  [/outcome period must start after/, 'lab.err.order'],
+  [/years must lie in (\d+)-(\d+) and span at least (\d+)/, 'lab.err.years', (m) => ({ a: m[1], b: m[2], n: m[3] })],
+  [/first year must not come after/, 'lab.err.yearsOrder'],
+  [/threshold out of range/, 'lab.err.threshold'],
+];
 function errText(e) {
-  return e;
+  for (const [re, key, args] of ERR_RULES) {
+    const m = re.exec(e);
+    if (m) {
+      let out = t(key);
+      if (args) for (const [k, v] of Object.entries(args(m))) out = out.replaceAll('{' + k + '}', formatNumber(Number(v)));
+      return out;
+    }
+  }
+  return t('lab.err.generic');
 }
 
 // ---------- result ----------
