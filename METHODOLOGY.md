@@ -22,11 +22,14 @@ daily series 1950–2025 (76 years) per city; reanalysis, not station records; ~
 
 Verdict rules are frozen per interpretation in `claims/*.json` (`verdict_rules`).
 
-The 50% bar used for rank claims is a **declared decision threshold we froze** for
-testing a most-years/dominance wording — it is our judging criterion, not a number
-the proverb itself mathematically entails. A dominance saying could in principle be
-tested against any plurality bar; we declared 50% plus a 2x lift over chance up front
-and report results against that declared bar.
+The 50% bar used for rank claims is a **declared decision threshold** for testing a
+most-years/dominance wording. It is our judging criterion, not a number the proverb
+itself mathematically entails. A dominance saying could in principle be tested against
+any plurality bar. We declared 50% plus a 2x lift over chance as the decision bar for
+this claim type, and published it with the pinned definitions. For C1 and C2 the
+repository history shows the thresholds committed before the first verdict run, but it
+cannot show that they were set before the exploratory looks described above. Results
+are reported against the declared bar.
 
 ## Egyptian claims (Coptic calendar, Cairo / Alexandria / Aswan)
 
