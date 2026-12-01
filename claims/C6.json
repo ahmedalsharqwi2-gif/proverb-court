@@ -4,7 +4,7 @@
   "text_en": "Baramhat: go to the field and bring it back",
   "translit": "Baramhat rooh el-ghet wi-haat",
   "source": {
-    "citation": "Al-Treeq, 12 Jan 2023; Arabic Wikipedia (Coptic calendar article). Press/usage attestation.",
+    "citation": "Al-Treeq, 12 Jan 2023 (quotes the proverb verbatim); Arabic Wikipedia, Coptic calendar article (attests the Baramhat month framing, not the wording). Press/usage attestation.",
     "wording_verified": true,
     "urls": [
       "https://www.altreeq.com/366225",
@@ -12,7 +12,7 @@
     ],
     "short": "Al-Treeq + Arabic Wikipedia",
     "short_ar": "الطريق + ويكيبيديا العربية",
-    "citation_ar": "الطريق، ١٢ يناير ٢٠٢٣؛ ويكيبيديا العربية (مقال التقويم القبطي). توثيق صحفي للاستخدام."
+    "citation_ar": "الطريق، ١٢ يناير ٢٠٢٣ (ينقل المثل حرفيًا)؛ ويكيبيديا العربية، مقال التقويم القبطي (توثّق إطار شهر برمهات، لا صياغة المثل). توثيق صحفي للاستخدام."
   },
   "testability": "not_testable",
   "not_testable_reason": {

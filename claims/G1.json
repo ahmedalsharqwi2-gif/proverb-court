@@ -4,15 +4,15 @@
   "text_en": "St Swithin's Day, if it does rain, full forty days it will remain",
   "translit": null,
   "source": {
-    "citation": "Met Office weather-lore page; BBC Religions pages. English traditional rhyme, usage attestation.",
+    "citation": "BBC Newsround, 15 Jul 2019 (prints the rhyme in the exact form tested here); Met Office weather-lore page (older 'thou dost' variant, spelled Swithun). English traditional rhyme, usage attestation.",
     "wording_verified": true,
     "urls": [
-      "https://www.metoffice.gov.uk/weather/learn-about/weather/weather-and-art/weather-lore",
-      "https://www.bbc.co.uk/religion/religions/christianity/saints/swithin_1.shtml"
+      "https://weather.metoffice.gov.uk/learn-about/weather/how-weather-works/red-sky-at-night",
+      "https://www.bbc.co.uk/newsround/48991574"
     ],
-    "short": "Met Office weather-lore + BBC Religions (usage attestation)",
-    "short_ar": "مكتب الأرصاد الجوية البريطاني + بي بي سي للأديان (توثيق استخدامي)",
-    "citation_ar": "صفحة مكتب الأرصاد الجوية البريطاني عن أمثال الطقس؛ صفحات بي بي سي ريليجنز. مثل إنجليزي تقليدي، توثيق استخدام."
+    "short": "BBC Newsround + Met Office weather lore",
+    "short_ar": "بي بي سي نيوز راوند + مكتب الأرصاد البريطاني",
+    "citation_ar": "بي بي سي نيوز راوند، ١٥ يوليو ٢٠١٩ (تنشر القافية بالصيغة نفسها المختبَرة هنا)؛ صفحة مكتب الأرصاد الجوية البريطاني عن أمثال الطقس (صيغة أقدم بضمير مهمل وتهجئة Swithun). مثل إنجليزي تقليدي، توثيق استخدام."
   },
   "testability": "testable",
   "not_testable_reason": null,
