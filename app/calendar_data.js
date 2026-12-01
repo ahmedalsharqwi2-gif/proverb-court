@@ -15,7 +15,7 @@ export const SEASON = { 1: 'akhet', 2: 'akhet', 3: 'akhet', 4: 'akhet', 5: 'pere
 export const SOURCES = {
   cce: { en: 'Coptic Encyclopedia', ar: 'الموسوعة القبطية' },
   ahram: { en: 'Ahram Gate', ar: 'بوابة الأهرام' },
-  press: { en: 'Egyptian press, 2015-2025 (Ahram 2015, Al Watan, Maspero, Youm7)', ar: 'الصحافة المصرية، ٢٠١٥-٢٠٢٥ (الأهرام ٢٠١٥، الوطن، ماسبيرو، اليوم السابع)' },
+  press: { en: 'Egyptian press, 2015-2025 (Ahram 2015, Al Watan, Maspero, Youm7)', ar: 'الصحافة المصرية، من ٢٠١٥ إلى ٢٠٢٥ (الأهرام ٢٠١٥، الوطن، ماسبيرو، اليوم السابع)' },
   nma: { en: 'National Media Authority', ar: 'الهيئة الوطنية للإعلام' },
 };
 
@@ -37,12 +37,12 @@ export const SAYINGS = {
     { ar: 'كيهك صباحك مساك', en: 'Kiahk: your morning is your evening.', status: 'DOC', src: 'cce' },
   ],
   5: [
-    { ar: 'طوبة تخلي الشابة كركوبة', en: 'Touba makes the young woman an old crone.', status: 'DOC', src: 'cce' },
+    { ar: 'طوبة تخلي الشابة كركوبة', en: 'Touba turns a young woman into a crone.', status: 'DOC', src: 'cce' },
     { ar: 'طوبة أبو البرد والعنوبة', en: 'Touba, father of cold and of aches.', status: 'DOC', src: 'cce' },
     { ar: 'أبرد من مية طوبة', en: "Colder than Touba's water.", status: 'DOC', src: 'cce' },
   ],
   6: [
-    { ar: 'أمشير أبو الزعابيب الكتير', en: 'Amshir, father of many gales.', status: 'PRESS', src: 'press' },
+    { ar: 'أمشير أبو الزعابيب الكتير', en: 'Amshir, father of the many whirlwinds.', status: 'PRESS', src: 'press' },
     { ar: 'الاسم طوبة والفعل أمشير', en: 'The name is Touba, the deed is Amshir.', status: 'DOC', src: 'cce' },
     { ar: 'أمشير يقول للزرع سير بلا تعسير', en: 'Amshir says to the crop: go on, without hardship.', status: 'DOC', src: 'cce' },
   ],
