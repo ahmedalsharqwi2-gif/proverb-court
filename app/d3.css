@@ -96,3 +96,6 @@ html[lang="ar"] .ch-proverb { font-family: var(--font-display-ar); }
 .cal-qr-table th, .cal-qr-table td { text-align: start; padding: 8px 10px; border-bottom: 1px solid var(--line, #e5dfd0); vertical-align: top; }
 .cal-qr-table thead th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted, #5a5a4f); }
 .cal-qr-ar { font-size: 1.1rem; }
+
+/* Mini stamps: small bold text needs a darker green to clear 4.5:1 on the tint */
+.stamp-mini.v-supported .stamp-word, .stamp-mini.v-supported .stamp-sub { color: #0F5C37; }

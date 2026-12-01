@@ -32,12 +32,14 @@ dependence-tolerant intervals for all nine Coptic entries:
 - C1 (supported): bootstrap lower bounds 0.55–0.64, **still above** the
   frozen 0.50 decision bar in all three cities.
 - C3 (supported, 75/75): degenerate interval [1.000, 1.000] — no
-  variability to resample.
+  variability to resample. The degenerate interval reflects zero observed variability in 75 years, not certainty about the future.
 - C2 (not_supported): bootstrap intervals remain far below the 0.25
   partial-support bar.
 
 Bootstrap intervals are equal to or narrower than Wilson throughout:
 no evidence that year-to-year dependence was hiding extra uncertainty.
+
+Narrower bootstrap intervals do not prove the years are independent. A block bootstrap with a fixed block length only tolerates dependence up to that length, and 75 years is a short record. The result says the dependence we could measure did not widen the intervals, nothing more.
 
 ## S3 — UK2 (lion/lamb): window-shift robustness
 

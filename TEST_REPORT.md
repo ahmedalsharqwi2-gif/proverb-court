@@ -5,7 +5,7 @@ Date: 2026-12-01. Branch `dev/spec-final`, deployed to `main`.
 ## Unit and consistency tests
 
 Command: `node --test tests/*.test.js`
-Result: **190 tests, 23 suites, 190 pass, 0 fail, 0 skipped** (about 3.5 s).
+Result: **213 tests, 23 suites, 213 pass, 0 fail, 0 skipped** (about 3.5 s).
 
 | Area | File | What it checks |
 |---|---|---|

@@ -147,6 +147,42 @@ error 2e-14; Wilson intervals for the 12 rate entries max abs error 2.1e-6 (JS u
 SciPy 1.959964). Newcombe has no SciPy implementation; it is checked by hand formula in
 `validation/validate.py` and in `supplementary.py`.
 
+## Baselines used, per claim
+
+Seven kinds of reference are kept apart. None is shown as predictive skill unless it is out-of-sample.
+
+1. Uniform random reference: 1/12 for rank claims, 50% for the C3 comparison. A reference, never evidence of skill.
+2. Seasonal climatological expectation: what the historical record says usually happens in that month.
+3. Historical observed frequency: the share seen in the other years, or in non-trigger years.
+4. Out-of-sample predictive skill: leave-one-year-out forecast scored on the held-out year.
+5. Statistical significance: an interval on a difference (Newcombe, Welch), or Fisher exact where noted.
+6. Practical significance: the size of the difference in the saying's own units.
+7. Developer-defined decision threshold: the declared bar in the frozen verdict rule.
+
+"Not computed" means we did not compute it. "Does not apply" means the baseline answers a different question than the claim asks.
+
+| Claim | Uniform | Seasonal | Observed frequency | Out-of-sample | Significance | Practical | Decision threshold |
+|---|---|---|---|---|---|---|---|
+| C1 Touba, 3 cities | 1/12 reference | Touba is the climatological winner, same rate as the proverb | Neighbouring months win in other years (Cairo: Kiahk 15/75, Amshir 7/75) | Leave-one-year-out forecast equals the proverb's rate | Wilson interval, no test | Hit rate vs 8.3% | 50% and 2x lift |
+| C2-a Amshir gales, 3 cities | 1/12 reference | Baramhat is the climatological winner in Cairo (29.3% vs Amshir 17.3%) | Cairo: Baramhat 22/75, Amshir 13/75 | Leave-one-year-out forecast scores above the proverb in Cairo | Wilson interval, no test | Hit rate vs 8.3% | 50% and 2x lift |
+| C2-b Amshir mean wind | 1/12 reference | Not computed | Rank frequencies stored in the verdict file | Not computed | Wilson interval, no test | Hit rate vs 8.3% | 50% and 2x lift |
+| C3 Babah vs Thout, 3 cities | 50% reference | Does not apply: the claim compares two months, not a rank | Not computed beyond the 75/75 count | Not computed | Wilson interval, no test | Mean tmin difference | Frozen bar (supported_min 0.62) |
+| C6 Baramhat | Does not apply | Does not apply | Does not apply | Does not apply | Does not apply | Does not apply | Does not apply: not testable with weather data |
+| G1 St Swithin | Does not apply | Not computed | Base rate over all years, and non-trigger years (disjoint check) | Not computed | Newcombe interval; Fisher exact on the disjoint check | Difference in percentage points | Newcombe interval must exclude 0 |
+| UK1 Candlemas wind | Does not apply | Not computed | Non-trigger years' mean share | Not computed | Welch interval | Difference in percentage points | Welch interval must exclude 0 |
+| UK2 lion/lamb | 1/3 reference | Not computed | Tercile frequencies | Not computed | Wilson interval vs 1/3 | Difference from 1/3 | Wilson interval must exclude 1/3 |
+
+The table groups the 15 numeric verdict entries and C6 by claim, so places share a row. Per-place figures sit in `validation/supplementary.json` and `validation/seasonal_baseline.json`.
+
+## Information leakage and selection
+
+- C1 and C2 definitions were pinned after exploratory reads of the same 76-year series (2026-11-30), so they are not confirmatory. C2's primary interpretation changed from mean wind to gusts after those reads.
+- The shipped fixtures and verdicts were regenerated after the C2 change. No exploratory output was shipped as a verdict. Every stored verdict re-derives from the frozen rules by `tests/claims_consistency.test.js`.
+- The G1, C3, UK1 and UK2 definitions were committed before their first verdict run, but the commit history cannot prove the order, so the freeze is disclosed as a claim about our process.
+- FR-01 and FR-03 were frozen with a recorded hash and timestamp before any Paris metric was computed.
+- Selection bias: we chose which sayings to test and which cities to use. A saying that failed the first sanity read might have been dropped without a record. The seven tested sayings are not a random sample of folklore, and the verdicts do not generalise to proverbs as a class.
+- The 1991-2020 normals used by FR-01 include tested years (see the declared limitation below).
+
 ## Declared limitation: FR-01 normals overlap the tested years
 
 FR-01 (Noël au balcon, Pâques au tison) measures each day against the 1991-2020 normal of that calendar day. Those thirty years are also among the years being tested (1950-2025), so the baseline is not independent of the data it judges. This follows Météo-France's own convention, which is what makes the result comparable with their published count, and the frozen definition fixes it in advance. Single-day normals are also noisy. The effect is small next to the sampling uncertainty shown by the interval, but it is a stated limitation, not a solved one.
