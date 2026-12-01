@@ -1,0 +1,11 @@
+/* Self-hosted fonts (SIL OFL 1.1, see fonts/LICENSES.md). No third-party font requests. */
+@font-face { font-family: 'Fraunces'; font-weight: 600; font-style: normal; font-display: swap; src: url('fonts/web/Fraunces-600.woff') format('woff'); }
+@font-face { font-family: 'Fraunces'; font-weight: 700; font-style: normal; font-display: swap; src: url('fonts/web/Fraunces-700.woff') format('woff'); }
+@font-face { font-family: 'El Messiri'; font-weight: 600; font-style: normal; font-display: swap; src: url('fonts/web/ElMessiri-600.woff') format('woff'); }
+@font-face { font-family: 'El Messiri'; font-weight: 700; font-style: normal; font-display: swap; src: url('fonts/web/ElMessiri-700.woff') format('woff'); }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 400; font-style: normal; font-display: swap; src: url('fonts/web/PlexSans-400.woff') format('woff'); }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 600; font-style: normal; font-display: swap; src: url('fonts/web/PlexSans-600.woff') format('woff'); }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 700; font-style: normal; font-display: swap; src: url('fonts/web/PlexSans-700.woff') format('woff'); }
+@font-face { font-family: 'IBM Plex Sans Arabic'; font-weight: 400; font-style: normal; font-display: swap; src: url('fonts/web/PlexSansArabic-400.woff') format('woff'); }
+@font-face { font-family: 'IBM Plex Sans Arabic'; font-weight: 600; font-style: normal; font-display: swap; src: url('fonts/web/PlexSansArabic-600.woff') format('woff'); }
+@font-face { font-family: 'IBM Plex Sans Arabic'; font-weight: 700; font-style: normal; font-display: swap; src: url('fonts/web/PlexSansArabic-700.woff') format('woff'); }

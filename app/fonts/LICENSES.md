@@ -1,7 +1,7 @@
 # Card fonts
 
 All four families are licensed under the SIL Open Font License 1.1 (full texts: `OFL-Fraunces.txt`, `OFL-ElMessiri.txt`, `OFL-IBMPlex.txt`, fetched from the google/fonts repository). Files were downloaded unmodified from
-Google Fonts (fonts.gstatic.com) on 2026-12-01 and are embedded in exported PNG (drawn with them) and SVG (base64).
+Google Fonts (fonts.gstatic.com) on 2026-12-01 and are served from this site (WOFF copies in `web/`, converted losslessly with fontTools; `fonts.css` declares them, so the app makes no request to Google). They are embedded in exported PNG (drawn with them) and SVG (base64).
 
 | Family | Files | Source |
 |---|---|---|
