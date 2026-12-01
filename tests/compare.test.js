@@ -11,7 +11,7 @@ const ROWS3 = [
 
 test('EN: mixed verdicts name both groups', () => {
   const s = compareTakeaway(ROWS3, 'en');
-  assert.equal(s, "Holds in Cairo and Alexandria — doesn't hold in Aswan.");
+  assert.equal(s, "Supported in Cairo and Alexandria; not supported in Aswan.");
 });
 
 test('AR: mixed verdicts name both groups in Arabic only', () => {
@@ -24,7 +24,7 @@ test('AR: mixed verdicts name both groups in Arabic only', () => {
 
 test('EN: all agree collapses to one clause', () => {
   const rows = ROWS3.map(r => ({ ...r, verdictKey: 'supported' }));
-  assert.equal(compareTakeaway(rows, 'en'), 'Holds in Cairo, Alexandria and Aswan.');
+  assert.equal(compareTakeaway(rows, 'en'), 'Supported in Cairo, Alexandria and Aswan.');
 });
 
 test('EN: inconclusive and no-data groups appear', () => {
@@ -33,7 +33,7 @@ test('EN: inconclusive and no-data groups appear', () => {
     { place: 'aswan', verdictKey: null },
   ];
   const s = compareTakeaway(rows, 'en');
-  assert.ok(s.includes("can't decide in Cairo"), s);
+  assert.ok(s.includes('Inconclusive in Cairo'), s);
   assert.ok(s.includes('Aswan: not enough data'), s);
 });
 

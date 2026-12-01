@@ -105,11 +105,12 @@ export function compareTakeaway(rows, lang) {
     if (nodata.length) out += (out ? '. ' : '') + `${join(nodata)}: لا توجد بيانات كافية`;
     return out ? out + '.' : '';
   }
-  if (holds.length) parts.push(`Holds in ${join(holds)}`);
-  if (fails.length) parts.push(`doesn't hold in ${join(fails)}`);
-  if (undecided.length) parts.push(`the data can't decide in ${join(undecided)}`);
-  if (nodata.length) parts.push(`${join(nodata)}: not enough data`);
-  return parts.length ? parts.join(' — ') + '.' : '';
+  if (holds.length) parts.push(`${parts.length ? 's' : 'S'}upported in ${join(holds)}`);
+  if (fails.length) parts.push(`${parts.length ? 'n' : 'N'}ot supported in ${join(fails)}`);
+  if (undecided.length) parts.push(`${parts.length ? 'i' : 'I'}nconclusive in ${join(undecided)}`);
+  let out = parts.join('; ');
+  if (nodata.length) out += (out ? '. ' : '') + `${join(nodata)}: not enough data`;
+  return out ? out + '.' : '';
 }
 
 // Local names via PLACES; small wrappers keep the pure function free of
