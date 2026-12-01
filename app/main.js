@@ -3,12 +3,13 @@
 import { t, setLang, getLang, applyDocumentLang, onLangChange, placeIds } from './i18n.js';
 import { renderHome, renderClaim } from './ui.js';
 import { renderLab, setLabFromParams, labParams } from './lab.js';
+import { renderCalendar, calendarParams, setCalendarFromParams } from './calendar.js';
 import './ar_overrides.js';
 
 const state = {
   lang: getLang(),
   place: 'cairo',        // default place
-  screen: 'cases',       // 'cases' | 'lab'
+  screen: 'cases',       // 'cases' | 'lab' | 'calendar'
   claimId: null,         // null → home screen
   interp: null,          // interpretation id within current claim
 };
@@ -53,6 +54,7 @@ function readHash() {
   const lg = h.get('lang');
   if (lg === 'en' || lg === 'ar') setLang(lg);
   if (h.get('screen') === 'lab') { state.screen = 'lab'; setLabFromParams(h); }
+  if (h.get('screen') === 'calendar') { state.screen = 'calendar'; setCalendarFromParams(h); }
   const cid = h.get('claim');
   if (cid && CLAIM_IDS.includes(cid)) {
     state.claimId = cid;
@@ -77,6 +79,9 @@ function writeHash() {
   if (state.screen === 'lab') {
     p.set('screen', 'lab');
     for (const [k, v] of labParams()) p.set(k, v);
+  } else if (state.screen === 'calendar') {
+    p.set('screen', 'calendar');
+    for (const [k, v] of calendarParams()) p.set(k, v);
   } else if (state.claimId) {
     p.set('claim', state.claimId);
     if (state.interp) p.set('interp', state.interp);
@@ -91,17 +96,21 @@ function writeHash() {
 function homeEl()   { return document.getElementById('screen-home'); }
 function claimEl()  { return document.getElementById('screen-claim'); }
 function labEl()    { return document.getElementById('screen-lab'); }
+function calEl()    { return document.getElementById('screen-calendar'); }
 
 function rerender() {
-  const claim = state.screen === 'lab' ? null : claims.find(c => c.id === state.claimId);
-  document.body.dataset.screen = state.screen === 'lab' ? 'lab' : (claim ? 'claim' : 'home');
+  const other = state.screen === 'lab' || state.screen === 'calendar';
+  const claim = other ? null : claims.find(c => c.id === state.claimId);
+  document.body.dataset.screen = state.screen === 'lab' ? 'lab' : (state.screen === 'calendar' ? 'calendar' : (claim ? 'claim' : 'home'));
   labEl().hidden = state.screen !== 'lab';
+  calEl().hidden = state.screen !== 'calendar';
   if (state.screen === 'lab') renderLab(labEl());
+  if (state.screen === 'calendar') renderCalendar(calEl(), ctx());
   refreshNav();
   // Always keep the hidden screen current too, so a language switch can never
   // leave a stale-language home behind a claim (and vice versa).
   renderHome(homeEl(), ctx());
-  if (state.screen === 'lab') {
+  if (other) {
     homeEl().hidden = true; claimEl().hidden = true; claimEl().textContent = '';
   } else if (!claim) {
     homeEl().hidden = false;
@@ -126,6 +135,7 @@ function ctx() {
              (state.claimId ? null : claims[0]);
     },
     actions: {
+      refreshCalendar() { rerender(); },
       openClaim(id) {
         state.screen = 'cases';
         state.claimId = id;
@@ -188,17 +198,18 @@ function renderFooter() {
 // ---------- navigation ----------
 
 function refreshNav() {
-  const cur = state.screen === 'lab' ? 'lab' : 'home';
+  const cur = state.screen === 'lab' ? 'lab' : (state.screen === 'calendar' ? 'calendar' : 'home');
   document.getElementById('site-nav').setAttribute('aria-label', t('nav.label'));
   for (const b of document.querySelectorAll('.nav-link')) {
     const k = b.dataset.nav;
-    b.textContent = k === 'lab' ? t('nav.lab') : t('nav.cases');
+    b.textContent = k === 'lab' ? t('nav.lab') : (k === 'calendar' ? t('nav.calendar') : t('nav.cases'));
     if (k === cur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   }
 }
 function wireNav() {
   document.getElementById('nav-home').addEventListener('click', () => { state.screen = 'cases'; state.claimId = null; rerender(); window.scrollTo({ top: 0 }); });
   document.getElementById('nav-lab').addEventListener('click', () => { state.screen = 'lab'; rerender(); window.scrollTo({ top: 0 }); });
+  document.getElementById('nav-calendar').addEventListener('click', () => { state.screen = 'calendar'; rerender(); window.scrollTo({ top: 0 }); });
   window.addEventListener('lab-changed', writeHash);
 }
 

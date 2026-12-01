@@ -1,0 +1,162 @@
+// calendar.js — Coptic Calendar screen ("The calendar on trial").
+// Dates are computed from the Coptic year by engine/calendar.js, never typed in.
+// The screen is cultural context plus a door to the cases; it makes no weather claims of its own.
+
+import { toCoptic, fromCoptic, copticMonthLength } from '../engine/calendar.js';
+import { t, getLang, formatNumber, translations } from './i18n.js';
+import { monthName } from './lab_i18n.js';
+import { CLAIM_MONTH, SEASON, SOURCES, SAYINGS } from './calendar_data.js';
+
+Object.assign(translations.en, {
+  'cal.title': 'The Coptic calendar',
+  'cal.intro': 'Thirteen months, each with its own sayings. Dates are worked out from the Coptic year you pick, not typed in.',
+  'cal.year': 'Coptic year',
+  'cal.yearAM': '{y} A.M.',
+  'cal.prev': 'Previous year', 'cal.next': 'Next year', 'cal.today': 'Today',
+  'cal.todayLine': 'Today, {g}, is {d} {m}, Coptic year {y}.',
+  'cal.grid': 'Months of the Coptic year',
+  'cal.days': '{n} days',
+  'cal.case': 'Case {id}',
+  'cal.nocase': 'No case',
+  'cal.sayings': 'Sayings',
+  'cal.nosaying': 'No saying is recorded for this month in the sources consulted. None is supplied here.',
+  'cal.tested': 'The app tests this month in Case {id}.',
+  'cal.open': 'Open the case',
+  'cal.notTested': 'The app does not test a saying for this month.',
+  'cal.recon': 'Arabic script reconstructed from a transliteration; provisional.',
+  'cal.variants': 'Two recorded wordings that differ by one letter and mean opposite things. Both are kept.',
+  'cal.s.DOC': 'Documented', 'cal.s.PRESS': 'Press-reported',
+  'cal.src': 'Source',
+  'cal.season.akhet': 'Flood season (Akhet)', 'cal.season.peret': 'Growing season (Peret)', 'cal.season.shemu': 'Harvest season (Shemu)',
+  'cal.season.none': 'Five or six extra days at the end of the year',
+  'cal.caution': 'The farming calendar behind these sayings belongs to the basin-irrigation era, before the Aswan High Dam. It is history and folklore, not a planting guide and not a forecast.',
+  'cal.name13': 'Nasie',
+});
+Object.assign(translations.ar, {
+  'cal.title': 'التقويم القبطي',
+  'cal.intro': 'ثلاثة عشر شهرًا، لكل شهر أمثاله. التواريخ تُحسب من السنة القبطية التي تختارها، وليست مكتوبة يدويًا.',
+  'cal.year': 'السنة القبطية',
+  'cal.yearAM': '{y} للشهداء',
+  'cal.prev': 'السنة السابقة', 'cal.next': 'السنة التالية', 'cal.today': 'اليوم',
+  'cal.todayLine': 'اليوم، {g}، هو {d} {m} من السنة القبطية {y}.',
+  'cal.grid': 'أشهر السنة القبطية',
+  'cal.days': '{n} أيام',
+  'cal.case': 'القضية {id}',
+  'cal.nocase': 'لا قضية',
+  'cal.sayings': 'الأمثال',
+  'cal.nosaying': 'لا يوجد مثل مسجّل لهذا الشهر في المصادر التي رُجع إليها، ولا نضيف مثلًا من عندنا.',
+  'cal.tested': 'يختبر التطبيق هذا الشهر في القضية {id}.',
+  'cal.open': 'افتح القضية',
+  'cal.notTested': 'لا يختبر التطبيق مثلًا لهذا الشهر.',
+  'cal.recon': 'النص العربي أُعيدت كتابته من نقل صوتي؛ وهو مؤقت.',
+  'cal.variants': 'صيغتان مسجّلتان تختلفان بحرف واحد وتعنيان عكس بعضهما. أبقينا الاثنتين.',
+  'cal.s.DOC': 'موثّق', 'cal.s.PRESS': 'منقول عن الصحافة',
+  'cal.src': 'المصدر',
+  'cal.season.akhet': 'موسم الفيضان', 'cal.season.peret': 'موسم الإنبات والنمو', 'cal.season.shemu': 'موسم الحصاد',
+  'cal.season.none': 'خمسة أيام أو ستة في آخر السنة',
+  'cal.caution': 'التقويم الزراعي وراء هذه الأمثال يعود إلى عهد الري بالحياض، قبل السد العالي. هو تاريخ وفلكلور، وليس دليلًا للزراعة ولا توقعًا للطقس.',
+  'cal.name13': 'النسيء',
+});
+
+const ST = { year: null, month: null, nowYear: null };
+
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+const mName = (m) => (m === 13 ? t('cal.name13') : monthName('coptic', m));
+const gName = (g) => monthName('gregorian', g);
+const caseNo = (id) => (getLang() === 'ar' ? formatNumber(id.slice(1)) : id);
+
+function isoToday() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+const parts = (iso) => { const [y, m, d] = iso.split('-').map(Number); return { y, m, d }; };
+
+/** "11 Sep – 10 Oct" computed for one Coptic month of one Coptic year. */
+export function monthRange(cy, m) {
+  const a = parts(fromCoptic({ year: cy, month: m, day: 1 }));
+  const b = parts(fromCoptic({ year: cy, month: m, day: copticMonthLength(cy, m) }));
+  return { a, b, days: copticMonthLength(cy, m) };
+}
+function rangeText(cy, m) {
+  const { a, b } = monthRange(cy, m);
+  const short = (x) => `${formatNumber(x.d)} ${gName(x.m)}`;
+  return `${short(a)} – ${short(b)}`;
+}
+
+export function calendarParams() { return ST.year ? [['cy', ST.year], ['cm', ST.month]] : []; }
+export function setCalendarFromParams(h) {
+  const y = Number(h.get('cy')), m = Number(h.get('cm'));
+  if (Number.isInteger(y) && y >= 1600 && y <= 1900) ST.year = y;
+  if (Number.isInteger(m) && m >= 1 && m <= 13) ST.month = m;
+}
+
+export function renderCalendar(root, ctx) {
+  const iso = isoToday();
+  const today = toCoptic(iso);
+  ST.nowYear = today.year;
+  if (!ST.year) ST.year = today.year;
+  if (!ST.month) ST.month = today.month;
+  root.textContent = '';
+  const viewingNow = ST.year === today.year;
+
+  root.append(el('h1', 'lab-title', t('cal.title')), el('p', 'lab-intro', t('cal.intro')));
+  const g = parts(iso);
+  root.append(el('p', 'cal-today', fill(t('cal.todayLine'), { g: `${formatNumber(g.d)} ${gName(g.m)} ${formatNumber(g.y)}`, d: formatNumber(today.day), m: mName(today.month), y: formatNumber(today.year) })));
+
+  const bar = el('div', 'cal-yearbar');
+  const mkBtn = (label, dy) => { const b = el('button', 'btn', label); b.type = 'button'; b.addEventListener('click', () => { ST.year += dy; ctx.actions.refreshCalendar(); }); return b; };
+  const yl = el('span', 'cal-year', `${t('cal.year')}: ${fill(t('cal.yearAM'), { y: formatNumber(ST.year) })}`);
+  yl.setAttribute('role', 'status');
+  bar.append(mkBtn(t('cal.prev'), -1), yl, mkBtn(t('cal.next'), +1));
+  if (!viewingNow) { const b = el('button', 'btn', t('cal.today')); b.type = 'button'; b.addEventListener('click', () => { ST.year = today.year; ST.month = today.month; ctx.actions.refreshCalendar(); }); bar.append(b); }
+  root.append(bar);
+
+  const grid = el('div', 'cal-grid');
+  grid.setAttribute('role', 'group'); grid.setAttribute('aria-label', t('cal.grid'));
+  for (let m = 1; m <= 13; m++) {
+    const b = el('button', 'cal-tile' + (viewingNow && m === today.month ? ' is-today' : ''));
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(ST.month === m));
+    b.append(el('span', 'cal-tile-name', mName(m)), el('span', 'cal-tile-range', rangeText(ST.year, m)));
+    const cid = CLAIM_MONTH[m];
+    b.append(el('span', 'cal-tile-meta' + (cid ? ' has-case' : ''), cid ? fill(t('cal.case'), { id: caseNo(cid) }) : (m === 13 ? fill(t('cal.days'), { n: formatNumber(monthRange(ST.year, 13).days) }) : '')));
+    if (viewingNow && m === today.month) b.append(el('span', 'cal-today-badge', t('cal.today')));
+    b.addEventListener('click', () => { ST.month = m; ctx.actions.refreshCalendar(); });
+    grid.append(b);
+  }
+  root.append(grid);
+
+  // Detail panel
+  const m = ST.month;
+  const panel = el('section', 'cal-detail');
+  panel.setAttribute('aria-label', mName(m));
+  panel.append(el('h2', 'lab-h', mName(m)));
+  panel.append(el('p', 'lab-small', `${rangeText(ST.year, m)} · ${fill(t('cal.yearAM'), { y: formatNumber(ST.year) })} · ${SEASON[m] ? t('cal.season.' + SEASON[m]) : t('cal.season.none')}`));
+  const cid = CLAIM_MONTH[m];
+  if (cid) {
+    const row = el('p', 'cal-case');
+    row.append(el('span', null, fill(t('cal.tested'), { id: caseNo(cid) }) + ' '));
+    const open = el('button', 'btn', t('cal.open')); open.type = 'button';
+    open.addEventListener('click', () => ctx.actions.openClaim(cid));
+    row.append(open); panel.append(row);
+  } else panel.append(el('p', 'lab-small', t('cal.notTested')));
+
+  panel.append(el('h3', 'lab-h3', t('cal.sayings')));
+  const list = SAYINGS[m] || [];
+  if (!list.length) panel.append(el('p', 'lab-small', t('cal.nosaying')));
+  const lang = getLang();
+  const ul = el('ul', 'cal-sayings');
+  for (const s of list) {
+    const li = el('li', 'cal-saying');
+    const ar = el('p', 'cal-saying-ar', s.ar); ar.lang = 'ar'; ar.dir = 'rtl';
+    li.append(ar);
+    if (lang === 'en') li.append(el('p', 'cal-saying-en', s.en));
+    const meta = el('p', 'lab-small');
+    meta.append(el('span', 'cal-badge cal-badge-' + s.status.toLowerCase(), t('cal.s.' + s.status)), document.createTextNode(` · ${t('cal.src')}: ${SOURCES[s.src][lang]}`));
+    li.append(meta);
+    if (s.recon) li.append(el('p', 'lab-small', t('cal.recon')));
+    ul.append(li);
+  }
+  panel.append(ul);
+  if (list.some((s) => s.variantOf)) panel.append(el('p', 'lab-small', t('cal.variants')));
+  panel.append(el('p', 'lab-warn', t('cal.caution')));
+  root.append(panel);
+}
