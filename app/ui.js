@@ -114,12 +114,10 @@ function claimCard(claim, state, actions, claims) {
   foot.append(open);
 
   card.append(no, prov, foot);
+  // The inner button is the single keyboard/screen-reader control (no nested interactive
+  // roles); the whole card stays clickable for mouse and touch.
+  open.setAttribute('aria-label', t('home.open') + ': ' + provText(claim));
   card.addEventListener('click', () => actions.openClaim(claim.id));
-  card.setAttribute('role', 'button');
-  card.tabIndex = 0;
-  card.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); actions.openClaim(claim.id); }
-  });
   return card;
 }
 
