@@ -519,7 +519,7 @@ export function buildSharePanel({ claim, interp, place, v, bet, claimIndex, t })
   const ui = CARD_STR[getLang() === 'ar' ? 'ar' : 'en'];
   const section = el('section', 'share-section');
   section.id = 'share';
-  section.append(el('h3', 'box-title', t('share.title')));
+  section.append(el('h2', 'box-title', t('share.title')));
   if (!bet) {
     const b = el('button', 'btn btn-ghost share-locked', ui.betFirst);
     b.type = 'button'; b.disabled = true;
