@@ -46,3 +46,9 @@ test('AR: no-data city is named', () => {
   assert.ok(s.includes('أسوان'), s);
   assert.ok(s.includes('مفيش بيانات'), s);
 });
+
+test('AR: all-fail starts without a conjunction', () => {
+  const rows = ROWS3.map(r => ({ ...r, verdictKey: 'not_supported' }));
+  const s = compareTakeaway(rows, 'ar');
+  assert.ok(s.startsWith('مش بيثبت في'), s);
+});

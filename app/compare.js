@@ -38,8 +38,8 @@ export function compareTakeaway(rows, lang) {
   const parts = [];
   if (lang === 'ar') {
     if (holds.length) parts.push(`بيثبت في ${join(holds)}`);
-    if (fails.length) parts.push(`ومش بيثبت في ${join(fails)}`);
-    if (undecided.length) parts.push(`والبيانات مش حاسمة في ${join(undecided)}`);
+    if (fails.length) parts.push(`${parts.length ? 'و' : ''}مش بيثبت في ${join(fails)}`);
+    if (undecided.length) parts.push(`${parts.length ? 'و' : ''}البيانات مش حاسمة في ${join(undecided)}`);
     if (nodata.length) parts.push(`— ${join(nodata)}: مفيش بيانات كفاية`);
     return parts.length ? parts.join(' ') + '.' : '';
   }
