@@ -1,0 +1,42 @@
+# Final-release spec checklist (live tracker)
+
+Source: Ahmed's "Final Excellence, Innovation & Competition Release" spec (received 2026-12-01).
+Statuses: VERIFIED COMPLETE / IMPLEMENTED BUT NOT VERIFIED / PARTIALLY COMPLETE / BLOCKED / NOT STARTED.
+Nothing is VERIFIED COMPLETE without evidence named in the Evidence column. Updated at each commit.
+Branch: dev/spec-final (baseline tag baseline-4bae099). Deadline verified: 2026-12-04 14:00 PT = 2026-12-05 00:00 Cairo.
+
+| # | Item | Status | Evidence / note |
+|---|------|--------|-----------------|
+| 0.1 | Inspect recent commits and branches | VERIFIED COMPLETE | main and dev/final-upgrade at 4bae099, 60 commits |
+| 0.2 | Read existing specs, methodology, validation, provenance, submission, design docs | PARTIALLY COMPLETE | METHODOLOGY, DATA_PROVENANCE read; others re-read in Phase 18 pass |
+| 0.3 | Run complete test suite | VERIFIED COMPLETE | 157/157 on baseline, 162/162 after Phase 1 |
+| 0.4 | Run independent Python validation | VERIFIED COMPLETE | 16/16 entries reproduced |
+| 0.5 | Recompute all verdicts | NOT STARTED | run scripts/compute_verdicts.mjs and diff app/verdicts.json |
+| 0.6 | Inspect deployed app in a real browser | NOT STARTED | |
+| 0.7 | Desktop and mobile screenshots | NOT STARTED | |
+| 0.8 | Test every existing interaction | NOT STARTED | |
+| 0.9 | Identify incomplete features and regressions | NOT STARTED | |
+| 0.10 | Dedicated branch + recoverable baseline | VERIFIED COMPLETE | tag baseline-4bae099, branch dev/spec-final pushed |
+| 1.1 | Independent validation incl. SciPy/R cross-check | PARTIALLY COMPLETE | t, Welch, Wilson vs SciPy (validation/supplementary.json). Still to list: tie handling, units, wind direction, period blocks |
+| 1.2 | Better baselines (seasonal/out-of-sample) | PARTIALLY COMPLETE | leave-one-out climatology for C1/C2 (METHODOLOGY). Not yet for C3, G1, UK1, UK2; not yet in the app UI |
+| 1.3 | Dependence, overlap, small sample, multiple comparisons, sensitivity, leakage | PARTIALLY COMPLETE | G1 disjoint, autocorrelation, block bootstrap, Bonferroni note done. Threshold sensitivity exists in validation/SENSITIVITY.md; leakage review to write |
+| 1.4 | Honest hypothesis provenance preserved everywhere | NOT STARTED | grep pass over README, METHODOLOGY, app, SUBMISSION |
+| 1.5 | Verdict interpretation: what tested, what it does not prove, inconclusive != false | NOT STARTED | planned in-app |
+| 1.6 | Data provenance, checksums, manifest, refetch gap | PARTIALLY COMPLETE | MANIFEST.json + test done; Aswan refetch gap cannot be closed (disclosed) so BLOCKED for that sub-point |
+| 2.1-2.5 | Science Lab (builder, live preview EN/AR, workflow, output, save/share/export) | NOT STARTED | |
+| 3.1-3.4 | Interactive Coptic Calendar | NOT STARTED | |
+| 4.1-4.4 | Belief Challenge | NOT STARTED | |
+| 5 | Evidence Explorer upgrade | NOT STARTED | |
+| 6 | Geographic comparison refinement | NOT STARTED | |
+| 7 | PNG verdict cards 1080x1080 and 1080x1920 EN/AR | NOT STARTED | SVG + QR already shipped |
+| 8.1-8.5 | Visual design, homepage, courtroom flow, motion, mobile widths 320-1440 | NOT STARTED | |
+| 9 | Arabic/English language excellence | NOT STARTED | existing i18n purity test passes |
+| 10 | Accessibility (WCAG 2.2 AA target) | NOT STARTED | |
+| 11 | Classroom mode / printable activity | NOT STARTED | |
+| 12 | COMPETITIVE_ANALYSIS.md, PRODUCT_ROADMAP.md | NOT STARTED | |
+| 13 | Performance, reliability, security | NOT STARTED | |
+| 14 | Kiro integration and evidence, hook check | PARTIALLY COMPLETE | hook file read: runs node --test on save of engine/app/claims/tests files. Not yet verified to fire in Kiro (no Kiro IDE here) |
+| 15 | Comprehensive release testing + Playwright e2e | NOT STARTED | |
+| 16 | Competition compliance | PARTIALLY COMPLETE | rules read live 2026-12-01: deadline, license, /.kiro, public repo, video <3 min, new-project window OK. Kiro-use write-up and Frankenstein statement still to write |
+| 17 | Demo video v4 | NOT STARTED | v3 (2:16.6) is the fallback |
+| 18 | Submission package (16 documents) | NOT STARTED | |
