@@ -1062,3 +1062,5 @@ html[dir="rtl"] .xblock-est { transform: translate(50%, -50%) rotate(45deg); }
 @media (max-width: 719px) {
   .xblock-row { grid-template-columns: 76px 1fr auto; gap: 8px; }
 }
+.xband-end.xband-low2 { top: 44px; }
+.xband-staggered { margin-bottom: 52px; }

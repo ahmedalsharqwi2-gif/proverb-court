@@ -158,10 +158,18 @@ function renderBand(band, verdictKey) {
   tick.style.insetInlineStart = pctOf(band.tick, lo, span) + '%';
   const tickLab = el('div', 'xband-tick-label', tickLabel);
   tickLab.style.insetInlineStart = pctOf(band.tick, lo, span) + '%';
+  const tickPct = pctOf(band.tick, lo, span);
+  const loPct = pctOf(band.lo, lo, span);
+  const hiPct = pctOf(band.hi, lo, span);
   const loLab = el('span', 'xband-end xband-end-lo', formatPct(band.lo, 1));
-  loLab.style.insetInlineStart = pctOf(band.lo, lo, span) + '%';
+  loLab.style.insetInlineStart = loPct + '%';
   const hiLab = el('span', 'xband-end xband-end-hi', formatPct(band.hi, 1));
-  hiLab.style.insetInlineStart = pctOf(band.hi, lo, span) + '%';
+  hiLab.style.insetInlineStart = hiPct + '%';
+  // stagger: when the chance tick crowds a band-end label, drop that label
+  // to a second row so the two never overlap (common when the interval's
+  // lower bound sits near the baseline, e.g. C2)
+  if (Math.abs(tickPct - loPct) < 8) { loLab.classList.add('xband-low2'); wrap.classList.add('xband-staggered'); }
+  if (Math.abs(tickPct - hiPct) < 8) { hiLab.classList.add('xband-low2'); wrap.classList.add('xband-staggered'); }
   const estLab = el('span', 'xband-est-label', formatPct(band.est, 1));
   estLab.style.insetInlineStart = pctOf(band.est, lo, span) + '%';
   track.append(bandEl, diamond, tick);
