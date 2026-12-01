@@ -152,7 +152,7 @@ Object.assign(translations.ar, {
   'lab.col.diff': 'الفرق', 'lab.col.trig': 'مُحفِّز؟', 'lab.col.out': 'نتيجة؟', 'lab.col.tie': 'تعادل',
   'lab.yes': 'نعم', 'lab.no': 'لا',
   'lab.export.h': 'احفظ وشارك', 'lab.save': 'احفظ على هذا الجهاز', 'lab.saved': 'تم الحفظ.', 'lab.copy': 'انسخ الرابط', 'lab.copied': 'تم نسخ الرابط.',
-  'lab.copyFail': 'تعذّر النسخ. حدّد شريط العنوان لنسخ الرابط.', 'lab.csv': 'نزّل CSV', 'lab.report': 'نزّل التقرير (JSON)',
+  'lab.copyFail': 'تعذّر النسخ. حدّد شريط العنوان لنسخ الرابط.', 'lab.csv': 'نزّل جدول البيانات', 'lab.report': 'نزّل التقرير الكامل',
   'lab.mine.h': 'تجاربك المحفوظة', 'lab.mine.none': 'لا شيء محفوظ بعد.', 'lab.open': 'افتح', 'lab.delete': 'احذف',
   'lab.storageOff': 'الحفظ غير متاح في هذا المتصفح. الروابط والتنزيلات تعمل كالمعتاد.',
   'lab.linkBad': 'رابط التجربة غير صالح فتم تجاهله.',
