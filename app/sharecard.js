@@ -136,11 +136,13 @@ export function shareCardSVG(o) {
 
   const url = `https://ahmedalsharqwi2-gif.github.io/proverb-court/app/#lang=${lang}&claim=${claim.id}&interp=${interp.id}&place=${place}`;
 
-  // text anchoring helpers
+  // Anchors: SVG start/end follow each element's own direction, so every
+  // text sets direction explicitly (Arabic rtl, Latin ltr) and 'start'
+  // always means the reading-start edge. Position xStart/xEnd accordingly.
   const xStart = rtl ? MR : ML;
   const xEnd = rtl ? ML : MR;
-  const aStart = rtl ? 'end' : 'start';
-  const aEnd = rtl ? 'start' : 'end';
+  const aStart = 'start';
+  const aEnd = 'end';
 
   // header
   const headY = story ? 268 : 148;
@@ -150,7 +152,7 @@ export function shareCardSVG(o) {
   g += `<g transform="translate(${iconX} ${headY - 40}) scale(2)" fill="none" stroke="${C.brand}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${SCALES_PATH}</g>`;
   g += `<text x="${rtl ? MR - 60 : ML + 60}" y="${headY}" font-family="${ui}" font-weight="700" font-size="30" letter-spacing="${rtl ? 0 : 3.6}" fill="${C.brand}" text-anchor="${aStart}" direction="${rtl ? 'rtl' : 'ltr'}">${esc(s.wordmark)}</text>`;
   const placeLabel = (PLACES[place] || { en: place, ar: place })[lang];
-  g += `<text x="${xEnd}" y="${headY}" font-family="${ui}" font-weight="600" font-size="26" fill="${C.ink2}" text-anchor="${aEnd}">${esc(`${s.caseW} ${num(claimNo, lang)} · ${placeLabel}`)}</text>`;
+  g += `<text x="${xEnd}" y="${headY}" font-family="${ui}" font-weight="600" font-size="26" fill="${C.ink2}" text-anchor="${aEnd}" direction="${rtl ? 'rtl' : 'ltr'}">${esc(`${s.caseW} ${num(claimNo, lang)} · ${placeLabel}`)}</text>`;
 
   // proverb
   const provSize = story ? (rtl ? 80 : 76) : (rtl ? 68 : 64);
@@ -198,8 +200,9 @@ export function shareCardSVG(o) {
   g += qrRects(url, qrX, fY, 160, 16);
   const txX = rtl ? qrX - 32 : qrX + 192;
   g += `<text x="${txX}" y="${fY + 58}" font-family="${ui}" font-size="24" fill="${C.ink2}" text-anchor="${aStart}" direction="${rtl ? 'rtl' : 'ltr'}">${esc(s.see)}</text>`;
-  g += `<text x="${txX}" y="${fY + 108}" font-family="${ui}" font-weight="600" font-size="30" fill="${C.brand}" text-anchor="${aStart}">${esc(s.site)}</text>`;
-  g += `<text x="${txX}" y="${fY + 148}" font-family="${ui}" font-weight="600" font-size="22" fill="${C.ink2}" text-anchor="${aStart}">${esc(`${claim.id}/${interp.id}/${place}`)}</text>`;
+  const aLatin = rtl ? 'end' : 'start';
+  g += `<text x="${txX}" y="${fY + 108}" font-family="${ui}" font-weight="600" font-size="30" fill="${C.brand}" text-anchor="${aLatin}" direction="ltr">${esc(s.site)}</text>`;
+  g += `<text x="${txX}" y="${fY + 148}" font-family="${ui}" font-weight="600" font-size="22" fill="${C.ink2}" text-anchor="${aLatin}" direction="ltr">${esc(`${claim.id}/${interp.id}/${place}`)}</text>`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Proverb Court verdict card">${g}</svg>`;
 }
