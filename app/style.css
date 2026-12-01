@@ -1092,3 +1092,7 @@ html[lang="en"] .stamp:not(.stamp-mini).v-not_testable .stamp-word { font-size: 
   html[lang="en"] .stamp:not(.stamp-mini).v-not_supported .stamp-word,
   html[lang="en"] .stamp:not(.stamp-mini).v-not_testable .stamp-word { font-size: 1.2rem; }
 }
+
+/* The hidden attribute must always win over component display rules: a
+   hidden home screen was rendering above an open claim (Sanad P1 #2). */
+[hidden] { display: none !important; }
