@@ -1193,3 +1193,24 @@ h1.proverb-lg { margin: 0.25em 0 0.4em; font-family: inherit; }
 .geo-cap { margin-top: 4px; font-size: 12px; color: var(--ink-2); }
 .compare-nav { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 719px) { .city-card { grid-template-areas: "stamp name" "stamp rate" "bar bar" "stats stats" "n n"; } .city-card .city-stats { grid-area: stats; } }
+
+/* ---------- Muse design polish (2026-12-01), P0 ---------- */
+/* 1. Atlas List/Map toggle: active state was invisible (no .btn-primary rule existed) */
+.atlas-toggle .btn[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+/* 2. Header nav: no orphan wrap, scroll sideways instead */
+.site-nav { flex-wrap: nowrap; overflow-x: auto; }
+.nav-link { flex: 0 0 auto; }
+/* 3. Home stats row: fixed 3 columns on small screens, no orphan divider */
+@media (max-width: 520px) {
+  .hero-evidence { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .mini-stat { border-inline-end: none; padding-inline-end: 0; }
+}
+/* 4. Atlas map: scroll instead of shrinking past readability; halo behind labels */
+.atlas-map { overflow-x: auto; }
+.atlas-map svg { min-width: 720px; }
+.atlas-map text { paint-order: stroke; stroke: #FFFBF2; stroke-width: 2.5px; }
+/* 5. France "Frozen definitions" link was default browser blue */
+.fr-card a { color: var(--brand); }
+/* 6. Compare-nav ghost buttons looked dead */
+.compare-nav .btn-ghost { border-color: var(--line); background: var(--surface); color: var(--ink); }
+.compare-nav .btn-ghost:disabled { opacity: .5; }

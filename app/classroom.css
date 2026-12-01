@@ -25,6 +25,6 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
   #screen-classroom { display: block; padding: 0; }
 }
 @media (max-width: 520px) {
-  .site-nav { flex-wrap: wrap; gap: 0 2px; }
+  .site-nav { flex-wrap: nowrap; overflow-x: auto; gap: 0 2px; }
   .site-header .nav-link { padding: 8px 8px; font-size: 13px; white-space: nowrap; }
 }
