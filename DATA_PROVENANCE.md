@@ -69,3 +69,7 @@ precipitation is near zero year-round, which the C2 verdicts reflect.
 ## Checksums and manifest (added 2026-12-01)
 
 `data/MANIFEST.json` (written by `scripts/make_manifest.py`) lists the SHA-256, size, metadata and missing-value counts of every frozen data file. `tests/phase1_integrity.test.js` fails if any data file changes. All five files have 27,759 daily values per variable and zero missing values. The manifest identifies what the verdicts were computed from. It does not close the Aswan refetch gap above: the original pull parameters are still not fully recoverable.
+
+## Aswan re-derivation findings (added 2026-12-01)
+
+Aswan (24.00N 33.00E, models=era5): frozen files are canonical. 2026-12-01 re-derivation findings: temperature (tmin/tmax) reproduces within 0.1°C of frozen values when elevation=95 is passed to Open-Meteo (the current default DEM resolves to ~220m for this cell; the ~0.8°C offset is consistent with the lapse rate). Gusts and precipitation are bit-identical with models=era5. Daily mean wind is NOT reproducible: frozen values are systematically higher than any current retrieval (no constant offset or ratio), consistent with an upstream provider-side data revision. Frozen values remain the canonical dataset; any future replacement must be separately versioned, never silently swapped.

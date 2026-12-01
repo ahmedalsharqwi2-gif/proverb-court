@@ -294,11 +294,11 @@
     ]
   },
   "C2/C2-b/alexandria": {
-    "hitYears": 12,
+    "hitYears": 14,
     "n": 75,
-    "hitRate": 0.16,
-    "lower": 0.09396421323774289,
-    "upper": 0.25916915797745316,
+    "hitRate": 0.18666666666666668,
+    "lower": 0.11458005622312066,
+    "upper": 0.2892879525438247,
     "chance_baseline": 0.0833333333333333,
     "verdict_key": "not_supported",
     "interval_verdict_key": "supported",
@@ -307,10 +307,10 @@
         "label": "1667–1691 A.M.",
         "startYear": 1667,
         "endYear": 1691,
-        "hitRate": 0.08,
+        "hitRate": 0.16,
         "n": 25,
-        "lower": 0.022219933691091917,
-        "upper": 0.24966512122957818,
+        "lower": 0.06403347608577986,
+        "upper": 0.34654013980238163,
         "overlap": true
       },
       {

@@ -337,7 +337,10 @@ def compute_metric(interp, series, coptic_years):
         if agg == "rank":
             rank_dir = comparison.get("rank_direction", "highest")
             mv = {}
+            scope = comparison.get("month_scope", 13)
             for m, dates in windows.items():
+                if m > scope:
+                    continue
                 mu = mean_of(dates, series, variable)
                 mv[m] = None if mu is None else (-mu if rank_dir == "lowest" else mu)
             hit = strict_top_k_hit(mv, target, top_k)

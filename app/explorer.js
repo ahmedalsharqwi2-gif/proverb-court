@@ -28,6 +28,7 @@ Object.assign(translations.en, {
   'drill.upper': 'in the upper third', 'drill.notUpper': 'not in the upper third', 'drill.lower': 'in the lower third', 'drill.notLower': 'not in the lower third',
   'drill.trigYes': 'the trigger day had the trigger condition', 'drill.trigNo': 'the trigger condition was not met',
   'drill.followed': 'followed', 'drill.notFollowed': 'did not follow',
+  'drill.c2bScope': 'This definition ranks the 12 regular Coptic months. The 5 or 6 intercalary days are left out of the ranking.',
   'drill.noRaw': 'Daily values for this claim are not shown in the app; the table lists the recorded result for each year.',
   'drill.dir.lowest': 'lowest', 'drill.dir.highest': 'highest', 'drill.unit': 'Unit',
 });
@@ -47,6 +48,7 @@ Object.assign(translations.ar, {
   'drill.upper': 'في الثلث الأعلى', 'drill.notUpper': 'ليست في الثلث الأعلى', 'drill.lower': 'في الثلث الأدنى', 'drill.notLower': 'ليست في الثلث الأدنى',
   'drill.trigYes': 'تحقق شرط المُحفِّز في اليوم المحدد', 'drill.trigNo': 'لم يتحقق شرط المُحفِّز',
   'drill.followed': 'تبعته', 'drill.notFollowed': 'لم تتبعه',
+  'drill.c2bScope': 'يرتّب هذا التعريف الأشهر القبطية الاثني عشر المعتادة، ويستبعد من الترتيب أيام النسيء الخمسة أو الستة.',
   'drill.noRaw': 'القيم اليومية لهذا المثل غير معروضة في التطبيق؛ يعرض الجدول النتيجة المسجلة لكل سنة.',
   'drill.dir.lowest': 'الأدنى', 'drill.dir.highest': 'الأعلى', 'drill.unit': 'الوحدة',
 });
@@ -386,6 +388,7 @@ export function buildExplorerSection({ claim, interp, place, v }) {
         else why = fill(t('drill.why.miss'), { year: formatNumber(tk.year), target: monthName('coptic', spec.period.month), rank: formatNumber(row.rank), winner: monthName('coptic', row.winner) });
         box.append(el('p', 'drill-why', why));
         if (row) {
+          if (interp.id === 'C2-b') box.append(el('p', 'lab-small', t('drill.c2bScope')));
           box.append(el('h4', 'drill-h5', fill(t('drill.monthsH'), { year: formatNumber(tk.year) })));
           const unit = spec.stat === 'days_ge' || spec.stat === 'days_le' ? '' : t('lab.unit.' + VARU[spec.variable]);
           const tbl = el('table', 'drill-table');

@@ -15,7 +15,8 @@ export function drillSpec(claimId, interpId, place) {
   const base = { template: 'rank', place, calendar: 'coptic', years: COPTIC };
   if (claimId === 'C1' && interpId === 'C1-a') return { ...base, period: { kind: 'month', month: 5 }, variable: 'tmin', stat: 'mean', direction: 'lowest' };
   if (claimId === 'C2' && interpId === 'C2-a') return { ...base, period: { kind: 'month', month: 6 }, variable: 'gust', stat: 'days_ge', threshold: 50, direction: 'highest' };
-  // C2-b (mean wind rank) is NOT mapped: the Lab rank does not reproduce its frozen hit years in Alexandria (checked), so it gets recorded flags only.
+  // C2-b v2 ranks the 12 regular months only (month_scope 12), which is exactly the Lab's rank scope; the tests prove it reproduces the frozen hit years.
+  if (claimId === 'C2' && interpId === 'C2-b') return { ...base, period: { kind: 'month', month: 6 }, variable: 'wind', stat: 'mean', direction: 'highest' };
   return null;
 }
 

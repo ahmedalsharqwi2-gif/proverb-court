@@ -704,7 +704,12 @@ export function computeMetric(interpretation, series, copticYears) {
       // values are negated before strict top-k ranking.
       const rankDir = comparison?.rank_direction ?? 'highest';
       const monthValues = new Map();
+      // comparison.month_scope: 12 restricts the ranking to the 12 regular
+      // 30-day months (excludes the 5/6-day intercalary month 13). Used by
+      // C2-b v2; absent = all months present (v1 behaviour, unchanged).
+      const scope = comparison?.month_scope ?? 13;
       for (const [m, dates] of windows) {
+        if (m > scope) continue;
         const mu = _mean(dates, series, variable);
         monthValues.set(m, mu === null ? null : (rankDir === 'lowest' ? -mu : mu));
       }
