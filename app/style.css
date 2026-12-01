@@ -1102,3 +1102,10 @@ html[lang="en"] .stamp:not(.stamp-mini).v-not_testable .stamp-word { font-size: 
 .static-summary table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.9rem; }
 .static-summary th, .static-summary td { border: 1px solid #d8cfc0; padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
 .static-summary caption { text-align: left; font-weight: 600; margin-bottom: 0.4rem; }
+
+/* How to read this verdict (spec 1.5) */
+.reading-box { margin-top: 1.25rem; padding: 1rem 1.1rem; border: 1px solid var(--line, #e7dccb); border-radius: 14px; background: #fffdf8; }
+.reading-row { margin-top: .75rem; }
+.reading-row h4 { margin: 0 0 .2rem; font-size: .95rem; }
+.reading-row p, .reading-inc { margin: 0; line-height: 1.55; }
+.reading-inc { margin-top: .75rem; font-weight: 600; }

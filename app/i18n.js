@@ -385,3 +385,39 @@ export function formatPct(x, digits = 1) {
 }
 
 export { translations, PLACES };
+
+// ── "How to read this verdict" strings (Phase 1.5, added 2026-12-01) ──────────
+Object.assign(translations.en, {
+  'reading.title': 'How to read this verdict',
+  'reading.tested.h': 'What was tested',
+  'reading.tested.b': 'The saying, turned into one measurable rule. The developer chose that rule; the proverb did not. Other readings of the saying are possible.',
+  'reading.prov.blind.h': 'Rule history',
+  'reading.prov.blind.b': 'This rule was frozen before its numbers were first computed.',
+  'reading.prov.pinned.h': 'Rule history',
+  'reading.prov.pinned.b': 'This rule was pinned after an earlier exploratory look at the same data, so treat the result as less independent than a blind test.',
+  'reading.sure.h': 'How sure is it?',
+  'reading.sure.b': 'The interval is the range this record is consistent with. A different stretch of years could land elsewhere. The data is ERA5 reanalysis, a model estimate on a coarse grid, not a station record.',
+  'reading.not.h': 'What it does not show',
+  'reading.not.b': 'One measurable version of a saying, in one place, does not prove or disprove the whole tradition behind it.',
+  'reading.inc': 'Inconclusive means the data cannot settle it. It is not evidence that the saying is false.',
+  'reading.seasonal.h': 'Seasonal check',
+  'reading.seasonal.c1': 'In this record {top} is also the month that is coldest most often ({rate} of years). A forecast that simply picked the usual coldest month would score the same, so the saying agrees with the seasonal cycle but adds nothing beyond it.',
+  'reading.seasonal.c2': 'In this record the month with the most gale days is {top} ({topRate} of years), not {proverb} ({rate} of years).',
+});
+Object.assign(translations.ar, {
+  'reading.title': 'كيف تقرأ هذا الحكم',
+  'reading.tested.h': 'ما الذي اختُبر',
+  'reading.tested.b': 'المثل بعد تحويله إلى قاعدة واحدة قابلة للقياس. القاعدة من اختيار المطوّر وليست من المثل، وهناك قراءات أخرى ممكنة للمثل.',
+  'reading.prov.blind.h': 'تاريخ القاعدة',
+  'reading.prov.blind.b': 'ثُبّتت هذه القاعدة قبل أن تُحسب أرقامها لأول مرة.',
+  'reading.prov.pinned.h': 'تاريخ القاعدة',
+  'reading.prov.pinned.b': 'ثُبّتت هذه القاعدة بعد نظرة استكشافية سابقة على البيانات نفسها، فالنتيجة أقل استقلالًا من اختبار أُجري دون اطلاع.',
+  'reading.sure.h': 'ما درجة اليقين؟',
+  'reading.sure.b': 'الفاصل هو النطاق الذي يتسق مع هذا السجل. وقد تعطي فترة أخرى من السنوات نتيجة مختلفة. البيانات من إعادة تحليل ERA5، وهي تقدير نموذجي على شبكة واسعة، وليست سجل محطة.',
+  'reading.not.h': 'ما لا يثبته الحكم',
+  'reading.not.b': 'نسخة واحدة قابلة للقياس من المثل في مكان واحد لا تثبت التراث كله ولا تنفيه.',
+  'reading.inc': 'غير حاسم يعني أن البيانات لا تستطيع الفصل. وهذا ليس دليلًا على أن المثل خاطئ.',
+  'reading.seasonal.h': 'فحص موسمي',
+  'reading.seasonal.c1': 'في هذا السجل {top} هو أيضًا الشهر الأبرد في أكثر السنوات ({rate} من السنوات). وتوقّع يختار الشهر الأبرد المعتاد فقط كان سيحقق النسبة نفسها، فالمثل يوافق دورة الفصول لكنه لا يضيف عليها شيئًا.',
+  'reading.seasonal.c2': 'في هذا السجل الشهر الأكثر أيام عواصف هو {top} ({topRate} من السنوات)، وليس {proverb} ({rate} من السنوات).',
+});

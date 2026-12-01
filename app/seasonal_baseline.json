@@ -1,0 +1,167 @@
+{
+ "C1-a/cairo": {
+  "n": 75,
+  "proverb_month": 5,
+  "proverb_hits": 53,
+  "proverb_rate": 0.7066666666666667,
+  "proverb_ci": {
+   "lower": 0.5955934132076389,
+   "upper": 0.7976000278184184,
+   "estimate": 0.7066666666666667
+  },
+  "winners_by_month": {
+   "4": 15,
+   "5": 53,
+   "6": 7
+  },
+  "top_month": 5,
+  "loo_climatology_hits": 53,
+  "loo_climatology_rate": 0.7066666666666667,
+  "loo_ci": {
+   "lower": 0.5955934132076389,
+   "upper": 0.7976000278184184,
+   "estimate": 0.7066666666666667
+  },
+  "uniform_chance": 0.08333333333333333
+ },
+ "C2-a/cairo": {
+  "n": 75,
+  "proverb_month": 6,
+  "proverb_hits": 13,
+  "proverb_rate": 0.17333333333333334,
+  "proverb_ci": {
+   "lower": 0.10419048023286545,
+   "upper": 0.2743102097582053,
+   "estimate": 0.17333333333333334
+  },
+  "winners_by_month": {
+   "0": 18,
+   "4": 5,
+   "5": 9,
+   "6": 13,
+   "7": 22,
+   "8": 7,
+   "9": 1
+  },
+  "top_month": 7,
+  "loo_climatology_hits": 22,
+  "loo_climatology_rate": 0.29333333333333333,
+  "loo_ci": {
+   "lower": 0.2023999721815816,
+   "upper": 0.4044065867923611,
+   "estimate": 0.29333333333333333
+  },
+  "uniform_chance": 0.08333333333333333
+ },
+ "C1-a/alexandria": {
+  "n": 75,
+  "proverb_month": 5,
+  "proverb_hits": 50,
+  "proverb_rate": 0.6666666666666666,
+  "proverb_ci": {
+   "lower": 0.5541721417516369,
+   "upper": 0.7629193429467963,
+   "estimate": 0.6666666666666666
+  },
+  "winners_by_month": {
+   "4": 6,
+   "5": 50,
+   "6": 18,
+   "7": 1
+  },
+  "top_month": 5,
+  "loo_climatology_hits": 50,
+  "loo_climatology_rate": 0.6666666666666666,
+  "loo_ci": {
+   "lower": 0.5541721417516369,
+   "upper": 0.7629193429467963,
+   "estimate": 0.6666666666666666
+  },
+  "uniform_chance": 0.08333333333333333
+ },
+ "C2-a/alexandria": {
+  "n": 75,
+  "proverb_month": 6,
+  "proverb_hits": 11,
+  "proverb_rate": 0.14666666666666667,
+  "proverb_ci": {
+   "lower": 0.08391630937003364,
+   "upper": 0.24384974306928775,
+   "estimate": 0.14666666666666667
+  },
+  "winners_by_month": {
+   "0": 13,
+   "4": 5,
+   "5": 15,
+   "6": 11,
+   "7": 19,
+   "8": 6,
+   "9": 1,
+   "10": 4,
+   "12": 1
+  },
+  "top_month": 7,
+  "loo_climatology_hits": 19,
+  "loo_climatology_rate": 0.25333333333333335,
+  "loo_ci": {
+   "lower": 0.16859919647948146,
+   "upper": 0.36210540616683723,
+   "estimate": 0.25333333333333335
+  },
+  "uniform_chance": 0.08333333333333333
+ },
+ "C1-a/aswan": {
+  "n": 75,
+  "proverb_month": 5,
+  "proverb_hits": 47,
+  "proverb_rate": 0.6266666666666667,
+  "proverb_ci": {
+   "lower": 0.5135475597239507,
+   "upper": 0.7274419686468587,
+   "estimate": 0.6266666666666667
+  },
+  "winners_by_month": {
+   "4": 22,
+   "5": 47,
+   "6": 6
+  },
+  "top_month": 5,
+  "loo_climatology_hits": 47,
+  "loo_climatology_rate": 0.6266666666666667,
+  "loo_ci": {
+   "lower": 0.5135475597239507,
+   "upper": 0.7274419686468587,
+   "estimate": 0.6266666666666667
+  },
+  "uniform_chance": 0.08333333333333333
+ },
+ "C2-a/aswan": {
+  "n": 75,
+  "proverb_month": 6,
+  "proverb_hits": 2,
+  "proverb_rate": 0.02666666666666667,
+  "proverb_ci": {
+   "lower": 0.007343535023600543,
+   "upper": 0.09211664843284884,
+   "estimate": 0.02666666666666667
+  },
+  "winners_by_month": {
+   "0": 28,
+   "6": 2,
+   "7": 13,
+   "8": 14,
+   "9": 8,
+   "10": 5,
+   "11": 5
+  },
+  "top_month": 8,
+  "loo_climatology_hits": 0,
+  "loo_climatology_rate": 0,
+  "loo_ci": {
+   "lower": 0,
+   "upper": 0.04872554590470005,
+   "estimate": 0
+  },
+  "uniform_chance": 0.08333333333333333
+ }
+}

@@ -6,6 +6,7 @@ import { buildExplorePanel } from './explore.js';
 import { buildCompareSection } from './compare.js';
 import { buildExplorerSection } from './explorer.js';
 import { buildSharePanel } from './sharecard.js';
+import { buildReadingPanel } from './reading.js';
 
 // Per-language proverb text (strict purity: one language only in main view)
 const provText = (claim) => (getLang() === 'ar' ? claim.text_ar : claim.text_en);
@@ -281,7 +282,7 @@ export function renderClaim(container, ctx) {
 
 // ---------- Verdict ----------
 
-function renderVerdict(panel, { interp, v, bet }) {
+function renderVerdict(panel, { claim, interp, v, bet, place }) {
   panel.textContent = '';
   panel.append(el('h3', 'box-title', t('verdict.title')));
 
@@ -360,6 +361,9 @@ function renderVerdict(panel, { interp, v, bet }) {
   blocksWrap.append(el('p', 'blocks-note', t('verdict.blocksNote')));
   panel.append(blocksWrap);
   }
+
+  // Plain-language reading (spec 1.5)
+  panel.append(buildReadingPanel({ claim, interp, v, place }));
 
   // Caveat (R13/R16)
   panel.append(el('p', 'caveat', t('verdict.caveat')));

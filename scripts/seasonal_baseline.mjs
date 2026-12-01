@@ -60,4 +60,5 @@ for (const place of ['cairo', 'alexandria', 'aswan']) {
   }
 }
 writeFileSync(join(ROOT, 'validation', 'seasonal_baseline.json'), JSON.stringify(out, null, 1));
+writeFileSync(join(ROOT, 'app', 'seasonal_baseline.json'), JSON.stringify(out, null, 1)); // served copy for the in-app seasonal check
 for (const [k, v] of Object.entries(out)) console.log(k, 'n', v.n, 'proverb', v.proverb_hits, (v.proverb_rate * 100).toFixed(1) + '%', 'top', v.top_month, JSON.stringify(v.winners_by_month), 'LOO-clim', (v.loo_climatology_rate * 100).toFixed(1) + '%');
