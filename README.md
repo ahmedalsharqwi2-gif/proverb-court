@@ -109,6 +109,18 @@ node scripts/compute_verdicts.mjs   # recompute app/verdicts.json from data/
 No build step; the app is static HTML/JS/CSS served from `app/` (+ `index.html`
 redirect at the root).
 
+### Run it locally
+
+Requires Node.js 20 or newer for the tests and scripts (CI runs Node 20; the
+tests also pass on Node 24). The app itself needs only a static file server and
+a modern browser. Serve the repository root, not `app/`, because the app loads
+`../data/*.json`:
+
+```sh
+python3 -m http.server 8000   # or: npx serve .
+# then open http://localhost:8000/   (redirects to /app/)
+```
+
 ## License
 
 MIT (code). Proverb texts are folklore; press sources are cited for usage
