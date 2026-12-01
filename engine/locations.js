@@ -209,7 +209,7 @@ export const LOCATIONS = [
  },
  {
   "id": "new_york",
-  "status": "planned",
+  "status": "validated",
   "name": {
    "en": "New York",
    "ar": "نيويورك"
@@ -232,7 +232,7 @@ export const LOCATIONS = [
  },
  {
   "id": "sydney",
-  "status": "planned",
+  "status": "validated",
   "name": {
    "en": "Sydney",
    "ar": "سيدني"
@@ -255,7 +255,7 @@ export const LOCATIONS = [
  },
  {
   "id": "casablanca",
-  "status": "planned",
+  "status": "validated",
   "name": {
    "en": "Casablanca",
    "ar": "الدار البيضاء"
@@ -278,7 +278,7 @@ export const LOCATIONS = [
  },
  {
   "id": "cape_town",
-  "status": "planned",
+  "status": "validated",
   "name": {
    "en": "Cape Town",
    "ar": "كيب تاون"

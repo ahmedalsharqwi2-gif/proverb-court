@@ -14,7 +14,7 @@ test('engine/locations.js is in sync with data/locations.json', () => {
 });
 
 test('registry migration: the original five places keep their ids, order, names and grid cells; validated Wave 1 cities follow', () => {
-  assert.deepEqual(validatedIds(), ['cairo', 'alexandria', 'aswan', 'winchester', 'london', 'tanta', 'paris', 'tokyo', 'new_delhi']);
+  assert.deepEqual(validatedIds(), ['cairo', 'alexandria', 'aswan', 'winchester', 'london', 'tanta', 'paris', 'tokyo', 'new_delhi', 'new_york', 'sydney', 'casablanca', 'cape_town']);
   assert.deepEqual(LAB_PLACES, validatedIds());
   assert.deepEqual(UI_PLACES.london, { ar: 'لندن', en: 'London' });
   assert.deepEqual(UI_PLACES.cairo, { ar: 'القاهرة', en: 'Cairo' });

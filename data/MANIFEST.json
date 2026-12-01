@@ -183,6 +183,144 @@
     }
    }
   },
+  "cape_town.json": {
+   "sha256": "d13cb62c24afb066bd88ce3484f956b7201d93a08d1a71ad64b1e586c952e8f7",
+   "bytes": 1462584,
+   "meta": {
+    "place": "cape_town",
+    "lat": -34.0,
+    "lon": 18.5,
+    "tz": "Africa/Johannesburg",
+    "model": "era5",
+    "grid": "0.25deg",
+    "start": "1950-01-01",
+    "n": 27759,
+    "units": {
+     "tmin": "C",
+     "tmax": "C",
+     "gust": "km/h",
+     "wind": "km/h",
+     "precip": "mm",
+     "sun": "s"
+    },
+    "provenance": {
+     "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-34.0&longitude=18.5&start_date=1950-01-01&end_date=2025-12-31&daily=temperature_2m_min,temperature_2m_max,wind_speed_10m_mean,wind_gusts_10m_max,precipitation_sum,sunshine_duration&wind_speed_unit=kmh&models=era5&cell_selection=nearest&timezone=Africa/Johannesburg",
+     "retrieved_at": "2026-12-01T13:33:40Z",
+     "source": "Open-Meteo Historical Weather API (ERA5), CC BY 4.0"
+    }
+   },
+   "variables": {
+    "tmin": {
+     "length": 27759,
+     "missing": 0,
+     "min": 5.9,
+     "max": 22.6
+    },
+    "tmax": {
+     "length": 27759,
+     "missing": 0,
+     "min": 9.0,
+     "max": 31.0
+    },
+    "gust": {
+     "length": 27759,
+     "missing": 0,
+     "min": 10.1,
+     "max": 127.8
+    },
+    "wind": {
+     "length": 27759,
+     "missing": 0,
+     "min": 2.9,
+     "max": 51.5
+    },
+    "precip": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.0,
+     "max": 64.9
+    },
+    "sun": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.0,
+     "max": 50671.73
+    },
+    "date": {
+     "length": 27759,
+     "missing": 0
+    }
+   }
+  },
+  "casablanca.json": {
+   "sha256": "479b05bd811cec989e65d91f43d4df805716e12ddf8cdcf93a06da419a1ce679",
+   "bytes": 1442525,
+   "meta": {
+    "place": "casablanca",
+    "lat": 33.5,
+    "lon": -7.5,
+    "tz": "Africa/Casablanca",
+    "model": "era5",
+    "grid": "0.25deg",
+    "start": "1950-01-01",
+    "n": 27759,
+    "units": {
+     "tmin": "C",
+     "tmax": "C",
+     "gust": "km/h",
+     "wind": "km/h",
+     "precip": "mm",
+     "sun": "s"
+    },
+    "provenance": {
+     "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.5&longitude=-7.5&start_date=1950-01-01&end_date=2025-12-31&daily=temperature_2m_min,temperature_2m_max,wind_speed_10m_mean,wind_gusts_10m_max,precipitation_sum,sunshine_duration&wind_speed_unit=kmh&models=era5&cell_selection=nearest&timezone=Africa/Casablanca",
+     "retrieved_at": "2026-12-01T13:32:05Z",
+     "source": "Open-Meteo Historical Weather API (ERA5), CC BY 4.0"
+    }
+   },
+   "variables": {
+    "tmin": {
+     "length": 27759,
+     "missing": 0,
+     "min": -1.6,
+     "max": 27.9
+    },
+    "tmax": {
+     "length": 27759,
+     "missing": 0,
+     "min": 8.4,
+     "max": 44.7
+    },
+    "gust": {
+     "length": 27759,
+     "missing": 0,
+     "min": 12.6,
+     "max": 110.2
+    },
+    "wind": {
+     "length": 27759,
+     "missing": 0,
+     "min": 3.1,
+     "max": 34.6
+    },
+    "precip": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.0,
+     "max": 59.3
+    },
+    "sun": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.0,
+     "max": 49232.55
+    },
+    "date": {
+     "length": 27759,
+     "missing": 0
+    }
+   }
+  },
   "london.json": {
    "sha256": "31b8d13b53e71fb07791b1c3dc94405c768b74a58374223aed5f875c0e5c0bcf",
    "bytes": 1559344,
@@ -326,6 +464,75 @@
     }
    }
   },
+  "new_york.json": {
+   "sha256": "bc151e41465a7dd6fb5f77bdf730d7fb739a189c227b91f6e0dc7504d5754052",
+   "bytes": 1430140,
+   "meta": {
+    "place": "new_york",
+    "lat": 40.75,
+    "lon": -74.0,
+    "tz": "America/New_York",
+    "model": "era5",
+    "grid": "0.25deg",
+    "start": "1950-01-01",
+    "n": 27759,
+    "units": {
+     "tmin": "C",
+     "tmax": "C",
+     "gust": "km/h",
+     "wind": "km/h",
+     "precip": "mm",
+     "sun": "s"
+    },
+    "provenance": {
+     "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.75&longitude=-74.0&start_date=1950-01-01&end_date=2025-12-31&daily=temperature_2m_min,temperature_2m_max,wind_speed_10m_mean,wind_gusts_10m_max,precipitation_sum,sunshine_duration&wind_speed_unit=kmh&models=era5&cell_selection=nearest&timezone=America/New_York",
+     "retrieved_at": "2026-12-01T13:29:10Z",
+     "source": "Open-Meteo Historical Weather API (ERA5), CC BY 4.0"
+    }
+   },
+   "variables": {
+    "tmin": {
+     "length": 27759,
+     "missing": 0,
+     "min": -23.9,
+     "max": 28.6
+    },
+    "tmax": {
+     "length": 27759,
+     "missing": 0,
+     "min": -14.3,
+     "max": 39.2
+    },
+    "gust": {
+     "length": 27759,
+     "missing": 0,
+     "min": 9.4,
+     "max": 135.4
+    },
+    "wind": {
+     "length": 27759,
+     "missing": 0,
+     "min": 2.6,
+     "max": 43.8
+    },
+    "precip": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.0,
+     "max": 120.0
+    },
+    "sun": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.0,
+     "max": 50929.07
+    },
+    "date": {
+     "length": 27759,
+     "missing": 0
+    }
+   }
+  },
   "paris.json": {
    "sha256": "051b358c41ee4a429cc2175b9d3031c4d85b914b3f752f6e00d08206ad665843",
    "bytes": 1422025,
@@ -388,6 +595,75 @@
      "missing": 0,
      "min": 0.0,
      "max": 57105.22
+    },
+    "date": {
+     "length": 27759,
+     "missing": 0
+    }
+   }
+  },
+  "sydney.json": {
+   "sha256": "25bdb185f3aae12dbbf2da0972a26f10706699efd016da5b329fd0653146bc1e",
+   "bytes": 1458922,
+   "meta": {
+    "place": "sydney",
+    "lat": -33.75,
+    "lon": 151.25,
+    "tz": "Australia/Sydney",
+    "model": "era5",
+    "grid": "0.25deg",
+    "start": "1950-01-01",
+    "n": 27759,
+    "units": {
+     "tmin": "C",
+     "tmax": "C",
+     "gust": "km/h",
+     "wind": "km/h",
+     "precip": "mm",
+     "sun": "s"
+    },
+    "provenance": {
+     "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-33.75&longitude=151.25&start_date=1950-01-01&end_date=2025-12-31&daily=temperature_2m_min,temperature_2m_max,wind_speed_10m_mean,wind_gusts_10m_max,precipitation_sum,sunshine_duration&wind_speed_unit=kmh&models=era5&cell_selection=nearest&timezone=Australia/Sydney",
+     "retrieved_at": "2026-12-01T13:30:35Z",
+     "source": "Open-Meteo Historical Weather API (ERA5), CC BY 4.0"
+    }
+   },
+   "variables": {
+    "tmin": {
+     "length": 27759,
+     "missing": 0,
+     "min": 4.0,
+     "max": 27.0
+    },
+    "tmax": {
+     "length": 27759,
+     "missing": 0,
+     "min": 9.5,
+     "max": 34.7
+    },
+    "gust": {
+     "length": 27759,
+     "missing": 0,
+     "min": 12.6,
+     "max": 116.6
+    },
+    "wind": {
+     "length": 27759,
+     "missing": 0,
+     "min": 3.5,
+     "max": 57.1
+    },
+    "precip": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.0,
+     "max": 157.1
+    },
+    "sun": {
+     "length": 27759,
+     "missing": 0,
+     "min": 0.0,
+     "max": 50400.0
     },
     "date": {
      "length": 27759,
