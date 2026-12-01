@@ -98,7 +98,7 @@ not station records — stated on every verdict.
 ## Development
 
 ```sh
-node --test tests/*.test.js   # 213 tests
+node --test tests/*.test.js   # 215 tests
 node scripts/compute_verdicts.mjs   # recompute app/verdicts.json from data/
 ```
 

@@ -5,7 +5,7 @@ Date: 2026-12-01. Branch `dev/spec-final`, deployed to `main`.
 ## Unit and consistency tests
 
 Command: `node --test tests/*.test.js`
-Result: **213 tests, 23 suites, 213 pass, 0 fail, 0 skipped** (about 3.5 s).
+Result: **215 tests, 23 suites, 215 pass, 0 fail, 0 skipped** (about 3.7 s).
 
 | Area | File | What it checks |
 |---|---|---|
@@ -24,7 +24,11 @@ Result: **213 tests, 23 suites, 213 pass, 0 fail, 0 skipped** (about 3.5 s).
 
 Independent check: `python3 validation/validate.py` reproduces 16 of 16 stored entries without importing the JavaScript engine.
 
-## Browser tests (Playwright, Chrome)
+## Browser tests (Playwright: Chrome and Firefox)
+
+Browsers actually tested: Chrome (Chromium) and Firefox, both run here with Playwright. The Firefox sweep (ff-smoke.mjs) loaded all 11 screens (home/cases list, C3 and C1 case detail, Science Lab, Calendar, Belief Challenge, Classroom, France, Atlas list, map and city views) in EN and AR at 390 and 1280 px: 44/44 views with no console errors, no page errors and no horizontal overflow.
+
+Safari (WebKit) was NOT tested: the sandbox cannot install its required system libraries (libgtk-4, libevent-2.1, gstreamer codec parsers, libavif). Safari support is assumed from standard CSS/JS only, not verified.
 
 Scripts live in `e2e/audits/`. They need Playwright and axe-core and a local server (`python3 -m http.server 8123` in the repo root), or `BASE` pointed at the live site. They are not part of CI.
 
@@ -35,6 +39,9 @@ Scripts live in `e2e/audits/`. They need Playwright and axe-core and a local ser
 | drill-audit.mjs | year drilldown |
 | geo-audit.mjs | geographic comparison |
 | cal-audit.mjs | Coptic calendar, EN and AR at 390 and 1280 |
+| fr-audit.mjs | France page (FR-01, FR-03), EN and AR |
+| atlas-audit.mjs | Atlas list, map and city profiles, EN and AR at 390 and 1280 |
+| ff-smoke.mjs | Firefox sweep: all 11 screens, EN and AR at 390 and 1280 |
 | ch-audit.mjs | Belief Challenge full 7-case run, persistence |
 | cl-audit.mjs | Classroom mode, class link, student run, print PDFs |
 | net2.mjs | list of hosts requested and any non-GET request |
@@ -44,7 +51,8 @@ Latest results: axe 0 violations, no horizontal overflow, no console errors on t
 
 ## Not tested
 
-- Safari, Firefox and real phones. Only Chrome and its mobile emulation were used.
+- Safari (WebKit): cannot run in this sandbox (missing system libraries). Firefox was tested; Chrome was tested; Safari was not.
+- Real phones: only desktop browsers and mobile viewport emulation were used.
 - Screen readers by hand.
 - The Kiro save hook firing inside Kiro.
 - PNG card pixel checks by script (needs OpenCV). The 60 cards were checked by eye.
