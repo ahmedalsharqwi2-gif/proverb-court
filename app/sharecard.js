@@ -195,10 +195,12 @@ export function shareCardSVG(o) {
   }
 
   // footer: QR + see-the-evidence + URL
-  const qrX = rtl ? MR - 160 : ML;
+  // Muse spec: the QR does not mirror — bottom-left in both languages
+  // (inline-end in AR), URL text to its right (right-aligned in AR).
+  const qrX = ML;
   const fY = story ? 1440 : H - 96 - 160;
   g += qrRects(url, qrX, fY, 160, 16);
-  const txX = rtl ? qrX - 32 : qrX + 192;
+  const txX = rtl ? MR : qrX + 192;
   g += `<text x="${txX}" y="${fY + 58}" font-family="${ui}" font-size="24" fill="${C.ink2}" text-anchor="${aStart}" direction="${rtl ? 'rtl' : 'ltr'}">${esc(s.see)}</text>`;
   const aLatin = rtl ? 'end' : 'start';
   g += `<text x="${txX}" y="${fY + 108}" font-family="${ui}" font-weight="600" font-size="30" fill="${C.brand}" text-anchor="${aLatin}" direction="ltr">${esc(s.site)}</text>`;
