@@ -32,8 +32,21 @@ Built for Kiroween 2026. Free tools only; no paid services.
 - An evidence file under each verdict: every tested year as a tick strip,
   the interval with all its labels, and the three 25-year eras on one scale
   (`app/explorer.js`, per-year data in `app/yearly.json`).
-- Shareable verdict cards: 1080×1080 and 1080×1920 SVG cards in both
-  languages, with a scannable QR back to the claim page (`app/sharecard.js`).
+- Shareable verdict cards: 1080×1080 and 1080×1920, as SVG and PNG, in both
+  languages, with a scannable QR back to the claim page (`app/sharecard.js`,
+  `app/cardpng.js`).
+- Science Lab: write your own rule for a saying and run it. Results are
+  labelled exploratory and never replace a published verdict (`app/lab.js`).
+- Coptic calendar: thirteen months with Gregorian dates computed from the
+  chosen Coptic year, and only sayings that have a printed source
+  (`app/calendar.js`).
+- Belief Challenge: seven cases, predict first, then see the verdict, the
+  numbers and the claim's published rule. A match tally, not a score
+  (`app/challenge.js`).
+- Classroom mode: pick cases, share one class link, print a worksheet and an
+  answer sheet. Static; no accounts; no live board (`app/classroom.js`).
+- The app makes no third-party requests: fonts are served from the site, and
+  there are no analytics or cookies.
 - Full bilingual UI (English / Egyptian Arabic) with strict language
   separation — no mixing, enforced by `tests/i18n_purity.test.js`.
 
