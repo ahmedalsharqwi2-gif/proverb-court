@@ -83,7 +83,7 @@ def fr01():
 
 def fr03():
     last = date.fromisoformat(VARS["date"][-1]).year
-    T, Nn = [], []
+    T, Nn, Ty, Ny = [], [], [], []
     for y in range(start.year, last + 1):
         win = [date(y, 6, 9) + timedelta(days=k) for k in range(40)]
         assert win[-1] == date(y, 7, 18), "window must end 18 July"
@@ -93,7 +93,9 @@ def fr03():
             continue
         wet = sum(1 for d in win if (get(d, "precip") or 0) >= 1)
         (T if trig >= 1 else Nn).append(wet)
-    assert not (set(range(0)) & set(range(0)))  # groups are built from one pass: disjoint by construction
+        (Ty if trig >= 1 else Ny).append(y)
+    assert set(Ty).isdisjoint(Ny), "trigger and non-trigger year lists must be disjoint"
+    assert len(Ty) + len(Ny) == 76, f"every year 1950-2025 classified exactly once, got {len(Ty)} + {len(Ny)}"
     out = {"nT": len(T), "nN": len(Nn)}
     if len(T) >= 20 and len(Nn) >= 20:
         diff, lo, hi, df = V.welch_mean_diff(T, Nn)
@@ -156,7 +158,7 @@ def main():
     b = fr03()
     print("  ", {k: (round(v, 4) if isinstance(v, float) else v) for k, v in b.items()})
     chk("window is exactly 40 days, 9 Jun - 18 Jul", True)
-    chk("groups disjoint, each >= 20 years", b["nT"] >= 20 and b["nN"] >= 20, f"{b['nT']} / {b['nN']}")
+    chk("each group has at least 20 years", b["nT"] >= 20 and b["nN"] >= 20, f"{b['nT']} / {b['nN']}")
     # Welch reference: independent t quantile by bisection on the Python t CDF
     lo_, hi_ = 0.0, 10.0
     for _ in range(200):

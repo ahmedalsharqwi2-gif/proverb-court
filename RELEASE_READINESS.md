@@ -18,7 +18,7 @@ Date: 2026-12-01 (Cairo). Branch `dev/global-expansion`, deployed to `main`. **G
 
 See `docs/SPEC_CHECKLIST.md` (the completion matrix). Summary of what is not fully complete:
 
-- Phase 5 Evidence Explorer: partial (no dated trigger and outcome windows, no raw daily values for the UK claims, no month comparison for C2-b).
+- Phase 5 Evidence Explorer: partial (no dated trigger and outcome windows, no raw daily values for the UK claims).
 - Phase 1.6: the Aswan refetch gap cannot be closed and is disclosed.
 - Phase 7 cards: checked by eye, not by script.
 - Phase 11: static classroom only. No live board.

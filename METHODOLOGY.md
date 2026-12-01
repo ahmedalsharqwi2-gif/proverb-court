@@ -131,6 +131,14 @@ comparison, trigger years vs the 52 non-trigger years, gives 0/24 vs 6/52 (11.5%
 includes zero, so the verdict stays INCONCLUSIVE. Inconclusive means the data cannot settle
 the saying, not that it is false.
 
+**FR-01 overlap.** The frozen FR-01 comparison sets the 30 trigger years (12 cold Easters)
+against the base rate over all 75 year-pairs (34), so the trigger years sit inside the
+reference. A disjoint comparison, trigger years vs the 45 non-trigger years, gives 12/30
+(40.0%) vs 22/45 (48.9%): difference -8.9 points, Newcombe 95% interval [-29.8, +13.6],
+Fisher exact p = 0.486. The interval still includes zero, so the verdict stays INCONCLUSIVE.
+The frozen trigger-vs-all-years interval is narrower because the groups overlap; it stays as
+the published verdict.
+
 **Temporal dependence.** Lag-1 autocorrelation of the yearly hit series is small (C1 Cairo
 -0.21, Alexandria -0.01, Aswan -0.24; C2 Cairo -0.12). A moving-block bootstrap (block length
 5, 4000 resamples, fixed seed) gives intervals close to the Wilson intervals (C1 Cairo

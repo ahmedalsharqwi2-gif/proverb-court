@@ -23,6 +23,22 @@ matching the frozen verdict class. The point direction is adverse (dry
 trigger years saw *more* prolonged wet spells), so no reasonable grouping
 supports the proverb.
 
+## S1b — FR-01 (Noël au balcon): disjoint comparison groups
+
+The frozen method compares warm-Christmas trigger years against **all** 75
+year-pairs, so the 30 trigger years overlap the baseline. Recomputed against
+**non-trigger** year-pairs only (disjoint):
+
+| Group | Cold Easter |
+|---|---|
+| Trigger (warm Christmas, n=30) | 12 (40.0%) |
+| Non-trigger (n=45) | 22 (48.9%) |
+
+Newcombe 95% CI for the difference: **[−29.8, +13.6] points**, Fisher exact
+p = 0.486 → **inconclusive**, matching the frozen verdict class. The frozen
+trigger-vs-all-years interval is narrower because the groups overlap, and it
+stays as the published verdict.
+
 ## S2 — Block bootstrap vs Wilson (temporal dependence)
 
 The frozen Wilson intervals assume independent years. A circular block
