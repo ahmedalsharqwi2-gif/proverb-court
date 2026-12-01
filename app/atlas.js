@@ -222,7 +222,7 @@ function cityView(root, ctx) {
   back.addEventListener('click', () => { ST.city = null; renderAtlas(root, ctx); window.dispatchEvent(new Event('atlas-changed')); });
   box.append(back, el('h2', 'lab-h', `${nm(L)}، ${L.country[getLang()]}`.replace('،', getLang() === 'ar' ? '،' : ',')));
   box.append(el('p', 'lab-small', fill(t('atlas.coords'), { lat: '\u2066' + formatNumber(L.lat) + '\u2069', lon: '\u2066' + formatNumber(L.lon) + '\u2069' }) + '. ' + fill(t('atlas.row.cov'), { a: yr(L.coverage.start), b: yr(L.coverage.end) })));
-  const slot = el('div'); slot.append(el('p', 'lab-small', t('atlas.loading'))); box.append(slot);
+  const slot = el('div', 'atlas-charts'); slot.append(el('p', 'lab-small', t('atlas.loading'))); box.append(slot);
   const lang = getLang();
   loadMonthly(L.id).then((d) => {
     if (getLang() !== lang || ST.city !== L.id) return;

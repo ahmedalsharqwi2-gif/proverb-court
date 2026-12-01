@@ -123,3 +123,16 @@ html[lang="ar"] .ch-proverb { font-family: var(--font-display-ar); }
 /* Muse D1: atlas map label collisions (desktop + AR) */
 .atlas-city-label { font-size: 12px; paint-order: stroke; stroke: #FFFBF2; stroke-width: 2.5px; }
 [dir="rtl"] .atlas-city-label { text-anchor: end; translate: -20px 0; }
+
+/* Muse desktop P1 (2026-12-01) */
+/* D4: atlas list as cards grid; buttons natural width */
+.atlas-list { grid-template-columns: repeat(3, 1fr); align-items: start; }
+.atlas-row .btn { width: auto; justify-self: start; }
+@media (max-width: 900px) { .atlas-list { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .atlas-list { grid-template-columns: 1fr; } }
+/* D3: city charts side by side on wide screens */
+.atlas-charts { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 900px) { .atlas-charts { grid-template-columns: 1fr 1fr; } }
+.atlas-chart svg { width: 100%; max-width: 720px; height: auto; }
+/* D5: back link spacing */
+.atlas-back { margin: 12px 0 24px; }

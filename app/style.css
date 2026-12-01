@@ -1235,3 +1235,11 @@ h1.proverb-lg { margin: 0.25em 0 0.4em; font-family: inherit; }
 /* 13. Source accordion: chevron pinned to the far side, even in AR */
 .source-box { padding: 12px 16px; }
 .source-box summary { flex-wrap: nowrap; justify-content: space-between; }
+
+/* Muse desktop P1 (2026-12-01) */
+/* D6: France numbers table readable width, label column fits content */
+.fr-stats { max-width: 640px; grid-template-columns: max-content auto; }
+/* D7/D11: long paragraphs keep a readable measure, both languages */
+#screen-claim p { max-width: 72ch; }
+/* D8: home place chips tighter */
+.place-chip { padding: 6px 12px; }
