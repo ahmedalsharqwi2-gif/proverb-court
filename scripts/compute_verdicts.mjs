@@ -406,6 +406,7 @@ for (const claim of claims) {
           years: metricResult.years ?? [],
           hits: metricResult.hitYears ?? [],
           condHits: metricResult.condHitYears ?? [],
+          trigger: metricResult.condYears ?? [],
         };
       } else {
         const mr2 = computeMetric(interp, seriesByPlace[p], COPTIC_YEARS);

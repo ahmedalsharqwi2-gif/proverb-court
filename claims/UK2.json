@@ -4,15 +4,15 @@
   "text_ar": "مارس يأتي كالأسد ويرحل كالحمل",
   "translit": null,
   "source": {
-    "citation": "English traditional proverb attested since at least 1625 (Francis Quarles, Shepherd's Oracles). Cited in: Wikipedia, 'Weather lore' article (with 19th-century predictive form); Met Office weather-lore page.",
+    "citation": "English traditional proverb, attested in English print since the 17th century (Farmers' Almanac). Cited in: Wikipedia, 'Weather lore' article (with 19th-century predictive form); Met Office weather-lore page.",
     "wording_verified": true,
     "urls": [
       "https://en.wikipedia.org/wiki/Weather_lore",
       "https://www.metoffice.gov.uk/weather/learn-about/weather/weather-and-art/weather-lore"
     ],
-    "short": "Wikipedia Weather lore + Met Office (traditional English proverb, 1625+)",
-    "short_ar": "ويكيبيديا لفولكلور الطقس + مكتب الأرصاد البريطاني (مثل إنجليزي تقليدي، ١٦٢٥+)",
-    "citation_ar": "مثل إنجليزي تقليدي موثَّق منذ ١٦٢٥ على الأقل (فرانسيس كوارلز، أوراكل الراعي). مذكور في: ويكيبيديا (مقال «Weather lore»، بصيغته التنبؤية من القرن التاسع عشر)؛ وصفحة مكتب الأرصاد الجوية عن أمثال الطقس."
+    "short": "Wikipedia Weather lore + Met Office (traditional English proverb, 17th c.+)",
+    "short_ar": "ويكيبيديا لفولكلور الطقس + مكتب الأرصاد البريطاني (مثل إنجليزي تقليدي، القرن ١٧+)",
+    "citation_ar": "مثل إنجليزي تقليدي موثَّق في المطبوعات الإنجليزية منذ القرن السابع عشر (Farmers' Almanac). مذكور في: ويكيبيديا (مقال «Weather lore»، بصيغته التنبؤية من القرن التاسع عشر)؛ وصفحة مكتب الأرصاد الجوية عن أمثال الطقس."
   },
   "testability": "testable",
   "not_testable_reason": null,

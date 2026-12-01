@@ -783,6 +783,7 @@ function _computeConditional(interpretation, series, copticYears) {
   let totalYears        = 0;    // years with valid Jul-15 + 40-day window data
   const hitYears = [];
   const condHitYears = [];
+  const condYears = [];   // years whose Jul 15 is wet (the trigger years)
 
   for (const gy of gregYears) {
     const jul15 = `${gy}-07-15`;
@@ -808,6 +809,7 @@ function _computeConditional(interpretation, series, copticYears) {
     const jul15Wet = jul15Val >= wetThreshold;
     if (jul15Wet) {
       wetConditionCount++;
+      condYears.push(gy);
       if (windowHit) {
         wetConditionHits++;
         condHitYears.push(gy);
@@ -827,6 +829,7 @@ function _computeConditional(interpretation, series, copticYears) {
     condN: wetConditionCount,
     condHits: wetConditionHits,
     condHitYears: condHitYears,
+    condYears,
     baseHits: totalHits,
     hitYears,
     totalYears,

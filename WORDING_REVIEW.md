@@ -76,6 +76,8 @@ at the end.
   (404) replaced with BBC Newsround 48991574 (carries our exact variant).
 - claims/C6.json: citation text clarified (Wikipedia = month framing).
 
-## Open decision for Ahmed
-- UK2 "1625 Quarles" dating: keep (unverified), soften to "17th century",
-  or drop the date. My recommendation: soften. Not applied yet.
+## Applied on parent's instruction (Ahmed's true-claims-only rule)
+- UK2: the unverifiable "at least 1625 (Francis Quarles)" dating was removed
+  from the citation (EN and AR) and the short label. It now reads "attested in
+  English print since the 17th century (Farmers' Almanac)". Ahmed: reverse
+  this only if you can source the 1625 date.

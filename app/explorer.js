@@ -44,8 +44,12 @@ export function buildExplorerModel(v, y) {
       const hits = new Set(y.hits);
       model.ticks = y.years.map((yr) => ({ year: yr, hit: hits.has(yr) }));
     } else if (y.kind === 'conditional') {
-      const hits = new Set(y.hits);
-      model.ticks = y.years.map((yr) => ({ year: yr, hit: hits.has(yr) }));
+      // Same denominator as the verdict: only the trigger years (e.g. wet
+      // 15 July) are tested; a hit is a trigger year that was followed by the
+      // outcome. Falls back to all years when no trigger list is recorded.
+      const hits = new Set(y.condHits || y.hits);
+      const yrs = (y.trigger && y.trigger.length) ? y.trigger : y.years;
+      model.ticks = yrs.map((yr) => ({ year: yr, hit: hits.has(yr) }));
     } else if (y.kind === 'share') {
       model.ticks = y.years.map(([yr, h, tg, s]) => ({ year: yr, hit: h === 1, trigger: tg === 1, share: s }));
     } else if (y.kind === 'tercile') {
@@ -97,7 +101,12 @@ function renderStrip(ticks, verdictKey, onPick, selectedIdx) {
     style: 'direction:ltr',
   });
   // decade gridlines + sparse year labels (first, quarter, half, last)
-  const labelIdx = new Set([0, Math.floor(ticks.length / 3), Math.floor((2 * ticks.length) / 3), ticks.length - 1]);
+  // Pick the labeled years from the chronological order, so EN and AR (whose
+  // strip is mirrored) always label the same years.
+  const chrono = [...ticks].sort((a, b) => a.year - b.year);
+  const labelYears = new Set([0, Math.floor(ticks.length / 3), Math.floor((2 * ticks.length) / 3), ticks.length - 1]
+    .map((k) => chrono[k].year));
+  const labelIdx = new Set(ticks.map((tk, i) => (labelYears.has(tk.year) ? i : -1)).filter((i) => i >= 0));
   ticks.forEach((tk, i) => {
     const x = PAD_X + i * (TICK_W + TICK_GAP);
     if (tk.year % 10 === 0) {

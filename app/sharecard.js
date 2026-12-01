@@ -111,7 +111,7 @@ function headline(v, lang) {
     return { big: pct(v.trigger_mean_share, lang), sub1: `${s.vsChance === 'vs chance' ? 'vs' : 'مقابل'} ${pct(v.nontrigger_mean_share, lang)}`, sub2: `n = ${num(v.n, lang)} ${s.years}` };
   }
   if (v.diff_estimate != null && v.conditional_rate != null) {
-    return { big: pct(v.conditional_rate, lang), sub1: `${s.vsChance === 'vs chance' ? 'vs' : 'مقابل'} ${pct(v.base_rate, lang, 1)}`, sub2: `n = ${num(v.base_n ?? v.n, lang)} ${s.years}` };
+    return { big: pct(v.conditional_rate, lang), sub1: `${s.vsChance === 'vs chance' ? 'vs' : 'مقابل'} ${pct(v.base_rate, lang, 1)}`, sub2: `n = ${num(v.n, lang)} ${s.years}` };
   }
   return { big: pct(v.hitRate, lang), sub1: `${s.vsChance} ${pct(v.chance_baseline, lang, 1)}`, sub2: `n = ${num(v.n, lang)} ${s.years}` };
 }

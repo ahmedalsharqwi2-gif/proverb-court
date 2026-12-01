@@ -35,6 +35,11 @@ async function loadData() {
     fetchJSON('verdicts.json'),
   ]);
   claims = loaded;
+  // The stored G1 verdict predates the `kind` tag the engine emits; derive it
+  // for display only (verdicts.json stays byte-identical to the frozen run).
+  for (const e of Object.values(v)) {
+    if (e && !e.kind && e.diff_lower != null && e.base_n != null && e.conditional_rate != null) e.kind = 'conditional';
+  }
   verdicts = v;
 }
 
@@ -82,10 +87,13 @@ function claimEl()  { return document.getElementById('screen-claim'); }
 function rerender() {
   const claim = claims.find(c => c.id === state.claimId);
   document.body.dataset.screen = claim ? 'claim' : 'home';
+  // Always keep the hidden screen current too, so a language switch can never
+  // leave a stale-language home behind a claim (and vice versa).
+  renderHome(homeEl(), ctx());
   if (!claim) {
     homeEl().hidden = false;
     claimEl().hidden = true;
-    renderHome(homeEl(), ctx());
+    claimEl().textContent = '';
   } else {
     homeEl().hidden = true;
     claimEl().hidden = false;
@@ -111,11 +119,13 @@ function ctx() {
         const ci = c.interpretations || [];
         state.interp = ci[0] ? ci[0].id : null;
         rerender();
-        window.scrollTo({ top: 0 });
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
       },
       back() {
         state.claimId = null;
         rerender();
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       },
       setPlace(pid) {
         state.place = pid;

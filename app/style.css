@@ -956,7 +956,7 @@ html[lang="en"] .stamp-mini .stamp-sub { letter-spacing: .06em; }
   .city-card .cmp-bar { grid-area: bar; }
   .city-card .city-n { grid-area: n; }
   .city-card .sealed-circle { grid-area: stamp; width: 56px; height: 56px; }
-  .city-card .sealed-label { grid-area: name; }
+  .city-card .sealed-label { grid-area: rate; }
   .city-card .sealed-blocks { grid-area: bar; }
 }
 
@@ -1077,3 +1077,18 @@ html[dir="rtl"] .xblock-est { transform: translate(50%, -50%) rotate(45deg); }
 .share-preview svg { width: 100%; height: auto; display: block; border-radius: 10px; }
 .share-cap { font-size: .8125rem; color: var(--ink-2); }
 @media (max-width: 719px) { .share-grid { grid-template-columns: 1fr; } }
+
+/* ── Sanad Android review fixes (Dec 1) ─────────────────────────── */
+.banner-outcome { display: block; margin-inline-start: 0; margin-top: 6px; }
+.stat-row[data-v="inconclusive"] .stat-big { background: var(--warn-tint); border-color: var(--warn-ink); }
+.stat-row[data-v="inconclusive"] .stat-big .stat-value { color: var(--warn-ink); }
+.stat-row[data-v="not_supported"] .stat-big { background: var(--no-tint); border-color: var(--no-ink); }
+.stat-row[data-v="not_supported"] .stat-big .stat-value { color: var(--no-ink); }
+html[lang="en"] .stamp:not(.stamp-mini).v-inconclusive .stamp-word { font-size: .95rem; letter-spacing: 0; }
+html[lang="en"] .stamp:not(.stamp-mini).v-not_supported .stamp-word,
+html[lang="en"] .stamp:not(.stamp-mini).v-not_testable .stamp-word { font-size: 1.05rem; letter-spacing: 0; }
+@media (min-width: 720px) {
+  html[lang="en"] .stamp:not(.stamp-mini).v-inconclusive .stamp-word { font-size: 1.1rem; }
+  html[lang="en"] .stamp:not(.stamp-mini).v-not_supported .stamp-word,
+  html[lang="en"] .stamp:not(.stamp-mini).v-not_testable .stamp-word { font-size: 1.2rem; }
+}

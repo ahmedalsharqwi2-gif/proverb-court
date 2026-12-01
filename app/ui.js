@@ -149,9 +149,12 @@ export function renderClaim(container, ctx) {
     : '';
   src.append(srcSummary, el('p', null, citation));
   // Original wording + transliteration live here only (purity: not in main view)
-  const origText = getLang() === 'ar' ? claim.text_en : claim.text_ar;
+  // English-origin sayings (G*, UK*): the original IS the English wording, in
+  // both languages. Egyptian sayings (C*): the original is the Arabic wording.
+  const englishOrigin = !/^C/.test(claim.id);
+  const origText = englishOrigin ? claim.text_en : (getLang() === 'ar' ? claim.text_en : claim.text_ar);
   if (origText) src.append(el('p', 'source-orig', origText));
-  if (claim.translit) src.append(el('p', 'proverb-translit', claim.translit));
+  if (claim.translit && !englishOrigin) src.append(el('p', 'proverb-translit', claim.translit));
 
   // Place picker (compact) — restricted to the claim's own places
   const claimPlaces = claim.places || placeIds();
@@ -302,6 +305,7 @@ function renderVerdict(panel, { interp, v, bet }) {
 
   // Stat row — shape depends on the metric kind
   const stats = el('div', 'stat-row');
+  stats.dataset.v = v.verdict_key;
   const stat = (value, label, cls) => {
     const d = el('div', 'stat' + (cls ? ' ' + cls : ''));
     d.append(el('span', 'stat-value', value));
