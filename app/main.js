@@ -3,7 +3,8 @@
 import { t, setLang, getLang, applyDocumentLang, onLangChange, placeIds } from './i18n.js';
 import { renderHome, renderClaim } from './ui.js';
 import { renderLab, setLabFromParams, labParams } from './lab.js';
-import { renderChallenge } from './challenge.js';
+import { renderChallenge, setChallengeCases, challengeCases } from './challenge.js';
+import { renderClassroom, classroomParams, setClassroomFromParams } from './classroom.js';
 import { renderCalendar, calendarParams, setCalendarFromParams } from './calendar.js';
 import './ar_overrides.js';
 
@@ -55,7 +56,8 @@ function readHash() {
   const lg = h.get('lang');
   if (lg === 'en' || lg === 'ar') setLang(lg);
   if (h.get('screen') === 'lab') { state.screen = 'lab'; setLabFromParams(h); }
-  if (h.get('screen') === 'challenge') state.screen = 'challenge';
+  if (h.get('screen') === 'challenge') { state.screen = 'challenge'; setChallengeCases((h.get('cases') || '').split(',')); }
+  if (h.get('screen') === 'classroom') { state.screen = 'classroom'; setClassroomFromParams(h); }
   if (h.get('screen') === 'calendar') { state.screen = 'calendar'; setCalendarFromParams(h); }
   const cid = h.get('claim');
   if (cid && CLAIM_IDS.includes(cid)) {
@@ -83,6 +85,10 @@ function writeHash() {
     for (const [k, v] of labParams()) p.set(k, v);
   } else if (state.screen === 'challenge') {
     p.set('screen', 'challenge');
+    if (challengeCases().length) p.set('cases', challengeCases().join(','));
+  } else if (state.screen === 'classroom') {
+    p.set('screen', 'classroom');
+    for (const [k, v] of classroomParams()) p.set(k, v);
   } else if (state.screen === 'calendar') {
     p.set('screen', 'calendar');
     for (const [k, v] of calendarParams()) p.set(k, v);
@@ -102,14 +108,17 @@ function claimEl()  { return document.getElementById('screen-claim'); }
 function labEl()    { return document.getElementById('screen-lab'); }
 function calEl()    { return document.getElementById('screen-calendar'); }
 function chEl()     { return document.getElementById('screen-challenge'); }
+function clEl()     { return document.getElementById('screen-classroom'); }
 
 function rerender() {
-  const other = state.screen === 'lab' || state.screen === 'calendar' || state.screen === 'challenge';
+  const other = state.screen === 'lab' || state.screen === 'calendar' || state.screen === 'challenge' || state.screen === 'classroom';
   const claim = other ? null : claims.find(c => c.id === state.claimId);
-  document.body.dataset.screen = state.screen === 'lab' ? 'lab' : (state.screen === 'calendar' ? 'calendar' : (state.screen === 'challenge' ? 'challenge' : (claim ? 'claim' : 'home')));
+  document.body.dataset.screen = state.screen === 'lab' ? 'lab' : (state.screen === 'calendar' ? 'calendar' : (state.screen === 'challenge' ? 'challenge' : (state.screen === 'classroom' ? 'classroom' : (claim ? 'claim' : 'home'))));
   labEl().hidden = state.screen !== 'lab';
   calEl().hidden = state.screen !== 'calendar';
   chEl().hidden = state.screen !== 'challenge';
+  clEl().hidden = state.screen !== 'classroom';
+  if (state.screen === 'classroom') renderClassroom(clEl(), ctx());
   if (state.screen === 'challenge') renderChallenge(chEl(), ctx());
   if (state.screen === 'lab') renderLab(labEl());
   if (state.screen === 'calendar') renderCalendar(calEl(), ctx());
@@ -144,6 +153,7 @@ function ctx() {
     actions: {
       refreshCalendar() { rerender(); },
       refreshChallenge() { rerender(); },
+      refreshClassroom() { rerender(); },
       openClaim(id) {
         state.screen = 'cases';
         state.claimId = id;
@@ -206,11 +216,11 @@ function renderFooter() {
 // ---------- navigation ----------
 
 function refreshNav() {
-  const cur = state.screen === 'lab' ? 'lab' : (state.screen === 'calendar' ? 'calendar' : (state.screen === 'challenge' ? 'challenge' : 'home'));
+  const cur = state.screen === 'lab' ? 'lab' : (state.screen === 'calendar' ? 'calendar' : (state.screen === 'challenge' ? 'challenge' : (state.screen === 'classroom' ? 'classroom' : 'home')));
   document.getElementById('site-nav').setAttribute('aria-label', t('nav.label'));
   for (const b of document.querySelectorAll('.nav-link')) {
     const k = b.dataset.nav;
-    b.textContent = k === 'lab' ? t('nav.lab') : (k === 'calendar' ? t('nav.calendar') : (k === 'challenge' ? t('nav.challenge') : t('nav.cases')));
+    b.textContent = k === 'lab' ? t('nav.lab') : (k === 'calendar' ? t('nav.calendar') : (k === 'challenge' ? t('nav.challenge') : (k === 'classroom' ? t('nav.classroom') : t('nav.cases'))));
     if (k === cur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   }
 }
@@ -218,8 +228,10 @@ function wireNav() {
   document.getElementById('nav-home').addEventListener('click', () => { state.screen = 'cases'; state.claimId = null; rerender(); window.scrollTo({ top: 0 }); });
   document.getElementById('nav-lab').addEventListener('click', () => { state.screen = 'lab'; rerender(); window.scrollTo({ top: 0 }); });
   document.getElementById('nav-calendar').addEventListener('click', () => { state.screen = 'calendar'; rerender(); window.scrollTo({ top: 0 }); });
-  document.getElementById('nav-challenge').addEventListener('click', () => { state.screen = 'challenge'; rerender(); window.scrollTo({ top: 0 }); });
+  document.getElementById('nav-classroom').addEventListener('click', () => { state.screen = 'classroom'; rerender(); window.scrollTo({ top: 0 }); });
+  document.getElementById('nav-challenge').addEventListener('click', () => { setChallengeCases(null); state.screen = 'challenge'; rerender(); window.scrollTo({ top: 0 }); });
   window.addEventListener('lab-changed', writeHash);
+  window.addEventListener('hashchange', () => { readHash(); rerender(); window.scrollTo({ top: 0 }); });
 }
 
 // ---------- language toggle ----------

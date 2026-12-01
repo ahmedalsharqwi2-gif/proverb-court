@@ -3,7 +3,7 @@
 import { translations, getLang, formatNumber, placeName } from './i18n.js';
 
 Object.assign(translations.en, {
-  'nav.cases': 'Cases', 'nav.lab': 'Science Lab', 'nav.calendar': 'Calendar', 'nav.challenge': 'Challenge', 'nav.label': 'Main navigation',
+  'nav.cases': 'Cases', 'nav.lab': 'Science Lab', 'nav.calendar': 'Calendar', 'nav.challenge': 'Challenge', 'nav.classroom': 'Classroom', 'nav.label': 'Main navigation',
   'lab.title': 'Science Lab',
   'lab.intro': 'Test your own weather hypothesis against the same 76 years of ERA5 data and the same engine as the published verdicts. Results here are exploratory and never change a published verdict.',
   'lab.step1': '1. Formulate', 'lab.step2': '2. Predict', 'lab.step3': '3. Lock (optional)', 'lab.step4': '4. Run and inspect',
@@ -82,7 +82,7 @@ Object.assign(translations.en, {
 });
 
 Object.assign(translations.ar, {
-  'nav.cases': 'الدعاوى', 'nav.lab': 'معمل العلوم', 'nav.calendar': 'التقويم', 'nav.challenge': 'التحدي', 'nav.label': 'التنقل الرئيسي',
+  'nav.cases': 'الدعاوى', 'nav.lab': 'معمل العلوم', 'nav.calendar': 'التقويم', 'nav.challenge': 'التحدي', 'nav.classroom': 'الفصل', 'nav.label': 'التنقل الرئيسي',
   'lab.title': 'معمل العلوم',
   'lab.intro': 'اختبر فرضيتك عن الطقس على نفس ٧٦ سنة من بيانات ERA5 وبنفس المحرك الذي حسب الأحكام المنشورة. النتائج هنا استكشافية ولا تغيّر أي حكم مُثبَّت.',
   'lab.step1': '١. صُغ الفرضية', 'lab.step2': '٢. توقّع', 'lab.step3': '٣. ثبّت (اختياري)', 'lab.step4': '٤. شغّل وافحص',

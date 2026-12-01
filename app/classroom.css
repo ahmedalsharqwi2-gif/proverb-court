@@ -1,0 +1,30 @@
+/* Classroom mode: on-screen form plus a paper preview that is also what prints. */
+.cl-pick { border: 0; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+.cl-opt { display: flex; gap: 10px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; cursor: pointer; }
+.cl-opt input { inline-size: 20px; block-size: 20px; margin-block-start: 2px; flex: none; accent-color: var(--brand); }
+.cl-link { inline-size: 100%; box-sizing: border-box; font: inherit; font-size: .85rem; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+.cl-paper { background: #fff; color: #1b1b1b; border: 1px solid var(--line); border-radius: 6px; padding: 20px; margin: 14px 0; }
+.cl-paper-title { margin: 0 0 8px; font-size: 1.3rem; }
+.cl-meta { display: flex; gap: 24px; flex-wrap: wrap; margin: 8px 0; }
+.cl-note { font-size: .9rem; color: #444; }
+.cl-q { font-weight: 700; margin: 10px 0 2px; }
+.cl-lines { border-block-end: 1px solid #888; block-size: 1.8em; margin: 0; }
+.cl-case { border-block-start: 1px solid #ccc; margin-block-start: 14px; padding-block-start: 8px; break-inside: avoid; }
+.cl-case-h { margin: 0 0 4px; font-size: 1.05rem; }
+.cl-saying { font-size: 1.1rem; font-weight: 700; margin: 4px 0; }
+.cl-what { color: #444; margin: 2px 0 6px; }
+.cl-ticks { list-style: none; padding: 0; margin: 2px 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.cl-verdict { font-weight: 700; }
+.cl-line { margin: 2px 0; font-size: .92rem; }
+.cl-disc { padding-inline-start: 22px; }
+@media print {
+  body { background: #fff; }
+  .site-header, .site-nav, .site-footer, #site-footer, header, nav, footer, .cl-screen-only { display: none !important; }
+  .cl-paper { border: 0; padding: 0; margin: 0; }
+  #screen-classroom { display: block; padding: 0; }
+}
+@media (max-width: 520px) {
+  .site-nav { flex-wrap: wrap; gap: 0 2px; }
+  .site-header .nav-link { padding: 8px 8px; font-size: 13px; white-space: nowrap; }
+}

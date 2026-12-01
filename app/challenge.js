@@ -5,13 +5,24 @@
 
 import { t, getLang, formatNumber, formatPct, placeName, translations } from './i18n.js';
 
-const KEY = 'pc-challenge-v1';
+const BASE_KEY = 'pc-challenge-v1';
+let KEY = BASE_KEY;
 const PREDS = ['supported', 'not_supported', 'inconclusive', 'not_testable'];
-const ORDER = ['C1', 'C2', 'C3', 'UK2', 'G1', 'UK1', 'C6'];
+export const CHALLENGE_IDS = ['C1', 'C2', 'C3', 'UK2', 'G1', 'UK1', 'C6'];
+let ORDER = CHALLENGE_IDS;
+
+/** Restrict the challenge to a class-activity subset (ids from a link). Null or empty restores all seven. */
+export function setChallengeCases(list) {
+  const ids = (list || []).filter((x) => CHALLENGE_IDS.includes(x));
+  const ordered = CHALLENGE_IDS.filter((x) => ids.includes(x));
+  if (!ordered.length || ordered.length === CHALLENGE_IDS.length) { ORDER = CHALLENGE_IDS; KEY = BASE_KEY; return; }
+  ORDER = ordered; KEY = BASE_KEY + ':' + ordered.join('.');
+}
+export const challengeCases = () => (ORDER.length === CHALLENGE_IDS.length ? [] : ORDER.slice());
 
 Object.assign(translations.en, {
   'ch.title': 'Belief Challenge',
-  'ch.intro': 'Read a saying, say what you think the weather record shows, then see the verdict. Seven cases. Your answers stay in this browser.',
+  'ch.intro': 'Read a saying, say what you think the weather record shows, then see the verdict. Your answers stay in this browser.',
   'ch.start': 'Start the challenge', 'ch.resume': 'Continue', 'ch.reset': 'Reset progress', 'ch.replay': 'Play again',
   'ch.progress': 'Case {i} of {n}',
   'ch.saying': 'The saying', 'ch.claim': 'What would be tested', 'ch.place': 'Place',
@@ -28,6 +39,7 @@ Object.assign(translations.en, {
   'ch.rule.tercile': 'Published rule: supported if the whole interval is above one third (the chance rate), not supported if it is wholly below, otherwise inconclusive.',
   'ch.rule.diff': 'Published rule: supported if the whole interval for the difference is above zero, not supported if it is wholly below zero, otherwise inconclusive.',
   'ch.rule.share': 'Published rule: supported if the whole interval for the difference in mean share of days is above zero, not supported if it is wholly below zero, otherwise inconclusive.',
+  'ch.class': 'This is a class activity. Your teacher chose the cases.',
   'ch.sealed': 'The verdict is sealed until you answer.',
   'ch.yours': 'Your call', 'ch.verdict': 'Verdict',
   'ch.match': 'Your call matched the verdict.', 'ch.nomatch': 'Your call differed from the verdict.',
@@ -62,7 +74,7 @@ Object.assign(translations.en, {
 });
 Object.assign(translations.ar, {
   'ch.title': 'تحدّي القناعات',
-  'ch.intro': 'اقرأ المثل، وقل ما تظن أن سجل الطقس يُظهره، ثم شاهد الحكم. سبع قضايا. إجاباتك تبقى في هذا المتصفح.',
+  'ch.intro': 'اقرأ المثل، وقل ما تظن أن سجل الطقس يُظهره، ثم شاهد الحكم. إجاباتك تبقى في هذا المتصفح.',
   'ch.start': 'ابدأ التحدي', 'ch.resume': 'تابع', 'ch.reset': 'امسح التقدم', 'ch.replay': 'العب مرة أخرى',
   'ch.progress': 'القضية {i} من {n}',
   'ch.saying': 'المثل', 'ch.claim': 'ما الذي سيُختبر', 'ch.place': 'المكان',
@@ -79,6 +91,7 @@ Object.assign(translations.ar, {
   'ch.rule.tercile': 'القاعدة المنشورة: مدعوم إذا وقع الفاصل كله فوق الثلث (نسبة الصدفة)، وغير مدعوم إذا وقع كله تحته، وإلا فغير حاسم.',
   'ch.rule.diff': 'القاعدة المنشورة: مدعوم إذا وقع فاصل الفرق كله فوق الصفر، وغير مدعوم إذا وقع كله تحت الصفر، وإلا فغير حاسم.',
   'ch.rule.share': 'القاعدة المنشورة: مدعوم إذا وقع فاصل الفرق في متوسط نسبة الأيام كله فوق الصفر، وغير مدعوم إذا وقع كله تحت الصفر، وإلا فغير حاسم.',
+  'ch.class': 'هذا نشاط صفي. اختار معلمك القضايا.',
   'ch.sealed': 'الحكم مختوم حتى تجيب.',
   'ch.yours': 'إجابتك', 'ch.verdict': 'الحكم',
   'ch.match': 'إجابتك طابقت الحكم.', 'ch.nomatch': 'إجابتك اختلفت عن الحكم.',
@@ -145,6 +158,7 @@ export function renderChallenge(root, ctx) {
 
   if (!S.started) {
     root.append(el('p', 'lab-intro', t('ch.intro')));
+    if (ORDER.length !== CHALLENGE_IDS.length) root.append(el('p', 'lab-small', t('ch.class')));
     const b = el('button', 'btn btn-primary lab-run', t('ch.start')); b.type = 'button';
     b.addEventListener('click', () => { save({ answers: [], done: false, started: true, reveal: false }); rerender(); });
     root.append(b, concepts());
@@ -225,7 +239,7 @@ export function ruleFamily(interp) {
 }
 
 /** Numbers + rule lines for a revealed case, matched to the engine's rule for that claim. */
-function numberLines(c) {
+export function numberLines(c) {
   const v = c.v; const vk = v.verdict_key;
   if (vk === 'not_testable' || vk === 'insufficient_data' || !v.n) return [t('ch.nonum')];
   const fam = ruleFamily(c.interp); const out = [];

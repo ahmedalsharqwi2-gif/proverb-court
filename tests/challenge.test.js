@@ -15,3 +15,13 @@ test('ruleFamily follows the metric aggregation', () => {
   assert.equal(ruleFamily({ metric: { aggregation: 'conditional_share' } }), 'share');
   assert.equal(ruleFamily({ metric: { aggregation: 'tercile_conditional' } }), 'tercile');
 });
+
+import { setChallengeCases, challengeCases, CHALLENGE_IDS } from '../app/challenge.js';
+test('class subset: ordered, filtered, and all-seven means no subset', () => {
+  setChallengeCases(['UK2', 'C1', 'bogus']);
+  assert.deepEqual(challengeCases(), ['C1', 'UK2']);
+  setChallengeCases(CHALLENGE_IDS.slice().reverse());
+  assert.deepEqual(challengeCases(), []);
+  setChallengeCases(['nope']);
+  assert.deepEqual(challengeCases(), []);
+});
