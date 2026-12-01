@@ -54,9 +54,12 @@ Built for Kiroween 2026. Free tools only; no paid services.
 ## Data
 
 ERA5 reanalysis via the Open-Meteo archive API: daily tmin, tmax, mean wind,
-gusts, precipitation (and wind direction for Winchester/London), 1950–2025,
-for Cairo, Alexandria, Aswan, Winchester, London. Reanalysis (~25 km grid),
+gusts, precipitation (and wind direction for London), 1950–2025,
+for 13 places in 9 countries. Reanalysis (~25 km grid),
 not station records — stated on every verdict.
+
+The data covers 1950 to 2025; the plan is to extend it as each new full year
+completes.
 
 ## Provenance and prior work (disclosure)
 
