@@ -22,6 +22,14 @@ Built for Kiroween 2026. Free tools only; no paid services.
   «مدعوم / غير مدعوم / غير حاسم / لا يُختبر».
 - A belief bet before the reveal: you predict whether the proverb will hold,
   then the verdict lands.
+- Geographic comparison: every verdict is shown side by side for Cairo,
+  Alexandria and Aswan, with a generated takeaway of where the saying holds
+  and where it fails (`app/compare.js`).
+- An evidence file under each verdict: every tested year as a tick strip,
+  the interval with all its labels, and the three 25-year eras on one scale
+  (`app/explorer.js`, per-year data in `app/yearly.json`).
+- Shareable verdict cards: 1080×1080 and 1080×1920 SVG cards in both
+  languages, with a scannable QR back to the claim page (`app/sharecard.js`).
 - Full bilingual UI (English / Egyptian Arabic) with strict language
   separation — no mixing, enforced by `tests/i18n_purity.test.js`.
 
@@ -61,7 +69,7 @@ not station records — stated on every verdict.
 ## Development
 
 ```sh
-node --test tests/*.test.js   # 131 tests
+node --test tests/*.test.js   # 152 tests
 node scripts/compute_verdicts.mjs   # recompute app/verdicts.json from data/
 ```
 
