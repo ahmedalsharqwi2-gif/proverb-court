@@ -22,7 +22,7 @@ Plans under consideration. Source: SUBMISSION.md "What's next" and the dev.to ar
 2. More places, subject to the data covering them and to a check that the metric is comparable across places.
 3. A check of every proverb wording against a printed collection. Today the wordings are attested from Egyptian press and, for Candlemas, Inwards (1893), and the claims files say so.
 4. Community-submitted sayings, each with its own frozen definition. Open questions: who reviews a submission, how a definition is frozen, and how a submitted claim is kept apart from the published ones so that the provenance labels stay honest.
-5. Closing the data provenance gap. The Aswan refetch came back about 0.77 C cooler, so the original pull's parameters could not be fully reconstructed. A dataset manifest with checksums is in the repo (data/MANIFEST.json, checked by a test). The Aswan refetch gap itself cannot be closed and stays disclosed.
+5. Closing the data provenance gap. The Aswan refetch came back about 0.8 C cooler by default and within 0.1 C with elevation=95, but the wind series could not be reproduced, so the original pull's parameters could not be fully reconstructed. A dataset manifest with checksums is in the repo (data/MANIFEST.json, checked by a test). The Aswan refetch gap itself cannot be closed and stays disclosed.
 
 Evidence of readiness: per-year data and the comparison surface already exist, per SUBMISSION.md. Gap: no evidence yet that adding sayings is cheap, since each needs a source, a definition and a statistical check.
 

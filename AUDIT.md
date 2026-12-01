@@ -1,5 +1,7 @@
 # Phase 1 — Comprehensive Audit
 
+**Status: historical record, superseded by RELEASE_READINESS.md.**
+
 **Date:** 2026-12-01
 **Baseline:** `main` @ 4967aef (Muse design system shipped and approved),
 work continues on branch `dev/final-upgrade`.

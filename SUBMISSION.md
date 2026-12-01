@@ -28,7 +28,7 @@ open, and a verdict you can audit.
 
 ## What it does
 
-- Puts 7 proverbs on trial against ERA5 daily reanalysis,
+- Puts 7 proverbs plus two French sayings on trial against ERA5 daily reanalysis,
   1950–2025 (76 years), via the free Open-Meteo archive API. 13 places in
   9 countries have validated climate data; 6 of them host a tested saying.
   Each saying is tested only at the 1 to 3 places

@@ -35,6 +35,6 @@ See `docs/SPEC_CHECKLIST.md` (the completion matrix). Summary of what is not ful
 
 ## Before the video is recorded
 
-1. Final full code review report (gate).
+1. Final full code review report (gate) — DONE (AUDIT.md; gate flipped to GO above).
 2. Verify on the deployed page every on-screen string the script quotes.
 3. Segment 6 (cards) only after the card layout is confirmed on the deployed build.
