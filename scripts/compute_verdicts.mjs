@@ -325,6 +325,7 @@ const claims = CLAIM_FILES.map((f) =>
 
 const results = {};
 const rows = [];
+const yearlyOut = {};   // claim/interp/place → per-year outcomes (Evidence Explorer)
 
 for (const claim of claims) {
   // Determine which places apply to this claim
@@ -371,13 +372,48 @@ for (const claim of claims) {
 
     for (const p of claimPlaces) {
       let r;
+      let metricResult = null;
       if (isConditional || isShare || isTercile) {
-        const metricResult = computeMetric(interp, seriesByPlace[p], COPTIC_YEARS);
+        metricResult = computeMetric(interp, seriesByPlace[p], COPTIC_YEARS);
         if (isConditional)      r = evalConditional(interp, metricResult);
         else if (isShare)       r = evalConditionalShare(interp, metricResult);
         else /* tercile */      r = evalTercileConditional(interp, metricResult);
       } else {
         r = evalCombination(interp, seriesByPlace[p]);
+      }
+
+      // Per-year outcomes for the Evidence Explorer (app/yearly.json).
+      // Display-only: the frozen verdict above never reads this.
+      const yKey = `${claim.id}/${interp.id}/${p}`;
+      if (isShare && metricResult?.yearly) {
+        yearlyOut[yKey] = {
+          kind: 'share',
+          years: metricResult.yearly.map((y) => [
+            y.gregYear, y.windowHit ? 1 : 0, y.triggerInSector ? 1 : 0,
+            Math.round(y.share * 10000) / 10000,
+          ]),
+        };
+      } else if (isTercile && metricResult?.yearly) {
+        yearlyOut[yKey] = {
+          kind: 'tercile',
+          years: metricResult.yearly.map((y) => [
+            y.gregYear, y.condition ? 1 : 0, y.outcome ? 1 : 0,
+          ]),
+        };
+      } else if (isConditional && metricResult) {
+        yearlyOut[yKey] = {
+          kind: 'conditional',
+          years: metricResult.years ?? [],
+          hits: metricResult.hitYears ?? [],
+          condHits: metricResult.condHitYears ?? [],
+        };
+      } else {
+        const mr2 = computeMetric(interp, seriesByPlace[p], COPTIC_YEARS);
+        yearlyOut[yKey] = {
+          kind: 'rate',
+          years: [...COPTIC_YEARS],
+          hits: mr2 ? mr2.hitYears : [],
+        };
       }
 
       results[`${claim.id}/${interp.id}/${p}`] = r;
@@ -436,6 +472,7 @@ const appDir = join(ROOT, 'app');
 mkdirSync(appDir, { recursive: true });
 const outPath = join(appDir, 'verdicts.json');
 writeFileSync(outPath, JSON.stringify(results, null, 2) + '\n');
+writeFileSync(join(appDir, 'yearly.json'), JSON.stringify(yearlyOut) + '\n');
 
 // ─── Print results table ──────────────────────────────────────────────────────
 

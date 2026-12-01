@@ -820,6 +820,8 @@ function _computeConditional(interpretation, series, copticYears) {
   const hitRate       = baseRate; // used in period blocks; conditional is the main comparison
 
   return {
+    kind: 'conditional',
+    years: gregYears,
     conditional,
     baseRate,
     condN: wetConditionCount,
