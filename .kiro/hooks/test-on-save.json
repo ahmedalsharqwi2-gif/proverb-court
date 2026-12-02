@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "test-on-save",
+      "description": "Run the full node:test suite whenever engine, app, claims or test files are saved, so a broken invariant never survives a save.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)(engine|app)/.*\\.js$|(^|/)claims/.*\\.json$|(^|/)tests/.*\\.js$",
+      "timeout": 120,
+      "action": { "type": "command", "command": "node --test tests/*.test.js" }
+    }
+  ]
+}
