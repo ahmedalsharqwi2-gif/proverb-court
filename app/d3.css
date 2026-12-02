@@ -14,8 +14,8 @@
 .site-header .nav-link:hover { color: #fff; background: rgb(255 255 255 / .12); }
 .site-header .nav-link[aria-current="page"] { color: #fff; border-bottom-color: #fff; }
 .site-header .nav-link:focus-visible, .site-header #lang-toggle:focus-visible, .site-header .brand:focus-visible { outline-color: #fff; }
-.site-header #lang-toggle.btn { background: rgb(255 255 255 / .16); color: #fff; border-color: rgb(255 255 255 / .45); }
-.site-header #lang-toggle.btn:hover { background: rgb(255 255 255 / .26); }
+.site-header #lang-toggle.btn { background: rgb(255 255 255 / .10); color: #fff; border-color: rgb(255 255 255 / .55); min-block-size: 44px; min-inline-size: 44px; }
+.site-header #lang-toggle.btn:hover { background: rgb(255 255 255 / .16); }
 
 /* Section titles read as small green eyebrows over the content (no tracking in Arabic) */
 .lab-legend, .lab-sublegend { text-transform: uppercase; }

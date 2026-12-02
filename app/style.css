@@ -1248,15 +1248,15 @@ h1.proverb-lg { margin: 0.25em 0 0.4em; font-family: inherit; }
 /* ---------- Mobile nav scroll cue (2026-12-02) ---------- */
 .site-nav { scrollbar-width: none; scroll-behavior: smooth; min-inline-size: 0; }
 .site-nav::-webkit-scrollbar { display: none; }
-/* Chevron + fade at whichever edge still has hidden links. Shown by main.js
-   only when the strip overflows; decorative (focus scrolls the strip itself). */
-.nav-more { display: none; position: absolute; inset-block: 0; inline-size: 44px; min-block-size: 44px; border: 0; padding: 0; font: inherit; font-size: 26px; line-height: 1; font-weight: 700; color: var(--brand); cursor: pointer; align-items: center; }
+/* The header is teal (d3.css). Chevron + fade sit at whichever edge still has
+   hidden links; main.js shows them only when the strip overflows. Decorative:
+   keyboard focus scrolls the strip itself, so they are out of the tab order. */
+.nav-more { display: none; position: absolute; inset-block: 0; inline-size: 44px; min-block-size: 44px; border: 0; padding: 0; font: inherit; font-size: 28px; line-height: 1; font-weight: 700; color: #fff; cursor: pointer; align-items: center; }
 .nav-more:not([hidden]) { display: flex; }
-.nav-more-end { inset-inline-end: 0; justify-content: flex-end; padding-inline-end: 6px; background: linear-gradient(to right, rgba(255,251,242,0), var(--bg) 70%); }
-.nav-more-start { inset-inline-start: 0; justify-content: flex-start; padding-inline-start: 6px; background: linear-gradient(to left, rgba(255,251,242,0), var(--bg) 70%); }
-html[dir="rtl"] .nav-more-end { background: linear-gradient(to left, rgba(255,251,242,0), var(--bg) 70%); }
-html[dir="rtl"] .nav-more-start { background: linear-gradient(to right, rgba(255,251,242,0), var(--bg) 70%); }
-/* Chevron points the way the strip will move: mirror it in RTL. */
+.nav-more-end { inset-inline-end: 0; justify-content: flex-end; padding-inline-end: 6px; background: linear-gradient(to right, rgb(10 107 92 / 0), var(--brand) 65%); }
+.nav-more-start { inset-inline-start: 0; justify-content: flex-start; padding-inline-start: 6px; background: linear-gradient(to left, rgb(10 107 92 / 0), var(--brand) 65%); }
+html[dir="rtl"] .nav-more-end { background: linear-gradient(to left, rgb(10 107 92 / 0), var(--brand) 65%); }
+html[dir="rtl"] .nav-more-start { background: linear-gradient(to right, rgb(10 107 92 / 0), var(--brand) 65%); }
+/* Mirror the glyph in RTL so it points the way the strip will move. */
 html[dir="rtl"] .nav-more { transform: scaleX(-1); }
-.nav-more:hover { color: var(--ink); }
 @media (min-width: 521px) { .nav-more { display: none !important; } }
