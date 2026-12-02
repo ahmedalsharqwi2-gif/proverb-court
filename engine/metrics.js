@@ -713,7 +713,11 @@ export function computeMetric(interpretation, series, copticYears) {
         const mu = _mean(dates, series, variable);
         monthValues.set(m, mu === null ? null : (rankDir === 'lowest' ? -mu : mu));
       }
-      isHit = _strictTopKHit(monthValues, targetMonth, topK);
+      // A ranking is only defined when every ranked month has usable data.
+      // A month with missing days can neither win nor be beaten fairly, so the
+      // year is not a hit (audit v2: missing data must never create a hit).
+      const rankedComplete = [...windows].every(([m, dates]) => m > scope || checkCompleteness(dates, series, variable).ok);
+      isHit = rankedComplete && _strictTopKHit(monthValues, targetMonth, topK);
 
     } else if (aggregation === 'count_days') {
       // Count days >= threshold per month; rank target month's count
@@ -721,7 +725,8 @@ export function computeMetric(interpretation, series, copticYears) {
       for (const [m, dates] of windows) {
         monthCounts.set(m, _countGte(dates, series, variable, threshold_gte));
       }
-      isHit = _strictTopKHit(monthCounts, targetMonth, topK);
+      const countsComplete = [...windows].every(([, dates]) => checkCompleteness(dates, series, variable).ok);
+      isHit = countsComplete && _strictTopKHit(monthCounts, targetMonth, topK);
 
     } else if (aggregation === 'delta') {
       // Target month aggregate minus preceding month aggregate; hit if positive
