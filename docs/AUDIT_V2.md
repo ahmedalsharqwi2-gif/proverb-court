@@ -193,3 +193,63 @@ The 230 existing tests all still pass; 20 are new.
 - `DATA_PROVENANCE.md`: 13-file wording and the plain Aswan statement (F5, F6).
 - `tests/properties.test.js`: 20 property tests.
 - `README.md`: test count.
+
+# UX pass: deep links, mobile nav cue, number consistency, contrast
+
+Date: 2026-12-02. Branch `kiro/kiroween-ux` (from `kiro/kiroween-audit`). Source of the findings: an independent clean-browser test at 1280px and 375px. No file in `data/`, `claims/`, `app/verdicts.json` or `app/yearly.json` was changed.
+
+## Fixes
+
+| # | Problem | Fix | Where |
+|---|---|---|---|
+| U1 | Bare-hash links (`#atlas`, `#calendar`, `#lab`, `#challenge`, `#france`, `#classroom`) did nothing | New `normalizeHash()` rewrites a bare word to `screen=<word>` before parsing; `#c2` also opens claim C2; `#home` opens the cases list. The canonical `#lang=en&screen=atlas` form is returned unchanged and is still what the app writes | `app/route.js`, `app/main.js`, `tests/route.test.js` |
+| U2 | 375px nav is a sideways scroll strip, France and Classroom hidden without a cue | Teal fade plus a chevron at whichever edge still has hidden links, shown only at 520px and below and only when the strip overflows. Mirrored in RTL. The chevrons are `aria-hidden` and `tabindex=-1`, so tab order is unchanged and focusing a link scrolls it into view. The current page link is scrolled into view on every render. Nav links and the language toggle have a 44px minimum target | `app/index.html`, `app/main.js`, `app/style.css`, `app/d3.css` |
+| U3 | Number consistency | See the table below | various |
+| U4 | Contrast | Language toggle hover was 3.69:1 (white on a 26% white overlay on teal). Overlays changed to 10% and 16%: 5.16:1 and 4.53:1. All other measured pairs already passed | `app/d3.css`, `scripts/contrast_check.mjs` |
+
+## U3: number changes
+
+Rule applied: 1950-2025 is 76 calendar years (data record). 1667-1741 A.M. is 75 complete Coptic years (the tested sample). A 75 stays where it is a computed count from the code.
+
+| File | Before | After | Reason |
+|---|---|---|---|
+| `app/i18n.js` (EN) | home stat "7 sayings on trial" | "9" | 7 proverbs + 2 French sayings |
+| `app/i18n.js` (AR) | `٧` | `٩` | same |
+| `app/index.html` (no-JS summary) | "seven folk sayings, Egyptian and British" | adds "plus two French sayings tested on Paris (nine sayings in all)" | same |
+| `README.md` (2 places) | seven + two French | adds "(nine sayings in all)" | same |
+| `SUBMISSION.md` tagline | seven + two French | adds "(nine sayings in all)" | same |
+| `SUBMISSION.md` "What it does" | "7 proverbs plus two French sayings" | "7 proverbs plus 2 French sayings (9 sayings in all)" | same |
+| `METHODOLOGY.md` selection-bias limitation | "The six tested sayings (C6 is not testable)" | "The eight tested sayings (six of the seven proverbs, since C6 is not testable, plus the two French sayings)" | C1, C2, C3, G1, UK1, UK2, FR-01, FR-03 are tested |
+| `app/lab_i18n.js` (EN, AR) | "About 75 years is a short record" | "At most 76 years ..." | Base strings were stale. They are already overridden at load by `app/ar_overrides.js`, which says 76, so the visible text did not change |
+| `DEMO_STORYBOARD.md` voice-over | "We took 75 years of weather" | "76 years" | data record |
+| `.kiro/specs/proverb-court/requirements.md` | "against 75 years of daily weather data" | "76 years" | data record |
+
+Checked against the code and left at 75 (computed values): all `x/75` hit counts and `n = 75` (the 75 Coptic years 1667-1741, `engine/metrics.js`); "75 year-pairs" in FR-01 (`candidateYears` = 75 in `engine/fr.js`, tested by `tests/fr.test.js`); "other 74 years" (75 minus the winner year); "75 Coptic years" in the storyboard and `DATA_PROVENANCE.md`; "walk the 75 years" in the explorer; the bootstrap statements "75 years is a short record" in `METHODOLOGY.md` and `validation/SENSITIVITY.md`, which describe the 75-point hit series that was resampled; the 2/75 Aswan figures. The title of the external dev.to post in `COMPETITIVE_ANALYSIS.md` ("can-75-years...") is a quoted URL and was not touched. `tests/numbers_consistency.test.js` pins the 76 and 9 figures.
+
+## U4: contrast results (WCAG AA, 4.5:1 for text)
+
+Run `node scripts/contrast_check.mjs`. The same colour tokens are used in English and Arabic (no `html[lang=ar]` colour overrides exist except the brand text, white on teal), so the ratios apply to both. Computed from the CSS values, not measured in a browser.
+
+| Pair | Ratio | Result |
+|---|---|---|
+| Nav link idle, #E2F3EE on teal | 5.59 | pass |
+| Nav link hover, white on teal+12% white | 4.94 | pass |
+| Nav link current, chevron, brand text: white on teal | 6.42 | pass |
+| Language toggle, white on teal+10% white (was 16%: 4.53) | 5.16 | pass |
+| Language toggle hover, white on teal+16% white (was 26%: 3.69) | 4.53 | fixed |
+| Place chip idle / active | 6.35 / 5.59 | pass |
+| Lab and drill chip pressed, claim-number chip | 5.59 | pass |
+| Called-it chip | 5.19 | pass |
+| Source box body / hint, original, transliteration / label chip | 13.72 / 5.93 / 6.35 | pass |
+| Warning note, not-supported tint | 5.23 / 5.11 | pass |
+
+Not checked: the 1px chip borders (#EDDFC9 on white, about 1.3:1) against the 3:1 non-text rule. The chip text identifies each control, but a strict reading of WCAG 1.4.11 could flag them. No change made.
+
+## Not run in this session
+
+- No browser was available in this sandbox (no Chrome, Chromium or Firefox; Playwright could not be installed, npm returned 403). The scripts in `e2e/` and `e2e/audits/` need one, so none were run. The nav cue, RTL mirroring, chevron visibility and hash routing in a real page were **not seen in a browser**. Evidence for them is syntax checks, the pure-function tests for hash routing, and the CSS and contrast arithmetic. Someone with Chrome should open `/app/#atlas`, `/app/#classroom` at 375px in English and Arabic before merging.
+- axe-core was not re-run after these changes.
+
+## Test output
+
+`node --test tests/*.test.js`: 256 tests, 256 pass, 0 fail (250 before, plus 4 route tests and 2 number-consistency tests). `node scripts/contrast_check.mjs`: all pairs at or above 4.5:1.
