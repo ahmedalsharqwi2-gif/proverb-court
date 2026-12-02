@@ -29,6 +29,7 @@ Object.assign(translations.en, {
   'drill.trigYes': 'the trigger day had the trigger condition', 'drill.trigNo': 'the trigger condition was not met',
   'drill.followed': 'followed', 'drill.notFollowed': 'did not follow',
   'drill.c2bScope': 'This definition ranks the 12 regular Coptic months. The 5 or 6 intercalary days are left out of the ranking.',
+  'explorer.aswanWindLimit': 'Source limitation: the daily mean wind series for Aswan could not be re-downloaded identically. A later retrieval gave systematically lower values, so the original request cannot be reconstructed. This result uses the stored series and is shown as published. Gust, precipitation and temperature rankings are not affected in the same way.',
   'drill.noRaw': 'Daily values for this claim are not shown in the app; the table lists the recorded result for each year.',
   'drill.dir.lowest': 'lowest', 'drill.dir.highest': 'highest', 'drill.unit': 'Unit',
 });
@@ -49,6 +50,7 @@ Object.assign(translations.ar, {
   'drill.trigYes': 'تحقق شرط المُحفِّز في اليوم المحدد', 'drill.trigNo': 'لم يتحقق شرط المُحفِّز',
   'drill.followed': 'تبعته', 'drill.notFollowed': 'لم تتبعه',
   'drill.c2bScope': 'يرتّب هذا التعريف الأشهر القبطية الاثني عشر المعتادة، ويستبعد من الترتيب أيام النسيء الخمسة أو الستة.',
+  'explorer.aswanWindLimit': 'قيد في المصدر: تعذّر إعادة تنزيل سلسلة متوسط سرعة الرياح اليومية لأسوان بالقيم نفسها. أعطى استرجاع لاحق قيمًا أقل بصورة منتظمة، ولذلك لا يمكن إعادة بناء الطلب الأصلي. تستخدم هذه النتيجة السلسلة المحفوظة وتُعرض كما نُشرت. ترتيبات الهبّات والأمطار والحرارة لا تتأثر بالطريقة نفسها.',
   'drill.noRaw': 'القيم اليومية لهذا المثل غير معروضة في التطبيق؛ يعرض الجدول النتيجة المسجلة لكل سنة.',
   'drill.dir.lowest': 'الأدنى', 'drill.dir.highest': 'الأعلى', 'drill.unit': 'الوحدة',
 });
@@ -293,6 +295,8 @@ export function buildExplorerSection({ claim, interp, place, v }) {
     fsB.append(body);
     section.append(fsB);
   }
+
+  if (claim.id === 'C2' && interp.id === 'C2-b' && place === 'aswan') section.append(el('p', 'lab-small aswan-wind-limit', t('explorer.aswanWindLimit')));
 
   const fsC = el('fieldset', 'exhibit');
   fsC.append(el('legend', 'exhibit-legend', t('explorer.exhibitC')));
