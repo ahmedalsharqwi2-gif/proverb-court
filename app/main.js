@@ -9,6 +9,7 @@ import { renderCalendar, calendarParams, setCalendarFromParams } from './calenda
 import { renderFrance, setFrData } from './france.js';
 import { renderAtlas, setAtlasData, setAtlasFromParams, atlasParams } from './atlas.js';
 import './ar_overrides.js';
+import { normalizeHash } from './route.js';
 
 const state = {
   lang: getLang(),
@@ -57,7 +58,7 @@ async function loadData() {
 // ---------- URL hash state (shareable deep links) ----------
 
 function readHash() {
-  const h = new URLSearchParams(location.hash.slice(1));
+  const h = new URLSearchParams(normalizeHash(location.hash, CLAIM_IDS));
   const lg = h.get('lang');
   if (lg === 'en' || lg === 'ar') setLang(lg);
   if (h.get('screen') === 'lab') { state.screen = 'lab'; setLabFromParams(h); }
