@@ -1,7 +1,7 @@
 # Proverb Court «محكمة الأمثال»
 
 Are weather proverbs true? Proverb Court puts seven folk sayings — Egyptian
-(Coptic-calendar) and British — plus two French sayings tested on Paris, on trial against ERA5 daily reanalysis
+(Coptic-calendar) and British — plus two French sayings tested on Paris (nine sayings in all), on trial against ERA5 daily reanalysis
 (1950–2025: 76 calendar years, 75 complete Coptic years), and returns a verdict with the numbers in the open:
 definition, years tested, chance baseline, 95% interval, and the reanalysis
 caveat.
@@ -12,7 +12,7 @@ Built for Kiroween 2026. Free tools only; no paid services.
 
 ## What it does
 
-- Seven proverbs, plus two French sayings tested on Paris, each with a
+- Seven proverbs, plus two French sayings tested on Paris (nine sayings in all), each with a
   published, frozen statistical definition
   (see `claims/*.json` and `METHODOLOGY.md`). Freeze status is disclosed per
   claim: C3, G1, UK1 and UK2 were committed together with their first
