@@ -3,11 +3,24 @@
   "hooks": [
     {
       "name": "test-on-save",
-      "description": "Run the full node:test suite whenever engine, app, claims or test files are saved, so a broken invariant never survives a save.",
+      "description": "Run the full node:test suite whenever engine, app, claims or test files are saved, so a broken invariant never survives a save. Runs in the IDE and CLI V3 only (file triggers are not available in Kiro Web).",
       "trigger": "PostFileSave",
       "matcher": "(^|/)(engine|app)/.*\\.js$|(^|/)claims/.*\\.json$|(^|/)tests/.*\\.js$",
       "timeout": 120,
-      "action": { "type": "command", "command": "node --test tests/*.test.js" }
+      "action": {
+        "type": "command",
+        "command": "node --test tests/*.test.js"
+      }
+    },
+    {
+      "name": "test-after-agent-turn",
+      "description": "Kiro Web has no file-save trigger, so run the same suite when the agent finishes a turn, but only if engine, app, claims or tests files have uncommitted changes. Silent on success; on failure the output goes to the agent.",
+      "trigger": "Stop",
+      "timeout": 120,
+      "action": {
+        "type": "command",
+        "command": "scripts/hook_run_tests.sh"
+      }
     }
   ]
 }
