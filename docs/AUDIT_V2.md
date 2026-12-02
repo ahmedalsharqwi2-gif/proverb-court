@@ -61,7 +61,7 @@ OK   C3/C3-a/cairo            derived 75/75 [95.1,100.0] supported      stored 7
 MISMATCHES: 0
 ```
 
-`skipped=0` means all 75 Coptic years 1667 to 1741 (Gregorian 1950-09-11 to 2025-09-10 plus the following months) lie inside the data record. "alt scope" is the same claim ranked over the other month scope (F7).
+`skipped=0` means all 75 Coptic years 1667 to 1741 (1 Thout 1667 = 1950-09-11 through the last day of 1741 = 2025-09-10) lie inside the data record. "alt scope" is the same claim ranked over the other month scope (F7).
 
 ### 3. Places, coordinates, coverage and keys (F2)
 
