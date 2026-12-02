@@ -242,8 +242,35 @@ function refreshNav() {
     b.textContent = k === 'lab' ? t('nav.lab') : (k === 'calendar' ? t('nav.calendar') : (k === 'challenge' ? t('nav.challenge') : (k === 'classroom' ? t('nav.classroom') : (k === 'france' ? t('nav.france') : (k === 'atlas' ? t('nav.atlas') : t('nav.cases'))))));
     if (k === cur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   }
+  const curBtn = document.querySelector('.nav-link[aria-current="page"]');
+  if (curBtn && curBtn.scrollIntoView) curBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  window.dispatchEvent(new Event('app-rendered'));
+}
+// Scroll cue for the header nav strip (visible only when links are cut off).
+function wireNavCue() {
+  const nav = document.getElementById('site-nav');
+  const bs = document.getElementById('nav-more-start');
+  const be = document.getElementById('nav-more-end');
+  const rtl = () => document.documentElement.dir === 'rtl';
+  const update = () => {
+    // scrollLeft is 0 at the inline-start edge in all modern browsers (negative in RTL); use magnitude.
+    const max = nav.scrollWidth - nav.clientWidth;
+    const pos = Math.abs(nav.scrollLeft);
+    bs.hidden = !(max > 2 && pos > 2);
+    be.hidden = !(max > 2 && pos < max - 2);
+  };
+  const step = (dir) => nav.scrollBy({ left: (rtl() ? -dir : dir) * nav.clientWidth * 0.6 });
+  be.addEventListener('click', () => step(1));
+  bs.addEventListener('click', () => step(-1));
+  nav.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  onLangChange(() => requestAnimationFrame(update));
+  window.addEventListener('app-rendered', update);
+  requestAnimationFrame(update);
+  window.__navCueUpdate = update;
 }
 function wireNav() {
+  wireNavCue();
   document.getElementById('nav-home').addEventListener('click', () => { state.screen = 'cases'; state.claimId = null; rerender(); window.scrollTo({ top: 0 }); });
   document.getElementById('nav-lab').addEventListener('click', () => { state.screen = 'lab'; rerender(); window.scrollTo({ top: 0 }); });
   document.getElementById('nav-calendar').addEventListener('click', () => { state.screen = 'calendar'; rerender(); window.scrollTo({ top: 0 }); });
