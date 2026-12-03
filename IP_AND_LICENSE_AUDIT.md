@@ -1,6 +1,6 @@
 # IP and license audit: Proverb Court (Kiroween 2026)
 
-Review date: 2026-12-03 (Cairo). Branch: ip-audit-2026-12-03 (main is untouched). First pass, evidence-based, not legal advice.
+Review date: 2026-12-03 (Cairo). Documentation-only change set (3 files). Evidence-based, not legal advice.
 Classes: **confirmed**, **needs documentation**, **needs permission**, **incompatible**. Nothing unconfirmed counts as compatible.
 
 ## 1. Kiroween 2026 rules (https://kiroween.devpost.com/rules, read 2026-12-03; this is the 2026 rule set: Submission Period Oct 30 to Dec 4 2026, 2:00 pm PT)
@@ -14,7 +14,7 @@ Classes: **confirmed**, **needs documentation**, **needs permission**, **incompa
 | Video: "must not include third party trademarks, or copyrighted music or other material unless the Entrant has permission" | The demo video is not in the repo. Not inspected | needs documentation |
 | Kiro: "Insufficient use of Kiro will result in disqualification at the Judges' sole discretion." | KIRO_USAGE_LOG.md and KIRO_CONTRIBUTION.md record 14 Kiro CLI sessions (2026-11-30 23:10 to 2026-12-01 00:21) and 24 commits by Kiro Agent. I cannot verify the sessions independently | needs documentation |
 | Multiple Submissions: "each Submission must be unique and substantially different from each of the Entrant's other Submissions" | Written for entries in the same contest. Daily Verdict is entered in a different contest | no conflict found; ask organizers if concerned |
-Reuse of research across contests: no rule found in either set that forbids it. Not confirmed by organizers (inquiry to Reddit sent 2026-12-03, includes this question). The Kiroween organizers have not been asked.
+Reuse of research across contests: no rule found in either set that forbids it. This is the owner's and my reading of the published rules, NOT an official organizer approval. Organizer correspondence status: Reddit inquiry sent 2026-12-03 06:01 Cairo, no reply yet. Kiroween organizers: not asked.
 
 ## 2. Code ownership and AI tools
 - Authors: only the commit names Instinct Agent (131), Kiro Agent (32) and Ahmed (9, three identities) across all 13 remote branches (172 commits). No outside human author. This does not prove that nobody else contributed outside git.
@@ -32,7 +32,7 @@ Reuse of research across contests: no rule found in either set that forbids it. 
 - Weather data: Open-Meteo Historical Weather API with model ERA5. Frozen result files are in data/ (about 16 MB). Retrieval dates (Nov 30 to Dec 1 2026) are inferred from git history, not confirmed timestamps. Open-Meteo API-terms status: UNDECIDED until Open-Meteo's reply (inquiry sent 2026-12-03, no reply yet).
 - Open-Meteo terms (https://open-meteo.com/en/terms, read 2026-12-03): "You may only use the free API services for non-commercial purposes." Commercial examples include "Commercial products or promotional activities" and sites with subscriptions or ads. Non-commercial examples include "Private or non-profit websites or apps that do not have subscriptions or advertising". The terms do not mention contests or prizes. The project has no ads or subscriptions but is a contest entry with cash prizes. **needs permission** (ambiguous; only Open-Meteo can answer). DATA_PROVENANCE.md records CC BY 4.0 and attribution but does not mention the non-commercial clause. It should.
 - Data license: Open-Meteo says API data is CC BY 4.0 (https://open-meteo.com/en/license). Upstream ERA5 on the Copernicus catalogue now lists "CC-BY-4.0" and DOI 10.24381/cds.adbb2d47 (https://cds.climate.copernicus.eu/api/catalogue/v1/collections/reanalysis-era5-single-levels, read 2026-12-03). The Copernicus attribution wording must be added next to Open-Meteo's. **needs documentation**.
-- Separation: the MIT license covers the code. The data carry their own licenses. README and DATA_PROVENANCE.md should say so. **needs documentation**.
+- Separation: the MIT license covers the original code only. The data and third-party components carry their own licenses. DATA_PROVENANCE.md now says so for the data (done 2026-12-03); the README line is still to add.
 - Modification: the repo reprocesses data into verdicts (statistics). DATA_PROVENANCE.md describes the processing. Add an explicit "contains modified Copernicus Climate Change Service information" line. **needs documentation**.
 - Proverbs: sourced to press pages and to Richard Inwards, Weather Lore (1898), https://archive.org/details/weatherlorecolle00inwa (author 1840-1937, London: E. Stock). Public-domain status is my reasoning from dates, not a legal confirmation. **needs documentation**. No press text was found republished beyond short proverb wording; not exhaustively checked.
 - Coptic calendar algorithm: JDN-based in engine/calendar.js, verified by anchors in tests per KIRO_CONTRIBUTION.md. Month windows sourced for Daily Verdict only.
@@ -45,12 +45,15 @@ Reuse of research across contests: no rule found in either set that forbids it. 
 1. Open-Meteo free API non-commercial clause vs a prize contest: unresolved.
 2. "Solely owned" and AI tools: handled by the owner position in s.1 and s.2. Residual: tool terms to record once per tool.
 
-## 7. Corrective actions (each needs the owner's decision; none applied to main)
-1. Ask Open-Meteo (info@open-meteo.com) in writing whether use for a contest entry is allowed, or rely on the ERA5 CC-BY dataset directly. Do not buy a plan without the owner.
-2. Add the non-commercial clause and the Copernicus attribution wording to DATA_PROVENANCE.md and the footer.
+## 7. Corrective actions
+Completed: Open-Meteo written inquiry sent 2026-12-03 06:25 Cairo (no reply yet; status stays undecided); DATA_PROVENANCE.md updated (API terms separated from data licence, dataset note, modification notice, inferred dates); this audit and THIRD_PARTY_NOTICES.md added.
+Remaining: Open-Meteo reply; per-tool AI terms (Kiro, model provider); seal.svg tool; demo-video check; README note on AI use.
+Original list:
+1. DONE (sent 2026-12-03 06:25): Open-Meteo asked in writing (info@open-meteo.com). Do not buy a plan without the owner.
+2. DONE in DATA_PROVENANCE.md (API terms and Copernicus credit). The in-app footer is not changed (no code changes in this merge).
 3. (Resolved by owner policy 2026-12-03: AI agents are execution tools, not co-owners.)
 4. Record AI tool terms once per tool (Kiro, Instinct model providers). No permission requests where existing terms already grant use.
 5. Add a README "AI use and credits" section.
 
 ## 8. Proposed ownership declaration (draft; replace only after item 4)
-"Proverb Court was built by Ahmed Alsharqwi with AI assistance (Kiro and an AI assistant). The code is released under the MIT License. Third-party components (qrcode.js, MIT; four SIL OFL fonts) keep their own licenses. Weather data comes from the Open-Meteo API (CC BY 4.0) using ERA5 reanalysis from the Copernicus Climate Change Service (CC-BY 4.0). Data licenses are separate from the code license."
+"Proverb Court was built by Ahmed Alsharqwi with AI assistance (Kiro and an AI assistant). The original code is released under the MIT License (third-party components keep their own licenses). Third-party components (qrcode.js, MIT; four SIL OFL fonts) keep their own licenses. Weather data comes from the Open-Meteo API (CC BY 4.0) using ERA5 reanalysis from the Copernicus Climate Change Service (CC-BY 4.0). Data licenses are separate from the code license."
