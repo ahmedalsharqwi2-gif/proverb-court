@@ -59,15 +59,15 @@ within 0.1 C only when elevation 95 m is passed.
 - Open-Meteo API data: **CC BY 4.0**. Obligations: appropriate credit,
   link to the license, changes indicated; a link next to where the data is
   displayed.
-- Upstream ERA5: the Copernicus catalogue entry lists CC-BY-4.0 (DOI 10.24381/cds.adbb2d47; checked 2026-12-03 at cds.climate.copernicus.eu). Suggested credit: Hersbach et al. 2023, "ERA5 hourly data on single levels from 1940 to present", Copernicus Climate Change Service (C3S) Climate Data Store. The switch date from the older licence (reported as 2 July 2025) is not independently confirmed here.
+- Upstream ERA5: the Copernicus catalogue entry lists CC-BY-4.0 (DOI 10.24381/cds.adbb2d47; checked 2026-12-03 at cds.climate.copernicus.eu). Open-Meteo's Historical Weather API page describes its data as ERA5 at 0.25 degrees, and the project used model `era5` at a 0.25 degree grid (`data/*.json`: grid 0.25deg). That matches the Copernicus product "ERA5 hourly data on single levels from 1940 to present" (DOI 10.24381/cds.adbb2d47) by model name and resolution. Open-Meteo's page does not name the exact CDS product and applies its own processing, so the match is by description, not confirmed by Open-Meteo. Suggested credit: Hersbach et al. 2023, "ERA5 hourly data on single levels from 1940 to present", Copernicus Climate Change Service (C3S) Climate Data Store.
 - Modification notice: the stored files are daily series retrieved through Open-Meteo; the app computes percentiles, confidence intervals and verdicts from them. Those results are derived, not original ERA5 or Open-Meteo output.
 
 ## Two separate things (added 2026-12-03)
 
 1. **The data licence** (CC BY 4.0, above) covers reuse of the data with attribution.
 2. **The API terms of use** (https://open-meteo.com/en/terms) are a separate matter: they state the free API may only be used for non-commercial purposes and list "commercial products or promotional activities" as commercial. They do not mention contests or prizes.
-   The data was retrieved from the free API without a key, on 2026-11-30 to 2026-12-01 (first-commit dates; no retrieval timestamp was stored). The app never calls the API at runtime. Whether that retrieval is covered is **undecided**; written confirmation has been requested from Open-Meteo (see IP_AND_LICENSE_AUDIT.md). The CC BY data licence is not assumed to cure any service-terms question.
-- App compliance: the site footer on every page links "Open-Meteo" to
+   The data was retrieved from the free API without a key. The retrieval dates, 2026-11-30 to 2026-12-01, are **inferred from git history** (the dates the files were first committed); they are not confirmed retrieval timestamps, and none was stored. The app never calls the API at runtime. Whether that retrieval is covered is **undecided**; written confirmation has been requested from Open-Meteo (see IP_AND_LICENSE_AUDIT.md). The CC BY data licence is not assumed to cure any service-terms question.
+- Data attribution: the site footer on every page links "Open-Meteo" to
   open-meteo.com and "CC BY 4.0" to the license deed, in both English and
   Arabic; the README carries the same attribution.
 - Recommended citation (from Open-Meteo): Zippenfenig, P. (2023).
