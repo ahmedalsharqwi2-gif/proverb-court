@@ -52,16 +52,17 @@ at the end.
   live BBC Newsround article that carries our exact wording.
 
 ## UK1 — When the wind's in the east on Candlemas Day, there it will stick till the second of May
-- Inwards, Weather Lore (1893), via Project Gutenberg #46338: "When the
+- Inwards, Weather Lore (3rd ed., London: Elliot Stock, 1898), p. 21, Internet Archive scan (corrected 2026-12-03; an earlier version of this file cited Project Gutenberg #46338, which is a different book, M. E. S. Wright's A Medley of Weather Lore): "When the
   wind's in the East on Candlemas Day, There it will stick till the second
   of May." EXACT (capital E only).
 - bookofhoroscopes.com entry title matches word for word.
-- Status: VERIFIED, printed 1893 attestation.
+- Status: VERIFIED, printed 1898 (3rd edition) attestation.
 
 ## UK2 — March comes in like a lion and goes out like a lamb
 - Wikipedia, Weather lore: "March comes in like a lion and goes out like a
   lamb." EXACT, plus the 19th-century predictive form.
 - Farmers' Almanac traces the pairing to 17th-century almanacs.
+- 2026-12-03: the Met Office weather-lore URL cited earlier returned 404 and no Met Office page was found that prints this saying, so the citation now uses MetLink (Royal Meteorological Society) weather folklore, which prints it, plus the Farmers' Almanac page. Inwards (3rd ed., 1898) also prints it.
 - ATTENTION: the citation's "attested since at least 1625 (Francis Quarles,
   Shepherd's Oracles)" could not be verified — Shepherd's Oracles was
   published in 1646, and no live source confirms a 1625 printing of this

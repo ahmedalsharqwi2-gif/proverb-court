@@ -76,7 +76,7 @@ are reported against the declared bar.
 ### UK1 — Candlemas wind lore (London only; Boston cut as not cheap)
 - Wording (the variant actually tested): "When the wind's in the east on
   Candlemas Day, there it will stick till the second of May." Print attestation:
-  Richard Inwards, "Weather Lore" (1893), via Project Gutenberg #46338.
+  Richard Inwards, "Weather Lore" (3rd ed., London: Elliot Stock, 1898), p. 21, via the Internet Archive (https://archive.org/details/weatherlorecolle00inwa).
   NOTE: the better-known fair/bright Candlemas rhyme is a different proverb;
   an earlier draft paired that wording with this wind test — wording, source,
   and definition were reconciled to the east-wind variant on 2026-12-01.

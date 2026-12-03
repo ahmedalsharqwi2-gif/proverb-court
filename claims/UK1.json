@@ -4,15 +4,15 @@
   "text_ar": "لو الريح شرقية يوم عيد الشموع، هتفضل شرقية لحد ٢ مايو",
   "translit": "Law ir-reeh sharqiyya yom eid ish-shomoo', hatifdal sharqiyya li-hadd 2 mayo",
   "source": {
-    "citation": "English Candlemas wind lore. Printed attestation: Richard Inwards, 'Weather Lore' (1893 ed.), February section, via Project Gutenberg #46338; usage entry at bookofhoroscopes.com. The better-known fair/bright Candlemas rhyme is a different proverb and is not the one tested here.",
+    "citation": "English Candlemas wind lore. Printed attestation: Richard Inwards, 'Weather Lore' (3rd ed., London: Elliot Stock, 1898), p. 21 (running head 'Times and Seasons', February lore), Internet Archive scan; usage entry at bookofhoroscopes.com. The better-known fair/bright Candlemas rhyme is a different proverb and is not the one tested here.",
     "wording_verified": true,
     "urls": [
-      "https://www.gutenberg.org/files/46338/46338-h/46338-h.htm",
+      "https://archive.org/details/weatherlorecolle00inwa",
       "https://bookofhoroscopes.com/en/proverbs/when-the-winds-in-the-east-on-candlemas-day-there-it-will-stick-till"
     ],
-    "short": "Inwards, Weather Lore (1893), via Project Gutenberg",
-    "short_ar": "إنواردز، فلكلور الطقس (١٨٩٣) عبر مشروع جوتنبرج",
-    "citation_ar": "مثل إنجليزي عن رياح يوم كاندلماس. توثيق مطبوع: ريتشارد إنواردز، «Weather Lore» (طبعة ١٨٩٣)، قسم فبراير، عبر مشروع غوتنبرغ رقم ٤٦٣٣٨؛ ومدخل استخدام على موقع bookofhoroscopes.com. القافية الأشهر عن يوم كاندلماس الصافي المشرق مثلٌ مختلف، وليست هي المختبَرة هنا."
+    "short": "Inwards, Weather Lore (3rd ed., 1898), p. 21, Internet Archive",
+    "short_ar": "إنواردز، فلكلور الطقس (الطبعة الثالثة، ١٨٩٨)، ص ٢١، أرشيف الإنترنت",
+    "citation_ar": "مثل إنجليزي عن رياح يوم كاندلماس. توثيق مطبوع: ريتشارد إنواردز، «Weather Lore» (الطبعة الثالثة، لندن: إليوت ستوك، ١٨٩٨)، ص ٢١، نسخة أرشيف الإنترنت؛ ومدخل استخدام على موقع bookofhoroscopes.com. القافية الأشهر عن يوم كاندلماس الصافي المشرق مثلٌ مختلف، وليست هي المختبَرة هنا."
   },
   "testability": "testable",
   "not_testable_reason": null,

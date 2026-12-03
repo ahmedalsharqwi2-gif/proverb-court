@@ -79,8 +79,8 @@ open, and a verdict you can audit.
   sources don't contain; one interpretation (Amshir) was corrected to gusts
   after review.
 - Wording attestation: every proverb's source is cited in claims/*.json
-  (Egyptian press usage; Inwards 1893 via Project Gutenberg for Candlemas;
-  Met Office and BBC for St Swithin's; Farmers' Almanac for lion/lamb).
+  (Egyptian press usage; Inwards 1898 (3rd ed., p. 21) via the Internet Archive for Candlemas;
+  Met Office and BBC for St Swithin's; Wikipedia, MetLink and Farmers' Almanac for lion/lamb).
 - Honesty under a quota limit: the Kiro quota ran out mid-build; the log says
   exactly where, and everything after is marked hand work.
 

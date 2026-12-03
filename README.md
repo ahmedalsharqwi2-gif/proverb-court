@@ -80,9 +80,10 @@ completes.
   frozen rules by the consistency test above. No exploratory output was
   shipped as a verdict.
 - Wording sources for each proverb are cited in `claims/*.json` (press usage
-  attestations for the Egyptian sayings; Inwards, *Weather Lore*, 1893 via
-  Project Gutenberg #46338 for Candlemas; Met Office and BBC for St Swithin's;
-  Farmers' Almanac for lion/lamb).
+  attestations for the Egyptian sayings; Inwards, *Weather Lore* (3rd ed., London: Elliot Stock, 1898, p. 21)
+  via the Internet Archive for Candlemas; Met Office and BBC for St Swithin's;
+  Wikipedia, MetLink (Royal Meteorological Society) and Farmers' Almanac for
+  lion/lamb).
 
 ## How it was built
 
