@@ -7,8 +7,8 @@ Classes: **confirmed**, **needs documentation**, **needs permission**, **incompa
 | Quoted rule | Check | Class |
 |---|---|---|
 | "Projects must be newly created by the Entrant after the start of the Hackathon Submission Period. Participants may use standard development resources, including frameworks, libraries, starter templates, but must disclose any other pre-existing code or work incorporated into the Project." | First commit 2026-12-01 13:07 Cairo, inside the period. Standard libraries disclosed below. No pre-existing code was found in the history | confirmed (as far as git shows) |
-| "Submissions must be the original work of the Entrant, be solely owned by the Entrant, and not violate the IP rights of any other person or entity." and (s.8) "(b) be solely owned by you ... with no other person or entity having any right or interest in it" | Commits are by "Instinct Agent" (130), "Kiro Agent" (24, the Kiro GitHub bot), and Ahmed (9, three identities). Several text and calendar reviews were "applied from Sanad" (commit titles). Who Sanad is and what rights exist is not recorded. AI tool terms for output are not recorded | needs documentation |
-| "An Entrant may contract with a third party for technical assistance ... provided the Submission components are solely the Entrant's work product ... and the Entrant owns all rights to them." | Applies if Sanad or Muse are separate persons. Owner must confirm | needs documentation |
+| "Submissions must be the original work of the Entrant, be solely owned by the Entrant, and not violate the IP rights of any other person or entity." and (s.8) "(b) be solely owned by you ... with no other person or entity having any right or interest in it" | Owner position (2026-12-03): Ahmed owns the project, ideas, direction and final decisions; AI tools and agents are execution tools under his direction, not human partners in ownership. Git shows only the commit names Instinct Agent, Kiro Agent and Ahmed (13 branches, 172 commits), and no outside human. Output terms of each AI tool are checked once per tool (s.2). Residual: no AI-output terms are published for some tools, and copyrightability of AI output is not decided by any contract | needs documentation (residual, not a blocker) |
+| "An Entrant may contract with a third party for technical assistance ... provided the Submission components are solely the Entrant's work product ... and the Entrant owns all rights to them." | Sanad, Muse and Instinct are AI assistants used as execution tools, not third-party persons, so this clause is not triggered on the owner's account. If an organizer read them as "third parties", the clause still allows technical assistance when the owner owns the work product | confirmed on the owner's position |
 | "Third Party Integrations: If a Project integrates any third-party SDK, APIs and/or data, Entrant must be authorized to use them in accordance with any terms and conditions or licensing requirements of the tool." | Data came from the Open-Meteo free API (see s.4). Free API terms are non-commercial only | needs permission |
 | Repo: "must be public and open source by including an open source license file ... must contain the /.kiro directory" | LICENSE (MIT, "Copyright (c) 2026 Ahmed Alsharqwi") and /.kiro (agents, hooks, specs, steering) exist | confirmed |
 | Video: "must not include third party trademarks, or copyrighted music or other material unless the Entrant has permission" | The demo video is not in the repo. Not inspected | needs documentation |
@@ -17,9 +17,9 @@ Classes: **confirmed**, **needs documentation**, **needs permission**, **incompa
 Reuse of research across contests: no rule found in either set that forbids it. Not confirmed by organizers (inquiry to Reddit sent 2026-12-03, includes this question). The Kiroween organizers have not been asked.
 
 ## 2. Code ownership and AI tools
-- Authors: counts on main are Instinct Agent 130, Kiro Agent 24 and Ahmed 9 (three identities). The repo also has several dev/* branches (list and counts in the report to the owner). No outside human identity was found on main. Across ALL 13 remote branches (dev/cards, dev/final-upgrade, dev/global-expansion, dev/spec-final, kiro/kiroween-audit, -france-mobile, -impact, -kiro-depth, -review-fixes, -submission, -ux, main, and this review branch) there are 172 commits by only three author names: Instinct Agent 131, Kiro Agent 32, Ahmed 9 (three identities). No outside human author appears in git. This does not prove nobody else contributed outside git.
-- AI tools: Kiro (AWS) and the Instinct assistant. The Kiro and model-provider terms on ownership of generated output are not recorded in the repo. **needs documentation**. Do not claim exclusive ownership of AI-generated output unless legally certain.
-- Sanad: text and calendar reviews applied (e.g. "Apply Sanad calendar review (9 keys)"). **needs documentation**.
+- Authors: only the commit names Instinct Agent (131), Kiro Agent (32) and Ahmed (9, three identities) across all 13 remote branches (172 commits). No outside human author. This does not prove that nobody else contributed outside git.
+- AI tools: Kiro (AWS) and the Instinct assistant. Per owner policy, each tool's terms are reviewed once and outputs are documented, not replaced. Kiro and the model provider terms are still to be recorded (one check each). No exclusive-ownership or copyright claim is made about AI output. **needs documentation** (one check per tool).
+- Sanad (an AI agent used by the owner) applied text and calendar reviews (e.g. "Apply Sanad calendar review (9 keys)"). Treated as an execution tool under the owner's direction. No separate rights question.
 - MIT file alone is not proof of exclusive ownership. **needs documentation**.
 - Copied code: not scanned. Vendored: app/vendor/qrcode.js (see s.3). **needs documentation** for the rest.
 
@@ -38,19 +38,19 @@ Reuse of research across contests: no rule found in either set that forbids it. 
 - Coptic calendar algorithm: JDN-based in engine/calendar.js, verified by anchors in tests per KIRO_CONTRIBUTION.md. Month windows sourced for Daily Verdict only.
 
 ## 5. Images and other assets
-- Images in app: only app/seal.svg and the fonts. 24 screenshots in shots/ and 60 files in e2e/out are test outputs. Origin of seal.svg is not recorded. **needs documentation**.
+- Images in app: only app/seal.svg and the fonts. 24 screenshots in shots/ and 60 files in e2e/out are test outputs. The tool that made seal.svg is not recorded (one line to add). **needs documentation** (minor).
 - Audio and video: none in the repo. The demo video and YouTube channel assets are not inspected. **needs documentation**.
 
 ## 6. Conflicts with contest terms
 1. Open-Meteo free API non-commercial clause vs a prize contest: unresolved.
-2. "Solely owned" vs AI and Sanad contributions with no recorded terms.
+2. "Solely owned" and AI tools: handled by the owner position in s.1 and s.2. Residual: tool terms to record once per tool.
 
 ## 7. Corrective actions (each needs the owner's decision; none applied to main)
 1. Ask Open-Meteo (info@open-meteo.com) in writing whether use for a contest entry is allowed, or rely on the ERA5 CC-BY dataset directly. Do not buy a plan without the owner.
 2. Add the non-commercial clause and the Copernicus attribution wording to DATA_PROVENANCE.md and the footer.
-3. Owner states who or what Sanad is and confirms rights.
-4. Record AI tool terms (Kiro, Instinct model providers).
+3. (Resolved by owner policy 2026-12-03: AI agents are execution tools, not co-owners.)
+4. Record AI tool terms once per tool (Kiro, Instinct model providers). No permission requests where existing terms already grant use.
 5. Add a README "AI use and credits" section.
 
-## 8. Proposed ownership declaration (draft; replace only after items 3 and 4)
+## 8. Proposed ownership declaration (draft; replace only after item 4)
 "Proverb Court was built by Ahmed Alsharqwi with AI assistance (Kiro and an AI assistant). The code is released under the MIT License. Third-party components (qrcode.js, MIT; four SIL OFL fonts) keep their own licenses. Weather data comes from the Open-Meteo API (CC BY 4.0) using ERA5 reanalysis from the Copernicus Climate Change Service (CC-BY 4.0). Data licenses are separate from the code license."
