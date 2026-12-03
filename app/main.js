@@ -214,10 +214,12 @@ function renderFooter() {
   f.textContent = '';
   // CC BY 4.0 attribution: link the data source and the license itself.
   const LINKS = {
-    'Open-Meteo': 'https://open-meteo.com/',
+    'Open-Meteo': 'https://open-meteo.com/en/docs/historical-weather-api',
+    'ERA5': 'https://doi.org/10.24381/cds.adbb2d47',
+    'Copernicus Climate Change Service': 'https://climate.copernicus.eu/',
     'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
   };
-  const parts = t('home.footer').split(/(Open-Meteo|CC BY 4\.0)/g);
+  const parts = t('home.footer').split(/(Open-Meteo|ERA5|Copernicus Climate Change Service|CC BY 4\.0)/g);
   for (const part of parts) {
     if (LINKS[part]) {
       const a = document.createElement('a');

@@ -53,6 +53,8 @@ Built for Kiroween 2026. Free tools only; no paid services.
 
 ## Data
 
+Weather data: ERA5 reanalysis (ECMWF/Copernicus Climate Change Service), accessed via the Open-Meteo Historical Weather API. Sources: [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api) (data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); [terms](https://open-meteo.com/en/terms)), [ERA5 on the Copernicus Climate Data Store](https://doi.org/10.24381/cds.adbb2d47) ([Copernicus licence](https://cds.climate.copernicus.eu/licences/licence-to-use-copernicus-products)). Contains modified Copernicus Climate Change Service information 2026. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.
+
 ERA5 reanalysis via the Open-Meteo archive API: daily tmin, tmax, mean wind,
 gusts, precipitation (and wind direction for London), 1950–2025,
 for 13 places in 9 countries. Reanalysis (~25 km grid),
