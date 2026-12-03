@@ -1,11 +1,11 @@
 # Test report
 
-Date: 2026-12-01. Branch `dev/global-expansion`, deployed to `main`.
+Date: 2026-12-04 (counts re-run on `main` at a019574; earlier versions of this file said 230). Deployed from `main`.
 
 ## Unit and consistency tests
 
 Command: `node --test tests/*.test.js`
-Result: **230 tests, 23 suites, 230 pass, 0 fail, 0 skipped** (about 2.6 s).
+Result: **273 tests, 29 suites, 273 pass, 0 fail, 0 skipped**.
 
 | Area | File | What it checks |
 |---|---|---|
@@ -25,6 +25,8 @@ Result: **230 tests, 23 suites, 230 pass, 0 fail, 0 skipped** (about 2.6 s).
 | Science Lab edge cases | lab_edge.test.js | impossible or ambiguous configurations rejected before running |
 | Places | locations.test.js | location registry in sync with the data files, coordinates and manifest |
 | Android layout | android_review.test.js | small-screen layout rules |
+| Small-screen and routing | france_mobile_css.test.js, route.test.js, tour.test.js | France stats block CSS guard (static text check, no browser), hash routing, guided tour steps |
+| Property-style checks | properties.test.js, verdict_table_property.test.js, numbers_consistency.test.js | seeded property tests (no external library), published verdict table versus the live engine, headline numbers (76 years, 75 Coptic years, 9 sayings) agree across app and docs |
 
 Independent check: `python3 validation/validate.py` reproduces 16 of 16 stored entries without importing the JavaScript engine.
 
