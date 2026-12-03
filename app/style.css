@@ -1286,3 +1286,12 @@ html[lang="ar"] .why-title { font-family: var(--font-display-ar); }
 .tour-step-text { margin: 2px 0 6px; color: var(--ink-2); }
 .tour-link { display: inline-flex; align-items: center; min-height: 44px; margin-inline-end: 8px; border: 1px solid var(--line); text-decoration: none; }
 .tour-toggle:focus-visible, .tour-dismiss:focus-visible, .tour-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* France numbers block on phones: stack label over value, let long text wrap (no sideways scroll).
+   Logical properties only, so Arabic mirrors correctly. Desktop rules above are unchanged. */
+.fr-stats dt, .fr-stats dd { min-inline-size: 0; overflow-wrap: anywhere; }
+@media (max-width: 559px) {
+  .fr-stats { grid-template-columns: minmax(0, 1fr); max-inline-size: 100%; gap: 0; }
+  .fr-stats dt { margin-block-start: 8px; }
+  .fr-stats dd { margin-inline-start: 0; }
+}
