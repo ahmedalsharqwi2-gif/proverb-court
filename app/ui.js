@@ -7,6 +7,7 @@ import { buildCompareSection } from './compare.js';
 import { buildExplorerSection } from './explorer.js';
 import { buildSharePanel } from './sharecard.js';
 import { buildReadingPanel } from './reading.js';
+import { TOUR_STEPS, tourHash, tourDismissed, dismissTour, fill, verdictYearSpan } from './tour.js';
 
 // Per-language proverb text (strict purity: one language only in main view)
 const provText = (claim) => (getLang() === 'ar' ? claim.text_ar : claim.text_en);
@@ -29,7 +30,7 @@ function el(tag, cls, text) {
 // ---------- Home ----------
 
 export function renderHome(container, ctx) {
-  const { claims, state, actions } = ctx;
+  const { claims, verdicts, state, actions } = ctx;
   container.textContent = '';
 
   const hero = el('section', 'hero');
@@ -89,7 +90,97 @@ export function renderHome(container, ctx) {
   how.append(howFoot);
   grid.append(how);
 
-  container.append(hero, placePicker, heading, grid);
+  const extras = [];
+  const why = buildWhyBlock(claims, verdicts);
+  if (why) extras.push(why);
+  const tour = buildTourBlock(placePicker);
+  if (tour) extras.push(tour);
+  container.append(hero, ...extras, placePicker, heading, grid);
+}
+
+// "Why this matters": the use case, plus one example read from the stored
+// verdicts at render time so the numbers can never drift from verdicts.json.
+const WHY_KEY = 'C2/C2-a/cairo';
+function buildWhyBlock(claims, verdicts) {
+  const v = verdicts && verdicts[WHY_KEY];
+  const claim = claims.find((c) => c.id === 'C2');
+  const interp = claim && (claim.interpretations || []).find((i) => i.id === 'C2-a');
+  const span = verdictYearSpan(v);
+  const box = el('section', 'why-block');
+  box.setAttribute('aria-labelledby', 'why-title');
+  const h = el('h2', 'why-title', t('why.title'));
+  h.id = 'why-title';
+  box.append(h, el('p', 'why-lead', t('why.lead')));
+  if (v && claim && interp && span) {
+    const ar = getLang() === 'ar';
+    box.append(el('p', 'why-example', fill(t('why.example'), {
+      saying: ar ? claim.text_ar : claim.text_en,
+      interp: ar ? interp.tab_ar : interp.tab_en,
+      place: placeName('cairo'),
+      from: formatNumber(span.start), to: formatNumber(span.end),
+      hits: formatNumber(v.hitYears), n: formatNumber(v.n),
+      rate: formatPct(v.hitRate), lo: formatPct(v.lower), hi: formatPct(v.upper),
+      verdict: t('verdict.' + v.verdict_key),
+    })));
+  }
+  box.append(el('p', 'why-caveat', t('why.caveat')));
+  return box;
+}
+
+// Dismissible tour. Collapsed by default; the toggle and the dismiss button
+// are real buttons and the steps are an ordered list of real links, so it is
+// fully keyboard operable. Expanded state survives re-renders.
+let tourOpen = false;
+function buildTourBlock(placePicker) {
+  const store = typeof localStorage !== 'undefined' ? localStorage : null;
+  if (tourDismissed(store)) return null;
+  const box = el('section', 'tour-block');
+  box.setAttribute('aria-label', t('tour.title'));
+  const bar = el('div', 'tour-bar');
+  const toggle = el('button', 'btn btn-ghost tour-toggle', t('tour.cta'));
+  toggle.type = 'button';
+  toggle.setAttribute('aria-expanded', String(tourOpen));
+  toggle.setAttribute('aria-controls', 'tour-steps');
+  const dismiss = el('button', 'btn btn-ghost tour-dismiss', t('tour.dismiss'));
+  dismiss.type = 'button';
+  bar.append(toggle, dismiss);
+
+  const list = el('ol', 'tour-steps');
+  list.id = 'tour-steps';
+  list.hidden = !tourOpen;
+  for (const step of TOUR_STEPS) {
+    const li = el('li', 'tour-step');
+    li.append(el('strong', 'tour-step-title', t(step.titleKey)), el('p', 'tour-step-text', t(step.textKey)));
+    if (step.action) {
+      const b = el('button', 'btn btn-ghost tour-link', t(step.action.labelKey));
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        placePicker.scrollIntoView({ block: 'center' });
+        const chip = placePicker.querySelector('.place-chip');
+        if (chip) chip.focus();
+      });
+      li.append(b);
+    }
+    for (const link of step.links) {
+      const a = el('a', 'btn btn-ghost tour-link', t(link.labelKey));
+      a.href = tourHash(link, getLang());
+      li.append(a);
+    }
+    list.append(li);
+  }
+  toggle.addEventListener('click', () => {
+    tourOpen = !tourOpen;
+    list.hidden = !tourOpen;
+    toggle.setAttribute('aria-expanded', String(tourOpen));
+  });
+  dismiss.addEventListener('click', () => {
+    dismissTour(store);
+    box.remove();
+    const chip = placePicker.querySelector('.place-chip');
+    if (chip) chip.focus();
+  });
+  box.append(bar, list);
+  return box;
 }
 
 function docketNo(claims, claim) {

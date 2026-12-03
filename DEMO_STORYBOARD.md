@@ -60,7 +60,7 @@ Source: Sanad's draft script (30 Nov), corrected against the shipped app
 Visual: black screen; the Touba proverb types in, Arabic first, then
 transliteration, then the English line.
 VO: "Every Egyptian winter, someone says: Touba makes a young woman hunch
-over with cold. Is it true? We took 75 years of weather and asked."
+over with cold. Is it true? We took 76 years of weather and asked."
 
 ### 2. What it is (0:10–0:22)
 Visual: app home. The catalog scrolls: Touba, Amshir, Baba, Baramhat, each in

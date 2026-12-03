@@ -1100,7 +1100,8 @@ html[lang="en"] .stamp:not(.stamp-mini).v-not_testable .stamp-word { font-size: 
 .reading-inc { margin-top: .75rem; font-weight: 600; }
 
 /* ---------- Science Lab + header nav ---------- */
-.site-nav { display: flex; gap: 4px; margin-inline-start: auto; margin-inline-end: 8px; }
+.site-nav-wrap { position: relative; display: flex; margin-inline-start: auto; margin-inline-end: 8px; min-inline-size: 0; }
+.site-nav { display: flex; gap: 4px; }
 .nav-link { font: inherit; font-weight: 600; font-size: 14px; background: transparent; color: var(--ink-2); border: 0; border-bottom: 2px solid transparent; padding: 8px 10px; min-block-size: 44px; cursor: pointer; border-radius: 8px 8px 0 0; }
 .nav-link:hover { color: var(--ink); background: var(--tint); }
 .nav-link[aria-current="page"] { color: var(--brand); border-bottom-color: var(--brand); }
@@ -1164,7 +1165,7 @@ html[lang="ar"] .lab-title, html[lang="ar"] .lab-h { font-family: var(--font-dis
 .lab-table { border-collapse: collapse; inline-size: 100%; font-size: 14px; } .lab-table th, .lab-table td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: start; white-space: nowrap; }
 .lab-table thead th { position: sticky; inset-block-start: 0; background: var(--tint); }
 .lab-saved-i { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .lab-saved-i span { flex: 1 1 260px; font-size: 14px; }
-@media (max-width: 520px) { .site-header { flex-wrap: wrap; height: auto; min-height: 64px; padding-block: 8px; row-gap: 4px; } .site-nav { order: 3; inline-size: 100%; margin: 0; } .lab-era-row { grid-template-columns: 70px 1fr 40px; } }
+@media (max-width: 520px) { .site-header { flex-wrap: wrap; height: auto; min-height: 64px; padding-block: 8px; row-gap: 4px; } .site-nav-wrap { order: 3; inline-size: 100%; margin: 0; } .lab-era-row { grid-template-columns: 70px 1fr 40px; } }
 .lab-hint { color: var(--ink-2); font-size: 14px; margin: 0 0 10px; }
 
 .tick-dim { opacity: .22; }
@@ -1199,7 +1200,7 @@ h1.proverb-lg { margin: 0.25em 0 0.4em; font-family: inherit; }
 .atlas-toggle .btn[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
 /* 2. Header nav: no orphan wrap, scroll sideways instead */
 .site-nav { flex-wrap: nowrap; overflow-x: auto; }
-.nav-link { flex: 0 0 auto; }
+.nav-link { flex: 0 0 auto; min-inline-size: 44px; }
 /* 3. Home stats row: fixed 3 columns on small screens, no orphan divider */
 @media (max-width: 520px) {
   .hero-evidence { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -1243,3 +1244,54 @@ h1.proverb-lg { margin: 0.25em 0 0.4em; font-family: inherit; }
 #screen-claim p { max-width: 72ch; }
 /* D8: home place chips tighter */
 .place-chip { padding: 6px 12px; }
+
+/* ---------- Mobile nav scroll cue (2026-12-02) ---------- */
+.site-nav { scrollbar-width: none; scroll-behavior: smooth; min-inline-size: 0; }
+.site-nav::-webkit-scrollbar { display: none; }
+/* The header is teal (d3.css). Chevron + fade sit at whichever edge still has
+   hidden links; main.js shows them only when the strip overflows. Decorative:
+   keyboard focus scrolls the strip itself, so they are out of the tab order. */
+.nav-more { display: none; position: absolute; inset-block: 0; inline-size: 44px; min-block-size: 44px; border: 0; padding: 0; font: inherit; font-size: 28px; line-height: 1; font-weight: 700; color: #fff; cursor: pointer; align-items: center; }
+.nav-more:not([hidden]) { display: flex; }
+.nav-more-end { inset-inline-end: 0; justify-content: flex-end; padding-inline-end: 6px; background: linear-gradient(to right, rgb(10 107 92 / 0), var(--brand) 65%); }
+.nav-more-start { inset-inline-start: 0; justify-content: flex-start; padding-inline-start: 6px; background: linear-gradient(to left, rgb(10 107 92 / 0), var(--brand) 65%); }
+html[dir="rtl"] .nav-more-end { background: linear-gradient(to left, rgb(10 107 92 / 0), var(--brand) 65%); }
+html[dir="rtl"] .nav-more-start { background: linear-gradient(to right, rgb(10 107 92 / 0), var(--brand) 65%); }
+/* Mirror the glyph in RTL so it points the way the strip will move. */
+html[dir="rtl"] .nav-more { transform: scaleX(-1); }
+@media (min-width: 521px) { .nav-more { display: none !important; } }
+
+/* ---------- Home: why this matters + guided tour ---------- */
+
+.why-block {
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 20px 24px;
+  margin: 0 0 20px;
+  max-width: 68ch;
+}
+.why-title { font-family: var(--font-display-en); font-size: 1.25rem; font-weight: 600; margin: 0 0 8px; }
+html[lang="ar"] .why-title { font-family: var(--font-display-ar); }
+.why-lead { margin: 0 0 12px; }
+.why-example { margin: 0 0 12px; padding-inline-start: 12px; border-inline-start: 3px solid var(--brand); }
+.why-caveat { margin: 0; color: var(--ink-2); font-size: 0.875rem; }
+
+.tour-block { margin: 0 0 24px; max-width: 68ch; }
+.tour-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tour-toggle { border: 1px solid var(--brand); color: var(--brand); min-height: 44px; }
+.tour-dismiss { min-height: 44px; color: var(--ink-2); }
+.tour-steps { margin: 12px 0 0; padding-inline-start: 1.5rem; display: grid; gap: 12px; }
+.tour-steps[hidden] { display: none; }
+.tour-step-text { margin: 2px 0 6px; color: var(--ink-2); }
+.tour-link { display: inline-flex; align-items: center; min-height: 44px; margin-inline-end: 8px; border: 1px solid var(--line); text-decoration: none; }
+.tour-toggle:focus-visible, .tour-dismiss:focus-visible, .tour-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* France numbers block on phones: stack label over value, let long text wrap (no sideways scroll).
+   Logical properties only, so Arabic mirrors correctly. Desktop rules above are unchanged. */
+.fr-stats dt, .fr-stats dd { min-inline-size: 0; overflow-wrap: anywhere; }
+@media (max-width: 559px) {
+  .fr-stats { grid-template-columns: minmax(0, 1fr); max-inline-size: 100%; gap: 0; }
+  .fr-stats dt { margin-block-start: 8px; }
+  .fr-stats dd { margin-inline-start: 0; }
+}

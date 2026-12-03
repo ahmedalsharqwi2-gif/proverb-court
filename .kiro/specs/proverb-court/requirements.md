@@ -7,7 +7,7 @@ scope set to 7 proverbs (4 Egyptian, 3 British), and predict-before-reveal is a 
 
 ## 0. Product in one paragraph
 Pick a weather saying, a place, and a definition of what the saying means. First you place a bet: do you believe it?
-Then the app tests the saying against 75 years of daily weather data and stamps a verdict **with the definition,
+Then the app tests the saying against 76 years of daily weather data and stamps a verdict **with the definition,
 sample size, chance baseline and uncertainty shown** — and shows whether your bet was right. You can change the
 definition and watch the verdict move, instantly, with no network call.
 Verdict vocabulary (fixed): `supported` / `partially supported` / `not supported under this definition` / `not testable with this data`.
