@@ -74,8 +74,18 @@ precipitation is near zero year-round, which the C2 verdicts reflect.
 
 ## Checksums and manifest (added 2026-12-01)
 
-`data/MANIFEST.json` (written by `scripts/make_manifest.py`) lists the SHA-256, size, metadata and missing-value counts of every frozen data file. `tests/phase1_integrity.test.js` fails if any data file changes. All five files have 27,759 daily values per variable and zero missing values. The manifest identifies what the verdicts were computed from. It does not close the Aswan refetch gap above: the original pull parameters are still not fully recoverable.
+`data/MANIFEST.json` (written by `scripts/make_manifest.py`) lists the SHA-256, size, metadata and missing-value counts of every frozen data file. `tests/phase1_integrity.test.js` fails if any data file changes. All 13 files in the manifest (the five places in the table above plus Tanta, Paris, Tokyo, New Delhi, New York, Sydney, Casablanca and Cape Town) have 27,759 daily values per variable and zero missing values (re-checked in `docs/AUDIT_V2.md`). The eight later files use the same source and grid; their pull parameters are recorded in `data/locations.json` and `scripts/fetch_data.py`, not in the table above. The manifest identifies what the verdicts were computed from. It does not close the Aswan refetch gap above: the original pull parameters are still not fully recoverable.
 
 ## Aswan re-derivation findings (added 2026-12-01)
 
 Aswan (24.00N 33.00E, models=era5): frozen files are canonical. 2026-12-01 re-derivation findings: temperature (tmin/tmax) reproduces within 0.1°C of frozen values when elevation=95 is passed to Open-Meteo (the current default DEM resolves to ~220m for this cell; the ~0.8°C offset is consistent with the lapse rate). Gusts and precipitation are bit-identical with models=era5. Daily mean wind is NOT reproducible: frozen values are systematically higher than any current retrieval (no constant offset or ratio), consistent with an upstream provider-side data revision. Frozen values remain the canonical dataset; any future replacement must be separately versioned, never silently swapped.
+
+## Plain statement of the Aswan limitation (added 2026-12-02, audit v2)
+
+The Aswan daily mean wind series (`data/aswan.json`, variable `wind`) cannot be re-downloaded with the same values. It is used by exactly one published result: the Amshir mean-wind interpretation (C2-b) at Aswan, 2/75 years, not supported. The app shows this limitation next to that result (Evidence Explorer) and under the verdict table on the home page.
+
+What this does and does not change:
+
+- Rankings are unchanged by a constant added to, or a constant factor applied to, every day. The refetch differences for `tmin`/`tmax` (about 0.77 C, near-constant) therefore cannot change any C1 or C3 verdict at Aswan. That is an argument from the ranking rule; the refetch itself was not repeated in audit v2 (no network access to the provider was used).
+- The mean-wind difference is not a constant offset or ratio, so no bound on the C2-b Aswan result can be given. The result is published as computed from the frozen file and should be read as unverified against the provider.
+- Gust (C2-a) and precipitation at Aswan reproduced exactly in the earlier refetch, so those results do not carry this limitation.

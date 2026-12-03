@@ -189,7 +189,7 @@ The table groups the 15 numeric verdict entries and C6 by claim, so places share
 - The shipped fixtures and verdicts were regenerated after the C2 change. No exploratory output was shipped as a verdict. Every stored verdict re-derives from the frozen rules by `tests/claims_consistency.test.js`.
 - Claims and first verdicts for G1, C3, UK1 and UK2 were committed together. No pre-registration exists for them. Only FR-01 and FR-03 were frozen with a hash before computation.
 - FR-01 and FR-03 were frozen with a recorded hash and timestamp before any Paris metric was computed.
-- Selection bias: we chose which sayings to test and which cities to use. A saying that failed the first sanity read might have been dropped without a record. The six tested sayings (C6 is not testable) are not a random sample of folklore, and the verdicts do not generalise to proverbs as a class.
+- Selection bias: we chose which sayings to test and which cities to use. A saying that failed the first sanity read might have been dropped without a record. The eight tested sayings (six of the seven proverbs, since C6 is not testable, plus the two French sayings) are not a random sample of folklore, and the verdicts do not generalise to proverbs as a class.
 - The 1991-2020 normals used by FR-01 include tested years (see the declared limitation below).
 
 ## Declared limitation: FR-01 normals overlap the tested years
