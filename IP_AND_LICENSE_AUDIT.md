@@ -17,7 +17,7 @@ Classes: **confirmed**, **needs documentation**, **needs permission**, **incompa
 Reuse of research across contests: no rule found in either set that forbids it. Not confirmed by organizers (inquiry to Reddit sent 2026-12-03, includes this question). The Kiroween organizers have not been asked.
 
 ## 2. Code ownership and AI tools
-- Authors (git log, 78 history): Instinct Agent 130 (counts after full fetch), Kiro Agent 24, Ahmed 9 under three identities. No outside human identity.
+- Authors: counts on main are Instinct Agent 130, Kiro Agent 24 and Ahmed 9 (three identities). The repo also has several dev/* branches (list and counts in the report to the owner). No outside human identity was found on main. Across ALL 13 remote branches (dev/cards, dev/final-upgrade, dev/global-expansion, dev/spec-final, kiro/kiroween-audit, -france-mobile, -impact, -kiro-depth, -review-fixes, -submission, -ux, main, and this review branch) there are 172 commits by only three author names: Instinct Agent 131, Kiro Agent 32, Ahmed 9 (three identities). No outside human author appears in git. This does not prove nobody else contributed outside git.
 - AI tools: Kiro (AWS) and the Instinct assistant. The Kiro and model-provider terms on ownership of generated output are not recorded in the repo. **needs documentation**. Do not claim exclusive ownership of AI-generated output unless legally certain.
 - Sanad: text and calendar reviews applied (e.g. "Apply Sanad calendar review (9 keys)"). **needs documentation**.
 - MIT file alone is not proof of exclusive ownership. **needs documentation**.
