@@ -59,8 +59,11 @@ What actually ran, and what did not. Detail is in `KIRO_USAGE_LOG.md`.
   "never invent a fact" and "run the tests after any change" rules to fix a stale
   test count in the README (250 -> 258). We cannot show that Kiro Web loaded the file
   automatically; the agent opened it by hand.
-- **Hook:** `.kiro/hooks/test-on-save.kiro.hook` did **not** fire in Kiro Web. Kiro's
-  docs say file-save hooks are IDE/CLI only. The same command was run manually.
+- **Hook:** the old `.kiro/hooks/test-on-save.kiro.hook` used a retired format and never
+  fired in Kiro Web. It was replaced by `.kiro/hooks/test-on-save.json` (documented v1
+  format: `PostFileSave`, IDE and CLI V3 only) plus a `Stop` hook that Kiro Web does
+  support. Neither has been seen firing yet; hooks load at session start. The same command
+  was run manually.
 - **Custom agent:** `.kiro/agents/evidence-auditor.json` is a read-only agent that
   re-checks README/SUBMISSION numbers. It was not launched as a separate agent in this
   session; its procedure was followed by hand. It found one real error (the test count).
