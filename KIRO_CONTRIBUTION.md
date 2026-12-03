@@ -50,3 +50,24 @@ the quota-exhausted portion is explicitly labeled. Freeze status is disclosed
 per claim in `METHODOLOGY.md`: C3, G1, UK1 and UK2 were committed together with
 their first verdicts and not pre-registered; C1 and C2 were pinned after exploratory reads (seen
 2026-11-30) and say so. No verdict was ever changed to a nicer result.
+
+## How Kiro was used (Kiro Web session, 2026-12-02, `kiro/kiroween-kiro-depth`)
+
+What actually ran, and what did not. Detail is in `KIRO_USAGE_LOG.md`.
+
+- **Steering:** the agent read `.kiro/steering/proverb-court.md` and applied its
+  "never invent a fact" and "run the tests after any change" rules to fix a stale
+  test count in the README (250 -> 258). We cannot show that Kiro Web loaded the file
+  automatically; the agent opened it by hand.
+- **Hook:** the old `.kiro/hooks/test-on-save.kiro.hook` used a retired format and never
+  fired in Kiro Web. It was replaced by `.kiro/hooks/test-on-save.json` (documented v1
+  format: `PostFileSave`, IDE and CLI V3 only) plus a `Stop` hook that Kiro Web does
+  support. Neither has been seen firing yet; hooks load at session start. The same command
+  was run manually.
+- **Custom agent:** `.kiro/agents/evidence-auditor.json` is a read-only agent that
+  re-checks README/SUBMISSION numbers. It was not launched as a separate agent in this
+  session; its procedure was followed by hand. It found one real error (the test count).
+- **MCP / Powers:** none used; nothing relevant was available.
+- **Property test:** `tests/verdict_table_property.test.js` ties `app/verdicts.json`
+  and `app/yearly.json` to engine output on random year subsets.
+- **Suite:** 258 tests, 258 pass.

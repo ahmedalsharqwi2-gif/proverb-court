@@ -1260,3 +1260,38 @@ html[dir="rtl"] .nav-more-start { background: linear-gradient(to right, rgb(10 1
 /* Mirror the glyph in RTL so it points the way the strip will move. */
 html[dir="rtl"] .nav-more { transform: scaleX(-1); }
 @media (min-width: 521px) { .nav-more { display: none !important; } }
+
+/* ---------- Home: why this matters + guided tour ---------- */
+
+.why-block {
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 20px 24px;
+  margin: 0 0 20px;
+  max-width: 68ch;
+}
+.why-title { font-family: var(--font-display-en); font-size: 1.25rem; font-weight: 600; margin: 0 0 8px; }
+html[lang="ar"] .why-title { font-family: var(--font-display-ar); }
+.why-lead { margin: 0 0 12px; }
+.why-example { margin: 0 0 12px; padding-inline-start: 12px; border-inline-start: 3px solid var(--brand); }
+.why-caveat { margin: 0; color: var(--ink-2); font-size: 0.875rem; }
+
+.tour-block { margin: 0 0 24px; max-width: 68ch; }
+.tour-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tour-toggle { border: 1px solid var(--brand); color: var(--brand); min-height: 44px; }
+.tour-dismiss { min-height: 44px; color: var(--ink-2); }
+.tour-steps { margin: 12px 0 0; padding-inline-start: 1.5rem; display: grid; gap: 12px; }
+.tour-steps[hidden] { display: none; }
+.tour-step-text { margin: 2px 0 6px; color: var(--ink-2); }
+.tour-link { display: inline-flex; align-items: center; min-height: 44px; margin-inline-end: 8px; border: 1px solid var(--line); text-decoration: none; }
+.tour-toggle:focus-visible, .tour-dismiss:focus-visible, .tour-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* France numbers block on phones: stack label over value, let long text wrap (no sideways scroll).
+   Logical properties only, so Arabic mirrors correctly. Desktop rules above are unchanged. */
+.fr-stats dt, .fr-stats dd { min-inline-size: 0; overflow-wrap: anywhere; }
+@media (max-width: 559px) {
+  .fr-stats { grid-template-columns: minmax(0, 1fr); max-inline-size: 100%; gap: 0; }
+  .fr-stats dt { margin-block-start: 8px; }
+  .fr-stats dd { margin-inline-start: 0; }
+}
