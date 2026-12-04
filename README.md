@@ -105,7 +105,7 @@ completes.
 ## Development
 
 ```sh
-node --test tests/*.test.js   # 273 tests
+node --test tests/*.test.js   # 279 tests
 node scripts/compute_verdicts.mjs   # recompute app/verdicts.json from data/
 ```
 

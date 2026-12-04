@@ -13,8 +13,11 @@ import json
 import hashlib
 import sys
 from datetime import date, timedelta
+from pathlib import Path
 
-ROOT = __file__.rsplit('/validation/', 1)[0]
+# Repo root = parent of validation/, independent of the working directory,
+# a relative invocation path, and the OS path separator.
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def is_greg_leap(y):
@@ -35,7 +38,7 @@ def wilson(h, n, z=1.96):
 
 
 def load(place):
-    d = json.load(open(f'{ROOT}/data/{place}.json'))
+    d = json.load(open(ROOT / 'data' / f'{place}.json'))
     start = date.fromisoformat(d['start'])
     return d, start
 
@@ -67,7 +70,7 @@ def derive(place, claim, interp, scope):
         i0, i1 = (a - start).days, (b - start).days
         return v[var][i0:i1 + 1]
 
-    hits, n, skipped = [], 0, 0
+    hits, hit_years, n, skipped = [], [], 0, 0
     for cy in range(1667, 1742):
         sl = month_slices(cy)
         lo, hi = sl[1][0], sl[13][1]
@@ -90,7 +93,26 @@ def derive(place, claim, interp, scope):
             hit = sum(a) / len(a) < sum(b) / len(b)
         n += 1
         hits.append(hit)
-    return sum(hits), n, skipped, hits
+        if hit:
+            hit_years.append(cy)
+    return sum(hits), n, skipped, hit_years
+
+
+def compare_years(derived, stored):
+    """Return a list of problems comparing derived hit years with stored ones.
+
+    Compares the sets, not just the counts, so two lists of equal length that
+    differ in one year are reported.
+    """
+    d, s = set(derived), set(stored)
+    problems = []
+    if len(stored) != len(s):
+        problems.append('stored list has duplicate years')
+    if d - s:
+        problems.append(f'derived but not stored: {sorted(d - s)}')
+    if s - d:
+        problems.append(f'stored but not derived: {sorted(s - d)}')
+    return problems
 
 
 def verdict(rate, base, rules):
@@ -101,14 +123,21 @@ def verdict(rate, base, rules):
     return 'not_supported'
 
 
-def main(places):
-    stored = json.load(open(f'{ROOT}/app/verdicts.json'))
-    claims = {c: json.load(open(f'{ROOT}/claims/{c}.json')) for c in ('C1', 'C2', 'C3')}
+def main(places, corrupt=None):
+    """corrupt: optional key; its stored yearly hit list gets one year swapped
+    (same key, same count) before comparing. Used by --self-test only."""
+    stored = json.load(open(ROOT / 'app' / 'verdicts.json'))
+    yearly = json.load(open(ROOT / 'app' / 'yearly.json'))
+    if corrupt:
+        hs = yearly[corrupt]['hits']
+        spare = next(y for y in range(1667, 1742) if y not in hs)
+        hs[0] = spare
+    claims = {c: json.load(open(ROOT / 'claims' / f'{c}.json')) for c in ('C1', 'C2', 'C3')}
     rows = []
     bad = 0
     for place in places:
-        for cid, iid, tag, scopes in (('C1', 'C1-a', 'C1', (13, 12)),
-                                      ('C2', 'C2-a', 'C2-a', (13, 12)),
+        for cid, iid, tag, scopes in (('C1', 'C1-a', 'C1', (12, 13)),
+                                      ('C2', 'C2-a', 'C2-a', (12, 13)),
                                       ('C2', 'C2-b', 'C2-b', (12, 13)),
                                       ('C3', 'C3-a', 'C3', (13,))):
             interp = next(i for i in claims[cid]['interpretations'] if i['id'] == iid)
@@ -116,13 +145,17 @@ def main(places):
             st = stored[key]
             res = {}
             for scope in scopes:
-                h, n, sk, _ = derive(place, cid, tag, scope)
-                res[scope] = (h, n, sk)
-            h, n, sk = res[scopes[0]]
+                h, n, sk, hy = derive(place, cid, tag, scope)
+                res[scope] = (h, n, sk, hy)
+            h, n, sk, hy = res[scopes[0]]
             lo, hi = wilson(h, n)
             vk = verdict(h / n, interp['chance_baseline'], interp['verdict_rules'])
             ok = (h == st['hitYears'] and n == st['n'] and vk == st['verdict_key']
                   and abs(lo - st['lower']) < 1e-6 and abs(hi - st['upper']) < 1e-6)
+            yprob = compare_years(hy, yearly[key]['hits'])
+            if yprob or len(yearly[key]['hits']) != h:
+                ok = False
+                print(f'FAIL {key}: yearly.json hit years differ: {"; ".join(yprob) or "count mismatch"}')
             bad += 0 if ok else 1
             other = ''
             if len(scopes) > 1:
@@ -137,4 +170,12 @@ def main(places):
 
 
 if __name__ == '__main__':
-    sys.exit(1 if main(sys.argv[1:] or ['alexandria', 'aswan']) else 0)
+    args = sys.argv[1:]
+    if args[:1] == ['--self-test']:
+        # Negative test: corrupt one stored yearly record (same key, same count,
+        # one different year). The audit must report it, so a non-zero result is a pass.
+        key = 'C1/C1-a/alexandria'
+        caught = main(['alexandria'], corrupt=key)
+        print('SELF-TEST', 'PASS (corruption detected)' if caught else 'FAIL (corruption NOT detected)')
+        sys.exit(0 if caught else 1)
+    sys.exit(1 if main(args or ['alexandria', 'aswan']) else 0)
