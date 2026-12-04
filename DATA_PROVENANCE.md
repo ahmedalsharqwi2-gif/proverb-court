@@ -79,7 +79,7 @@ Weather data: ERA5 reanalysis (ECMWF/Copernicus Climate Change Service), accesse
 
 Shown in the app footer (EN and AR), README and the Devpost text, with links to the Open-Meteo API page, the CC BY 4.0 deed, the ERA5 dataset DOI and the Copernicus licence. Added per the Copernicus licence (rev. 12, clause 5.1.2 and 5.1.3): Contains modified Copernicus Climate Change Service information 2026. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.
 
-Open-Meteo free-tier terms (https://open-meteo.com/en/terms): free API is for non-commercial use only (no ads, no subscriptions; "commercial products or promotional activities" count as commercial). The project is free, MIT, no ads. Whether a cash-prize contest entry counts is not stated in the terms; written confirmation was requested from info@open-meteo.com on 2026-12-03 and no reply had arrived at 21:51 Cairo. The app reads saved files and makes no live API calls.
+Open-Meteo free-tier terms (https://open-meteo.com/en/terms): free API is for non-commercial use only (no ads, no subscriptions; "commercial products or promotional activities" count as commercial). The project is free, MIT, no ads. Whether a cash-prize contest entry counts is not stated in the terms; written confirmation was requested from info@open-meteo.com on 2026-12-03. On 2026-12-04 Open-Meteo's maintainer replied in the public discussion https://github.com/open-meteo/open-meteo/discussions/2391 that this is non-commercial use and the free API can be used. The reply did not mention the contest prize explicitly, and no commercial permission is claimed. The app reads saved files and makes no live API calls.
 
 ## Geographic limitations (stated in-app)
 
