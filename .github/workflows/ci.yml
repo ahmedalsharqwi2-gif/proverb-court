@@ -12,10 +12,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Run unit and consistency tests
-        run: node --test tests/*.test.js
+        run: npm test
       - name: Recompute verdicts and verify shipped statistics are reproducible
         run: |
-          node scripts/compute_verdicts.mjs
+          npm run verdicts
           git diff --exit-code app/verdicts.json
