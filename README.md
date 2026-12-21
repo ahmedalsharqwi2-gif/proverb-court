@@ -10,6 +10,11 @@ caveat.
 
 Built for Kiroween 2026. Free tools only; no paid services.
 
+## The question
+
+A weather proverb is a prediction with no sample size attached. «طوبة تخلي الشابة كركوبة» ("Touba makes the young woman hunch over") is a claim about which month is coldest; «أمشير أبو الزعابيب» is a claim about wind. People repeat them for decades and nobody checks whether the month they name is actually the coldest one in the record. Proverb Court checks, and it publishes the check so a reader can disagree with it: the exact rule the saying was reduced to, the years tested, what chance alone would give, and a 95% interval. When the data cannot separate the saying from chance, the verdict is INCONCLUSIVE, not a headline.
+
+
 ## What it does
 
 - Seven proverbs, plus two French sayings tested on Paris (nine sayings in all), each with a
@@ -50,6 +55,32 @@ Built for Kiroween 2026. Free tools only; no paid services.
   there are no analytics or cookies.
 - Full bilingual UI (English / Egyptian Arabic) with strict language
   separation — no mixing, enforced by `tests/i18n_purity.test.js`.
+
+## Example: one verdict, end to end
+
+Every verdict is stored with the numbers behind it, so the claim can be re-checked without re-running anything. From `app/verdicts.json`, the first interpretation of the Touba saying in Cairo:
+
+```json
+"C1/C1-a/cairo": {
+  "hitYears": 53, "n": 75,
+  "hitRate": 0.7067,
+  "lower": 0.5956, "upper": 0.7976,
+  "chance_baseline": 0.0833,
+  "verdict_key": "supported",
+  "blocks": [ { "label": "1667-1691 A.M.", "hitRate": 0.72, "n": 25, "overlap": true } ]
+}
+```
+
+Read it as: in 53 of 75 complete Coptic years the month the saying names was the coldest of the twelve by mean daily minimum temperature, against a 1-in-12 baseline (8.3%), with a 95% interval of 59.6-79.8% that does not reach chance. The three 25-year eras are shown with their own intervals so a reader can see whether the effect is stable or an artefact of one stretch.
+
+To recompute that file from the raw pulls and the frozen rules:
+
+```sh
+node scripts/compute_verdicts.mjs       # rewrites app/verdicts.json
+git diff --exit-code app/verdicts.json  # no diff means the shipped numbers reproduce
+```
+
+CI runs those two commands on every push (`.github/workflows/ci.yml`), so a rule change that no longer matches the shipped statistics fails the build.
 
 ## Data
 
@@ -122,6 +153,25 @@ a modern browser. Serve the repository root, not `app/`, because the app loads
 ```sh
 python3 -m http.server 8000   # or: npx serve .
 # then open http://localhost:8000/   (redirects to /app/)
+```
+
+## Repository layout
+
+```
+app/            the static app: index.html, UI modules (compare.js, explorer.js, lab.js,
+                sharecard.js, calendar.js, challenge.js, classroom.js), i18n, verdicts.json,
+                yearly.json, vendored d3 and fonts
+engine/         the statistics: metrics.js, intervals.js, student_t.js, verdicts.js,
+                calendar.js (Coptic month to Gregorian), locations.js, fr.js, lab.js
+claims/         one frozen JSON definition per proverb: text in both languages, wording
+                sources, the testable interpretation(s), thresholds and chance baseline
+data/           per-place daily series pulled from ERA5 via Open-Meteo, plus locations.json
+validation/     independent audit scripts and reports (sensitivity, supplementary, datasets)
+scripts/        compute_verdicts.mjs (rebuild verdicts), fetch_data.py, generators, checks
+tests/          node:test suite: claims consistency, intervals, calendar, i18n purity, cards
+e2e/            headless-browser checks for the card and Android layouts
+docs/           architecture, product notes, card data contract, design specs
+.kiro/          the specs and steering used while building with Kiro
 ```
 
 ## License
