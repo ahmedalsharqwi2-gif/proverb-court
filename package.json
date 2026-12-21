@@ -1,0 +1,16 @@
+{
+  "name": "proverb-court",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Testing weather proverbs against 75 years of ERA5 reanalysis, with published rules, sample sizes and confidence intervals.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "verdicts": "node scripts/compute_verdicts.mjs",
+    "serve": "python3 -m http.server 8000"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "license": "MIT"
+}
