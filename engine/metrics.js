@@ -647,6 +647,11 @@ function _computeTercileConditional(interpretation, series, copticYears) {
   };
 }
 
+/** Ranked-month scope: 12 regular months unless the interpretation says otherwise. */
+function _rankScope(comparison) {
+  return comparison?.month_scope ?? 12;
+}
+
 // ─── computeMetric ────────────────────────────────────────────────────────────
 
 /**
@@ -704,10 +709,11 @@ export function computeMetric(interpretation, series, copticYears) {
       // values are negated before strict top-k ranking.
       const rankDir = comparison?.rank_direction ?? 'highest';
       const monthValues = new Map();
-      // comparison.month_scope: 12 restricts the ranking to the 12 regular
-      // 30-day months (excludes the 5/6-day intercalary month 13). Used by
-      // C2-b v2; absent = all months present (v1 behaviour, unchanged).
-      const scope = comparison?.month_scope ?? 13;
+      // Ranked months: the 12 regular 30-day months by default, the same scope
+      // and completeness rule as the Lab (engine/lab.js runRank) and the chance
+      // baseline 1/12 (engine/verdicts.js). The 5/6-day intercalary month 13 is
+      // ranked only when an interpretation explicitly sets month_scope: 13.
+      const scope = _rankScope(comparison);
       for (const [m, dates] of windows) {
         if (m > scope) continue;
         const mu = _mean(dates, series, variable);
@@ -722,10 +728,12 @@ export function computeMetric(interpretation, series, copticYears) {
     } else if (aggregation === 'count_days') {
       // Count days >= threshold per month; rank target month's count
       const monthCounts = new Map();
+      const cScope = _rankScope(comparison);
       for (const [m, dates] of windows) {
+        if (m > cScope) continue;
         monthCounts.set(m, _countGte(dates, series, variable, threshold_gte));
       }
-      const countsComplete = [...windows].every(([, dates]) => checkCompleteness(dates, series, variable).ok);
+      const countsComplete = [...windows].every(([m, dates]) => m > cScope || checkCompleteness(dates, series, variable).ok);
       isHit = countsComplete && _strictTopKHit(monthCounts, targetMonth, topK);
 
     } else if (aggregation === 'delta') {

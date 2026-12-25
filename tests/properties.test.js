@@ -18,6 +18,8 @@ import { readFileSync } from 'node:fs';
 import { wilson95 } from '../engine/intervals.js';
 import { loadSeries, computeMetric } from '../engine/metrics.js';
 import { copticMonthWindows } from '../engine/calendar.js';
+import { runExperiment } from '../engine/lab.js';
+import { drillSpec } from '../app/drill.js';
 import { applyVerdictRules, selectVerdict, buildVerdict } from '../engine/verdicts.js';
 
 // ─── seeded generator ────────────────────────────────────────────────────────
@@ -345,6 +347,47 @@ describe('P6 missing values are never counted as hits', () => {
       for (let k = 0; k < 400; k++) data.vars[variable][int(rng, 0, N_DAYS - 1)] = null;
       for (const y of run(id, data).hitYears) assert.ok(before.has(y), `iter ${it} ${id}: year ${y} became a hit only after data went missing`);
     }
+  });
+});
+
+// ─── P7: metric and Lab/Explorer rank the same months with the same completeness rule ───
+describe('P7 computeMetric and the Lab rank the same months (review follow-up)', () => {
+  const CLAIM_OF = { 'C1-a': 'C1', 'C2-a': 'C2', 'C2-b': 'C2' };
+  const labHits = (id, data) => {
+    const spec = drillSpec(CLAIM_OF[id], id, 'cairo');
+    return runExperiment(spec, loadSeries(data)).rows.filter((r) => r.hit).map((r) => r.year);
+  };
+
+  it('with random gaps in any of months 1-13, metric hit years equal Lab hit years', () => {
+    const rng = mulberry32(SEED + 7);
+    for (let it = 0; it < 12; it++) {
+      const id = RANKED[it % RANKED.length];
+      const data = clone(DATASETS[it % DATASETS.length]);
+      const variable = VARIABLE[id];
+      for (let k = 0; k < 6; k++) blank(data, variable, datesOf(YEARS[int(rng, 0, 74)], int(rng, 1, 13)));
+      assert.deepEqual(run(id, data).hitYears, labHits(id, data), `iter ${it} ${id} seed ${SEED + 7}`);
+    }
+  });
+
+  it('a gap confined to the intercalary month 13 changes neither the metric nor the Lab', () => {
+    const rng = mulberry32(SEED + 8);
+    for (let it = 0; it < 9; it++) {
+      const id = RANKED[it % RANKED.length];
+      const data = clone(DATASETS[it % DATASETS.length]);
+      const base = run(id, data).hitYears;
+      const baseLab = labHits(id, data);
+      for (let k = 0; k < 20; k++) blank(data, VARIABLE[id], datesOf(YEARS[int(rng, 0, 74)], 13));
+      assert.deepEqual(run(id, data).hitYears, base, `iter ${it} ${id}: metric moved`);
+      assert.deepEqual(labHits(id, data), baseLab, `iter ${it} ${id}: Lab moved`);
+    }
+  });
+
+  it('an interpretation can still opt in to 13 ranked months with month_scope: 13', () => {
+    const data = clone(DATASETS[0]);
+    const wide = { ...INTERPS['C1-a'], comparison: { ...INTERPS['C1-a'].comparison, month_scope: 13 } };
+    const y = YEARS[3];
+    blank(data, 'tmin', datesOf(y, 13));
+    assert.ok(!computeMetric(wide, loadSeries(data), [y]).hitYears.includes(y), 'gap in month 13 blocks a 13-month ranking');
   });
 });
 

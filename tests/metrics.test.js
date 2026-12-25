@@ -71,11 +71,11 @@ function seriesFromMonthValues(copticYear, variable, monthValues) {
 /**
  * Build a minimal interpretation object for computeMetric().
  */
-function makeInterpretation({ aggregation, variable, target_month, top_k = 1, threshold_gte }) {
+function makeInterpretation({ aggregation, variable, target_month, top_k = 1, threshold_gte, month_scope }) {
   return {
     testability: 'testable',
     metric: { aggregation, variable, threshold_gte },
-    comparison: { target_month, top_k },
+    comparison: month_scope === undefined ? { target_month, top_k } : { target_month, top_k, month_scope },
   };
 }
 
@@ -133,8 +133,9 @@ describe('P6 – rank monotonicity across top_k values (rank aggregation)', () =
 
     const hitsArray = [];
     for (let k = 1; k <= 13; k++) {
+      // Default scope is the 12 regular months; this test spans 13, so opt in.
       const interp = makeInterpretation({
-        aggregation: 'rank', variable: 'tmax', target_month: targetMonth, top_k: k,
+        aggregation: 'rank', variable: 'tmax', target_month: targetMonth, top_k: k, month_scope: 13,
       });
       const result = computeMetric(interp, series, [TEST_YEAR]);
       hitsArray.push(result.hitYears.includes(TEST_YEAR));

@@ -12,7 +12,7 @@ Date: 2026-12-02. Branch `kiro/kiroween-audit`. Scope: Egyptian places (Alexandr
 | F4 | Engine bug: a rank or gale-day year could become a hit because another ranked month was missing (a missing month was ignored, so the target could win by default). Reproduced: blanking the winning rival month turned 3 of 72 non-hit Cairo C2-b years into hits. The frozen data has no missing values, so no published verdict was affected | medium, latent | fixed in `engine/metrics.js`; covered by property tests |
 | F5 | The Aswan mean-wind limitation was in `DATA_PROVENANCE.md` only. Nothing in the app told a reader | medium | fixed: note under the Aswan C2-b result in the Evidence Explorer (EN and AR) and under the home verdict table; plain statement added to `DATA_PROVENANCE.md` |
 | F6 | `DATA_PROVENANCE.md` said "all five files" and tabulated five places. The manifest has 13 files | low | fixed in the manifest paragraph; the table still lists the original five, with a sentence pointing to `data/locations.json` for the other eight |
-| F7 | Ranking scope: the C1 text says "among all 12 regular months", but `claims/C1.json` and C2-a use the default 13-month scope (the 5 or 6 intercalary days take part). Hit counts are identical under both scopes in all three cities. C2-b pins 12 and differs by scope (Alexandria 14 with 12 months, 12 with 13) | low | documented, no code change |
+| F7 | Ranking scope: the C1 text says "among all 12 regular months", but `claims/C1.json` and C2-a use the default 13-month scope (the 5 or 6 intercalary days take part). Hit counts are identical under both scopes in all three cities. C2-b pins 12 and differs by scope (Alexandria 14 with 12 months, 12 with 13) | low | documented; code aligned in "Review follow-up" below |
 | F8 | `n` in `computeMetric` counts every tested year, including years skipped for incomplete target data. A skipped year is a non-hit in the denominator rather than dropped. Conservative, and it has no effect today (zero missing values) | low | documented |
 | F9 | `app/verdicts.json` field meaning differs by claim: for G1 `lower`/`upper` are the interval of a rate difference (can be negative), and `hitYears` is a count there but a list in `computeMetric` output; UK1 stores `hitYears` 0 of n 76 with a Welch interval | low | documented; property test restricts rate checks to the 12 rate-type entries |
 | F10 | Six entries have `verdict_key` different from `interval_verdict_key` (all C2): the Wilson interval clears or straddles the 1/12 chance rate, while the frozen 50% bar says not supported. The stamp follows `verdict_key` (pinned by an existing test). This matches METHODOLOGY and is not an error | info | documented |
@@ -253,3 +253,29 @@ Not checked: the 1px chip borders (#EDDFC9 on white, about 1.3:1) against the 3:
 ## Test output
 
 `node --test tests/*.test.js`: 256 tests, 256 pass, 0 fail (250 before, plus 4 route tests and 2 number-consistency tests). `node scripts/contrast_check.mjs`: all pairs at or above 4.5:1.
+
+## Review follow-up (Sourcery comments on PR #1, 2026-12-03)
+
+### A. "Intercalary gaps give conflicting results": comment is right about the code, no number changes
+
+Checked against the code before any edit:
+
+- `engine/metrics.js` `computeMetric` (rank): `month_scope ?? 13`, so C1-a ranked 13 months, and a year was only a hit if all 13 months passed `checkCompleteness` (more than 1% missing in month 13 made the year a non-hit). `count_days` (C2-a) ignored `month_scope` altogether: 13 months, 13 completeness checks.
+- `engine/lab.js` `runRank` (used by the Lab and by `app/drill.js`, so also by the Evidence Explorer): `for (let m = 1; m <= 12; m++)`, and a gap in any of those 12 months excludes the year. Month 13 is never read.
+- `engine/verdicts.js` `chanceBaseline`: rank and count_days use 1/12, which only matches a 12-month ranking.
+
+So for C1-a and C2-a the same interpretation had two scopes and two completeness rules. `node scripts/check_scope_consistency.mjs` shows the real-data result: for C1-a, C2-a and C2-b at Cairo, Alexandria and Aswan, metric hit years equal Lab hit years (53/50/47, 13/11/2, 3/14/2). The frozen data has no missing values and month 13 never wins or ties these rankings, so no published number could differ. A synthetic test did show a divergence: with a gap in month 13, the old metric lost hits that the Lab kept (`P7` failed on the old code at `iter 1 C2-a: metric moved`).
+
+Fix: `computeMetric` now ranks the 12 regular months by default for both `rank` and `count_days` and only checks those 12 for completeness. An interpretation can still opt in with `comparison.month_scope: 13`. I chose 12 (not 13 in the Lab) because the baseline is 1/12, the Lab's uniform reference is 1/12, C1's own text says "12 regular months", and C2-b v2 had already moved to 12. `claims/` was not edited (C2-b already sets `month_scope: 12`; C1-a and C2-a rely on the new default). `tests/metrics.test.js` had one test that assumed the 13-month default; it now sets `month_scope: 13` explicitly. New property test `P7` in `tests/properties.test.js`: with random gaps in any of months 1-13, metric hit years equal Lab hit years for C1-a, C2-a, C2-b; a gap only in month 13 changes neither; `month_scope: 13` still works.
+
+Verdict files: `node scripts/compute_verdicts.mjs` then `git diff --exit-code app/verdicts.json app/yearly.json data claims` shows no difference.
+
+Limit: `delta` aggregation still wraps month 1 to month 13 as its "preceding month". No current claim uses that wrap with a rank scope, and it is not a ranking, so I left it.
+
+### B. `validation/audit_v2.py` root path: comment is right
+
+`ROOT = __file__.rsplit('/validation/', 1)[0]` fails with Windows separators (`C:\repo\validation\audit_v2.py` is returned whole). On Python 3.9 and later `__file__` of a script is already absolute, so the relative-path case only fails on older Pythons; I could not reproduce that here (Python 3.11). Now `ROOT = Path(__file__).resolve().parent.parent`, and file reads use `ROOT / ...`. Run from the repo root, from `validation/` and from `/tmp` with an absolute path: all print `MISMATCHES: 0`.
+
+### C. Yearly hit lists compared by key and count only: comment is right
+
+`audit_v2.py` compared derived hits with `verdicts.json` counts and never read `app/yearly.json`; `audit_v2_places.mjs` compared yearly keys only. Both now compare the derived set of hit years with `app/yearly.json[key].hits`. The Python audit derives independently of `engine/`. The JS audit uses `computeMetric`, so it checks the stored lists against the engine, not independently. Negative checks: `python3 validation/audit_v2.py --self-test` and `node validation/audit_v2_places.mjs --corrupt` swap one year in memory (same key, same count) and must fail; `tests/yearly_audit.test.js` does the same in the suite. No file is written.
